@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.scanAddressRecord.ScanAddressRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.scanAddressRecord.ScanAddressRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="main_network" jdbcType="VARCHAR" property="mainNetwork" />
+    <result column="from_account" jdbcType="VARCHAR" property="fromAccount" />
+    <result column="to_account" jdbcType="VARCHAR" property="toAccount" />
+    <result column="hash" jdbcType="VARCHAR" property="hash" />
+    <result column="height" jdbcType="VARCHAR" property="height" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="method_id" jdbcType="VARCHAR" property="methodId" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, main_network, from_account, to_account, hash,height,status,method_id, create_time, update_time
+  </sql>
+
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from scan_address_record
+    <where>
+      <if test="mainNetwork != null and mainNetwork != ''">
+        and main_network = #{mainNetwork}
+      </if>
+      <if test="fromAccount != null and fromAccount != ''">
+        and from_account = #{fromAccount}
+      </if>
+      <if test="toAccount != null and toAccount != ''">
+        and to_account = #{toAccount}
+      </if>
+      <if test="heightStart != null and heightStart != ''">
+        and height <![CDATA[ >= ]]> #{heightStart}+0
+      </if>
+      <if test="heightEnd != null and heightEnd != ''">
+        and height <![CDATA[ <= ]]> #{heightEnd}+0
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+</mapper>

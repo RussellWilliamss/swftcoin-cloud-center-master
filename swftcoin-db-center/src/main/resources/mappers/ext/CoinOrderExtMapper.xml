@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coinOrder.CoinOrderMapper">
+
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+    <update id="updateDepositTxid">
+        update coin_order
+        set deposit_txid = #{modifyDepositTxid,jdbcType=VARCHAR}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="updateHashByOrderId">
+        update coin_order
+        <set>
+            <if test="transactionId != null and transactionId != ''">
+                transaction_id = #{transactionId,jdbcType=VARCHAR},
+            </if>
+            <if test="refundDepositTxid != null and refundDepositTxid != ''">
+                refund_deposit_txid = #{refundDepositTxid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where order_id = #{orderId}
+    </update>
+
+    <select id="selectAllTrade" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        where
+            (
+                (equipment_no = #{equipmentNo} and source_type = #{sourceType})
+                <if test="userNo != null and userNo != ''">
+                    or user_no = #{userNo}
+                </if>
+            )
+        <if test="queryTime != null and queryTime != ''">
+            and create_time > DATE_SUB(NOW(), ${queryTime})
+        </if>
+        <if test="changeType != null and changeType != ''">
+            and change_type = #{changeType}
+        </if>
+        <if test="minCreateTime != null and minCreateTime != ''">
+            and create_time <![CDATA[ >= ]]> #{minCreateTime}
+        </if>
+        <if test="maxCreateTime != null and maxCreateTime != ''">
+            and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+        </if>
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByParams" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="orderUrlAddr != null and orderUrlAddr != ''">
+                and order_url_addr = #{orderUrlAddr}
+            </if>
+            <if test="depositCoinCode != null and depositCoinCode != ''">
+                and deposit_coin_code = #{depositCoinCode}
+            </if>
+            <if test="depositCoinAmt != null and depositCoinAmt != ''">
+                and deposit_coin_amt = #{depositCoinAmt}
+            </if>
+            <if test="destinationAddr != null and destinationAddr != ''">
+                and destination_addr = #{destinationAddr}
+            </if>
+            <if test="refundAddr != null and refundAddr != ''">
+                and refund_addr = #{refundAddr}
+            </if>
+            <if test="equipmentNo != null and equipmentNo != ''">
+                and equipment_no = #{equipmentNo}
+            </if>
+            <if test="sourceType != null and sourceType != ''">
+                and source_type = #{sourceType}
+            </if>
+            <if test="ip != null and ip != ''">
+                and ip = #{ip}
+            </if>
+            <if test="transactionId != null and transactionId != ''">
+                and transaction_id = #{transactionId}
+            </if>
+            <if test="platformAddr != null and platformAddr != ''">
+                and platform_addr = #{platformAddr}
+            </if>
+            <if test="detailState != null and detailState != ''">
+                and detail_state = #{detailState}
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="minUpdateTime != null and minUpdateTime != ''">
+                and update_time <![CDATA[ >= ]]> #{minUpdateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="minExchangeTime != null and minExchangeTime != ''">
+                and begin_exchange_time <![CDATA[ >= ]]> #{minExchangeTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `detail_state` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `detail_state` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectTrade" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        <where>
+            order_id = #{orderId}
+            and
+            (
+                (equipment_no = #{equipmentNo} and source_type = #{sourceType})
+                <choose>
+                    <when test="sourceFlag != null and sourceFlag !=''">
+                        or (user_no = #{userNo} or source_flag = #{sourceFlag})
+                    </when>
+                    <when test="userNo != null and userNo !=''">
+                        or (user_no = #{userNo})
+                    </when>
+                    <otherwise></otherwise>
+                </choose>
+            )
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+        </where>
+    </select>
+    <select id="batchQueryByOrderIds" resultMap="BaseResultMap" >
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        <where>
+        <if test="coinOrderExtPO != null and coinOrderExtPO.size() > 0 ">
+            order_id in
+            <foreach item="coinOrderExtPO" index="index" collection="coinOrderExtPO" open="(" separator="," close=")">
+            #{coinOrderExtPO.orderId}
+            </foreach>
+        </if>
+        </where>
+    </select>
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        WHERE order_id = #{orderId}
+    </select>
+    <select id="selectAllTradeV3" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        where
+        (
+        (equipment_no = #{equipmentNo} and source_type = #{sourceType})
+            <choose>
+                <when test="sourceFlag != null and sourceFlag !=''">
+                    or (user_no = #{userNo} or source_flag = #{sourceFlag})
+                </when>
+                <when test="userNo != null and userNo !=''">
+                    or (user_no = #{userNo})
+                </when>
+                <otherwise></otherwise>
+            </choose>
+        )
+        <if test="changeType != null and changeType != ''">
+            and change_type = #{changeType}
+        </if>
+        <choose>
+            <when test="flag = '0'">
+                <if test="receiveCoinCode != null and receiveCoinCode != ''">
+                    and receive_coin_code = #{receiveCoinCode}
+                </if>
+                <if test="depositCoinCode != null and depositCoinCode != ''">
+                    and deposit_coin_code = #{depositCoinCode}
+                </if>
+            </when>
+            <when test="flag = '1'">
+                <if test="receiveCoinCode != null and receiveCoinCode != ''">
+                    and deposit_coin_code = #{receiveCoinCode}
+                </if>
+                <if test="depositCoinCode != null and depositCoinCode != ''">
+                    and receive_coin_code = #{depositCoinCode}
+                </if>
+            </when>
+            <when test="flag = '2'">
+                <if test="depositCoinCode != null and depositCoinCode != '' and receiveCoinCode != null and receiveCoinCode != ''">
+                    and (
+                    (receive_coin_code = #{receiveCoinCode} or deposit_coin_code = #{receiveCoinCode}) and
+                    (receive_coin_code = #{depositCoinCode} or deposit_coin_code = #{depositCoinCode})
+                    )
+                </if>
+                <if test="receiveCoinCode != null and receiveCoinCode != ''">
+                    and (receive_coin_code = #{receiveCoinCode} or deposit_coin_code = #{receiveCoinCode})
+                </if>
+                <if test="depositCoinCode != null and depositCoinCode != ''">
+                    and (receive_coin_code = #{depositCoinCode} or deposit_coin_code = #{depositCoinCode})
+                </if>
+            </when>
+            <otherwise></otherwise>
+        </choose>
+        <if test="minCreateTime != null and minCreateTime != ''">
+            and create_time <![CDATA[ >= ]]> #{minCreateTime}
+        </if>
+        <if test="maxCreateTime != null and maxCreateTime != ''">
+            and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+        </if>
+        <if test="activeFlag != null and activeFlag != '' and activeFlag = '1'">
+            <if test="orderStateListIn != null and orderStateListIn.size != 0 and detailStateListIn != null and detailStateListIn.size != 0" >
+                and
+                (
+                    `order_state` in
+                    <foreach collection="orderStateListIn" index="index" item="item" open="(" separator="," close=")">
+                        #{item}
+                    </foreach>
+                    or
+                    `detail_state` in
+                    <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                        #{item}
+                    </foreach>
+                )
+            </if>
+        </if>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByParamsPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="depositCoinCode != null and depositCoinCode != ''">
+                and deposit_coin_code = #{depositCoinCode}
+            </if>
+            <if test="destinationAddr != null and destinationAddr != ''">
+                and destination_addr = #{destinationAddr}
+            </if>
+            <if test="refundAddr != null and refundAddr != ''">
+                and refund_addr = #{refundAddr}
+            </if>
+            <if test="sourceFlag != null and sourceFlag != ''">
+                and source_flag = #{sourceFlag}
+            </if>
+            <if test="equipmentNo != null and equipmentNo != ''">
+                and equipment_no = #{equipmentNo}
+            </if>
+            <if test="sourceType != null and sourceType != ''">
+                and source_type = #{sourceType}
+            </if>
+            <if test="ip != null and ip != ''">
+                and ip = #{ip}
+            </if>
+            <if test="transactionId != null and transactionId != ''">
+                and transaction_id = #{transactionId}
+            </if>
+            <if test="platformAddr != null and platformAddr != ''">
+                and platform_addr = #{platformAddr}
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="minExchangeTime != null and minExchangeTime != ''">
+                and begin_exchange_time <![CDATA[ >= ]]> #{minExchangeTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `detail_state` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `detail_state` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+    <select id="selectThirdByParamsPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="depositCoinCode != null and depositCoinCode != ''">
+                and deposit_coin_code = #{depositCoinCode}
+            </if>
+            <if test="receiveCoinCode != null and receiveCoinCode != ''">
+                and receive_coin_code = #{receiveCoinCode}
+            </if>
+            <if test="sourceFlagList != null and sourceFlagList.size != 0">
+                and `source_flag` in
+                <foreach collection="sourceFlagList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="minExchangeTime != null and minExchangeTime != ''">
+                and begin_exchange_time <![CDATA[ >= ]]> #{minExchangeTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `detail_state` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `detail_state` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        <include refid="orderBy" />
+    </select>
+
+    <select id="selectFeeByParams" resultType="bigDecimal">
+        select
+        sum(fee_usdt_amt)
+        from coin_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="depositCoinCode != null and depositCoinCode != ''">
+                and deposit_coin_code = #{depositCoinCode}
+            </if>
+            <if test="receiveCoinCode != null and receiveCoinCode != ''">
+                and receive_coin_code = #{receiveCoinCode}
+            </if>
+            <if test="sourceFlagList != null and sourceFlagList.size != 0">
+                and `source_flag` in
+                <foreach collection="sourceFlagList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="minExchangeTime != null and minExchangeTime != ''">
+                and begin_exchange_time <![CDATA[ >= ]]> #{minExchangeTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `detail_state` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `detail_state` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+    </select>
+
+
+    <select id="selectThirdFeeByParams" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="depositCoinCode != null and depositCoinCode != ''">
+                and deposit_coin_code = #{depositCoinCode}
+            </if>
+            <if test="receiveCoinCode != null and receiveCoinCode != ''">
+                and receive_coin_code = #{receiveCoinCode}
+            </if>
+            <if test="sourceFlagList != null and sourceFlagList.size != 0">
+                and `source_flag` in
+                <foreach collection="sourceFlagList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="minExchangeTime != null and minExchangeTime != ''">
+                and begin_exchange_time <![CDATA[ >= ]]> #{minExchangeTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `detail_state` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `detail_state` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+    </select>
+
+    <select id="selectThirdByParams" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="depositCoinCode != null and depositCoinCode != ''">
+                and deposit_coin_code = #{depositCoinCode}
+            </if>
+            <if test="receiveCoinCode != null and receiveCoinCode != ''">
+                and receive_coin_code = #{receiveCoinCode}
+            </if>
+            <if test="sourceFlagList != null and sourceFlagList.size != 0">
+                and `source_flag` in
+                <foreach collection="sourceFlagList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="minExchangeTime != null and minExchangeTime != ''">
+                and begin_exchange_time <![CDATA[ >= ]]> #{minExchangeTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `detail_state` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `detail_state` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        <include refid="orderBy" />
+    </select>
+
+    <select id="selectswapUsdtAmeByParams" resultType="bigDecimal">
+        select
+        sum(swap_usdt_amt)
+        from coin_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="depositCoinCode != null and depositCoinCode != ''">
+                and deposit_coin_code like  concat('%', #{ depositCoinCode}, '%')
+            </if>
+            <if test="receiveCoinCode != null and receiveCoinCode != ''">
+                and receive_coin_code like  concat('%', #{ receiveCoinCode}, '%')
+            </if>
+            <if test="sourceFlagList != null and sourceFlagList.size != 0">
+                and `source_flag` in
+                <foreach collection="sourceFlagList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="minExchangeTime != null and minExchangeTime != ''">
+                and begin_exchange_time <![CDATA[ >= ]]> #{minExchangeTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `detail_state` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `detail_state` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+    </select>
+
+    <select id="queryWithInThreeMonths" resultMap="BaseResultMap">
+        SELECT *
+        FROM coin_order
+        WHERE
+              source_flag = #{flag} and create_time > DATE_SUB(CURDATE(), INTERVAL 3 MONTH)
+
+<include refid="orderBy" />
+    </select>
+
+
+    <select id="queryOrderDetails" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM coin_order
+        WHERE
+        (destination_addr = #{destinationAddr}
+        or refund_addr = #{refundAddr}
+        or deposit_txid = #{depositTxid}
+        or transaction_id = #{transactionId}
+        or refund_deposit_txid = #{refundDepositTxid})
+        <if test="detailStateListIn != null and detailStateListIn.size != 0">
+            and `detail_state` in
+            <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        union
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM coin_order_copy20211229
+        WHERE
+        (destination_addr = #{destinationAddr}
+        or refund_addr = #{refundAddr}
+        or deposit_txid = #{depositTxid}
+        or transaction_id = #{transactionId}
+        or refund_deposit_txid = #{refundDepositTxid})
+        <if test="detailStateListIn != null and detailStateListIn.size != 0">
+            and `detail_state` in
+            <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="queryOrderDetails2" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM coin_order
+        WHERE
+        create_time > DATE_SUB(NOW(), ${queryTime})
+        <if test="detailStateListIn != null and detailStateListIn.size != 0">
+            and `detail_state` in
+            <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <include refid="orderBy" />
+    </select>
+
+    <select id="selectLikeByHash" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM coin_order
+        WHERE
+        deposit_txid LIKE concat('%', #{hash}, '%')
+    </select>
+
+    <select id="queryOrderBySwapType" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM coin_order
+        WHERE
+        1 = 1
+        <if test="detailStateListIn != null and detailStateListIn.size != 0">
+            and `detail_state` in
+            <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="swapTypeList != null and swapTypeList.size != 0">
+            and `swap_type` in
+            <foreach collection="swapTypeList" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <include refid="orderBy" />
+    </select>
+
+
+    <select id="selectByKyc" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_order
+        <where>
+        (
+            begin_exchange_time <![CDATA[ >= ]]> #{minExchangeTime}
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `detail_state` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `detail_state` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        ) and (
+            destination_addr = #{destinationAddr} or refund_addr = #{refundAddr}
+            <if test="equipmentNo != null and equipmentNo != ''">
+                or equipment_no = #{equipmentNo}
+            </if>
+            <if test="ip != null and ip != ''">
+                or ip = #{ip}
+            </if>
+        )
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+</mapper>

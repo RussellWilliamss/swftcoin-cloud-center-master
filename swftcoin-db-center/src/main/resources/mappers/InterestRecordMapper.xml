@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.interestRecord.InterestRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.interestRecord.InterestRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="tx_id" jdbcType="VARCHAR" property="txId" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="change_flag" jdbcType="VARCHAR" property="changeFlag" />
+    <result column="change_balance" jdbcType="VARCHAR" property="changeBalance" />
+    <result column="change_before" jdbcType="VARCHAR" property="changeBefore" />
+    <result column="change_after" jdbcType="VARCHAR" property="changeAfter" />
+    <result column="lock_balance" jdbcType="VARCHAR" property="lockBalance" />
+    <result column="interest_type" jdbcType="VARCHAR" property="interestType" />
+    <result column="interest_status" jdbcType="VARCHAR" property="interestStatus" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, tx_id, user_no, coin_code, change_flag, change_balance, change_before, change_after, 
+    lock_balance, interest_type, interest_status, create_time, update_time, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from interest_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from interest_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.interestRecord.InterestRecordPO">
+    insert into interest_record (id, tx_id, user_no, 
+      coin_code, change_flag, change_balance, 
+      change_before, change_after, lock_balance, 
+      interest_type, interest_status, create_time, 
+      update_time, remark)
+    values (#{id,jdbcType=BIGINT}, #{txId,jdbcType=VARCHAR}, #{userNo,jdbcType=VARCHAR}, 
+      #{coinCode,jdbcType=VARCHAR}, #{changeFlag,jdbcType=VARCHAR}, #{changeBalance,jdbcType=VARCHAR}, 
+      #{changeBefore,jdbcType=VARCHAR}, #{changeAfter,jdbcType=VARCHAR}, #{lockBalance,jdbcType=VARCHAR}, 
+      #{interestType,jdbcType=VARCHAR}, #{interestStatus,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.interestRecord.InterestRecordPO">
+    insert into interest_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="txId != null">
+        tx_id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="changeFlag != null">
+        change_flag,
+      </if>
+      <if test="changeBalance != null">
+        change_balance,
+      </if>
+      <if test="changeBefore != null">
+        change_before,
+      </if>
+      <if test="changeAfter != null">
+        change_after,
+      </if>
+      <if test="lockBalance != null">
+        lock_balance,
+      </if>
+      <if test="interestType != null">
+        interest_type,
+      </if>
+      <if test="interestStatus != null">
+        interest_status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="txId != null">
+        #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="changeFlag != null">
+        #{changeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="changeBalance != null">
+        #{changeBalance,jdbcType=VARCHAR},
+      </if>
+      <if test="changeBefore != null">
+        #{changeBefore,jdbcType=VARCHAR},
+      </if>
+      <if test="changeAfter != null">
+        #{changeAfter,jdbcType=VARCHAR},
+      </if>
+      <if test="lockBalance != null">
+        #{lockBalance,jdbcType=VARCHAR},
+      </if>
+      <if test="interestType != null">
+        #{interestType,jdbcType=VARCHAR},
+      </if>
+      <if test="interestStatus != null">
+        #{interestStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.interestRecord.InterestRecordPO">
+    update interest_record
+    <set>
+      <if test="txId != null">
+        tx_id = #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="changeFlag != null">
+        change_flag = #{changeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="changeBalance != null">
+        change_balance = #{changeBalance,jdbcType=VARCHAR},
+      </if>
+      <if test="changeBefore != null">
+        change_before = #{changeBefore,jdbcType=VARCHAR},
+      </if>
+      <if test="changeAfter != null">
+        change_after = #{changeAfter,jdbcType=VARCHAR},
+      </if>
+      <if test="lockBalance != null">
+        lock_balance = #{lockBalance,jdbcType=VARCHAR},
+      </if>
+      <if test="interestType != null">
+        interest_type = #{interestType,jdbcType=VARCHAR},
+      </if>
+      <if test="interestStatus != null">
+        interest_status = #{interestStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.interestRecord.InterestRecordPO">
+    update interest_record
+    set tx_id = #{txId,jdbcType=VARCHAR},
+      user_no = #{userNo,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      change_flag = #{changeFlag,jdbcType=VARCHAR},
+      change_balance = #{changeBalance,jdbcType=VARCHAR},
+      change_before = #{changeBefore,jdbcType=VARCHAR},
+      change_after = #{changeAfter,jdbcType=VARCHAR},
+      lock_balance = #{lockBalance,jdbcType=VARCHAR},
+      interest_type = #{interestType,jdbcType=VARCHAR},
+      interest_status = #{interestStatus,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

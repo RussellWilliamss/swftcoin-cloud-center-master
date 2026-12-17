@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.stakingConfig.StakingConfigMapper">
+
+    <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.stakingConfig.StakingConfigPo">
+        <result column="id" jdbcType="BIGINT" property="id" />
+        <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+        <result column="interest_rate" jdbcType="VARCHAR" property="interestRate" />
+        <result column="redemption_days" jdbcType="VARCHAR" property="redemptionDays"/>
+        <result column="min_deposit_amt" jdbcType="VARCHAR" property="minDepositAmt" />
+        <result column="max_deposit_amt" jdbcType="VARCHAR" property="maxDepositAmt" />
+        <result column="min_withdraw_amt" jdbcType="VARCHAR" property="minWithdrawAmt" />
+        <result column="is_open" jdbcType="VARCHAR" property="isOpen" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+        <result column="lock_position" jdbcType="VARCHAR" property="lockPosition"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, coin_code, interest_rate, redemption_days, min_deposit_amt, max_deposit_amt, min_withdraw_amt, is_open, create_time, update_time, lock_position
+    </sql>
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+    <select id="selectByParams" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from staking_config
+        <where>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="interestRate != null and interestRate != ''">
+                and interest_rate = #{interestRate}
+            </if>
+            <if test="redemptionDays != null and redemptionDays != ''">
+                and redemption_days = #{redemptionDays}
+            </if>
+            <if test="minDepositAmt != null and minDepositAmt != ''">
+                and min_deposit_amt = #{minDepositAmt}
+            </if>
+            <if test="maxDepositAmt != null and maxDepositAmt != ''">
+                and max_deposit_amt = #{maxDepositAmt}
+            </if>
+            <if test="minWithdrawAmt != null and minWithdrawAmt != ''">
+                and min_withdraw_amt = #{minWithdrawAmt}
+            </if>
+            <if test="isOpen != null and isOpen != ''">
+                and is_open = #{isOpen}
+            </if>
+            <if test="lockPosition != null and lockPosition != ''">
+                and lock_position = #{lockPosition}
+            </if>
+        </where>
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByParamsPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from staking_config
+        <where>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="interestRate != null and interestRate != ''">
+                and interest_rate = #{interestRate}
+            </if>
+            <if test="redemptionDays != null and redemptionDays != ''">
+                and redemption_days = #{redemptionDays}
+            </if>
+            <if test="minDepositAmt != null and minDepositAmt != ''">
+                and min_deposit_amt = #{minDepositAmt}
+            </if>
+            <if test="maxDepositAmt != null and maxDepositAmt != ''">
+                and max_deposit_amt = #{maxDepositAmt}
+            </if>
+            <if test="minWithdrawAmt != null and minWithdrawAmt != ''">
+                and min_withdraw_amt = #{minWithdrawAmt}
+            </if>
+            <if test="isOpen != null and isOpen != ''">
+                and is_open = #{isOpen}
+            </if>
+            <if test="lockPosition != null and lockPosition != ''">
+                and lock_position = #{lockPosition}
+            </if>
+        </where>
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from staking_config
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from staking_config
+        where id = #{id,jdbcType=BIGINT}
+    </delete>
+    <insert id="insert" parameterType="com.swftcoin.db.dao.stakingConfig.StakingConfigPo">
+        insert into staking_config (id, coin_code, interest_rate,
+                                    redemption_days, min_deposit_amt, max_deposit_amt, min_withdraw_amt,
+                                    is_open, create_time, update_time, lock_position
+        )
+        values (#{id,jdbcType=BIGINT}, #{coinCode,jdbcType=VARCHAR}, #{interestRate,jdbcType=VARCHAR},
+                #{redemptionDays,jdbcType=VARCHAR}, #{minDepositAmt,jdbcType=VARCHAR}, #{maxDepositAmt,jdbcType=VARCHAR}, #{minWithdrawAmt,jdbcType=VARCHAR},
+                #{isOpen,jdbcType=VARCHAR},#{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{lockPosition,jdbcType=VARCHAR}
+               )
+    </insert>
+    <insert id="insertSelective" parameterType="com.swftcoin.db.dao.stakingConfig.StakingConfigPo">
+        insert into staking_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="coinCode != null">
+                coin_code,
+            </if>
+            <if test="interestRate != null">
+                interest_rate,
+            </if>
+            <if test="redemptionDays != null">
+                redemption_days,
+            </if>
+            <if test="minDepositAmt != null">
+                min_deposit_amt,
+            </if>
+            <if test="maxDepositAmt != null">
+                max_deposit_amt,
+            </if>
+            <if test="minWithdrawAmt != null">
+                min_withdraw_amt,
+            </if>
+            <if test="isOpen != null">
+                is_open,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="updateTime != null">
+                update_time,
+            </if>
+            <if test="lockPosition != nulL">
+                lock_position,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=BIGINT},
+            </if>
+            <if test="coinCode != null">
+                #{coinCode,jdbcType=VARCHAR},
+            </if>
+            <if test="interestRate != null">
+                #{interestRate,jdbcType=VARCHAR},
+            </if>
+            <if test="redemptionDays != null">
+                #{redemptionDays,jdbcType=VARCHAR},
+            </if>
+            <if test="minDepositAmt != null">
+                #{minDepositAmt,jdbcType=VARCHAR},
+            </if>
+            <if test="maxDepositAmt != null">
+                #{maxDepositAmt,jdbcType=VARCHAR},
+            </if>
+            <if test="minWithdrawAmt != null">
+                #{minWithdrawAmt,jdbcType=VARCHAR},
+            </if>
+            <if test="isOpen != null">
+                #{isOpen,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lockPosition != nulL">
+                #{lockPosition,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.stakingConfig.StakingConfigPo">
+        update staking_config
+        <set>
+            <if test="coinCode != null">
+                coin_code = #{coinCode,jdbcType=VARCHAR},
+            </if>
+            <if test="interestRate != null">
+                interest_rate = #{interestRate,jdbcType=VARCHAR},
+            </if>
+            <if test="redemptionDays != null">
+                redemption_days = #{redemptionDays,jdbcType=VARCHAR},
+            </if>
+            <if test="minDepositAmt != null">
+                min_deposit_amt = #{minDepositAmt,jdbcType=VARCHAR},
+            </if>
+            <if test="maxDepositAmt != null">
+                max_deposit_amt = #{maxDepositAmt,jdbcType=VARCHAR},
+            </if>
+            <if test="minWithdrawAmt != null">
+                min_withdraw_amt = #{minWithdrawAmt,jdbcType=VARCHAR},
+            </if>
+            <if test="isOpen != null">
+                is_open = #{isOpen,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lockPosition != null">
+                lock_position = #{lockPosition,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.stakingConfig.StakingConfigPo">
+        update staking_config
+        set coin_code = #{coinCode,jdbcType=VARCHAR},
+            interest_rate = #{interestRate,jdbcType=VARCHAR},
+            redemption_days = #{redemptionDays,jdbcType=VARCHAR},
+            min_deposit_amt = #{minDepositAmt,jdbcType=VARCHAR},
+            max_deposit_amt = #{maxDepositAmt,jdbcType=VARCHAR},
+            min_withdraw_amt = #{minWithdrawAmt,jdbcType=VARCHAR},
+            is_open = #{isOpen,jdbcType=VARCHAR},
+            create_time = #{createTime,jdbcType=TIMESTAMP},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+            lock_position = #{lockPosition,jdbcType=VARCHAR}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+</mapper>
+

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.inviteReward.InviteRewardMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.inviteReward.InviteRewardPO">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="referrer" jdbcType="VARCHAR" property="referrer" />
+    <result column="swap_count" jdbcType="VARCHAR" property="swapCount" />
+    <result column="last_count" jdbcType="VARCHAR" property="lastCount" />
+    <result column="total_swftc_fees" jdbcType="VARCHAR" property="totalSwftcFees" />
+    <result column="last_swftc_fees" jdbcType="VARCHAR" property="lastSwftcFees" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, referrer, swap_count, last_count, total_swftc_fees, last_swftc_fees, 
+    create_time, update_time
+  </sql>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from invite_reward
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from invite_reward
+    <where>
+      <if test="referrer != null and referrer != ''">
+        and referrer = #{referrer}
+      </if>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from invite_reward
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.inviteReward.InviteRewardPO">
+    insert into invite_reward (id, user_no, referrer, 
+      swap_count, last_count, total_swftc_fees, 
+      last_swftc_fees, create_time, update_time
+      )
+    values (#{id,jdbcType=INTEGER}, #{userNo,jdbcType=VARCHAR}, #{referrer,jdbcType=VARCHAR}, 
+      #{swapCount,jdbcType=VARCHAR}, #{lastCount,jdbcType=VARCHAR}, #{totalSwftcFees,jdbcType=VARCHAR}, 
+      #{lastSwftcFees,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.inviteReward.InviteRewardPO">
+    insert into invite_reward
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="referrer != null">
+        referrer,
+      </if>
+      <if test="swapCount != null">
+        swap_count,
+      </if>
+      <if test="lastCount != null">
+        last_count,
+      </if>
+      <if test="totalSwftcFees != null">
+        total_swftc_fees,
+      </if>
+      <if test="lastSwftcFees != null">
+        last_swftc_fees,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="referrer != null">
+        #{referrer,jdbcType=VARCHAR},
+      </if>
+      <if test="swapCount != null">
+        #{swapCount,jdbcType=VARCHAR},
+      </if>
+      <if test="lastCount != null">
+        #{lastCount,jdbcType=VARCHAR},
+      </if>
+      <if test="totalSwftcFees != null">
+        #{totalSwftcFees,jdbcType=VARCHAR},
+      </if>
+      <if test="lastSwftcFees != null">
+        #{lastSwftcFees,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.inviteReward.InviteRewardPO">
+    update invite_reward
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="referrer != null">
+        referrer = #{referrer,jdbcType=VARCHAR},
+      </if>
+      <if test="swapCount != null">
+        swap_count = #{swapCount,jdbcType=VARCHAR},
+      </if>
+      <if test="lastCount != null">
+        last_count = #{lastCount,jdbcType=VARCHAR},
+      </if>
+      <if test="totalSwftcFees != null">
+        total_swftc_fees = #{totalSwftcFees,jdbcType=VARCHAR},
+      </if>
+      <if test="lastSwftcFees != null">
+        last_swftc_fees = #{lastSwftcFees,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.inviteReward.InviteRewardPO">
+    update invite_reward
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      referrer = #{referrer,jdbcType=VARCHAR},
+      swap_count = #{swapCount,jdbcType=VARCHAR},
+      last_count = #{lastCount,jdbcType=VARCHAR},
+      total_swftc_fees = #{totalSwftcFees,jdbcType=VARCHAR},
+      last_swftc_fees = #{lastSwftcFees,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

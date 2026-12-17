@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.blacklist.BlacklistMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.blacklist.BlacklistPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+    <result column="type" jdbcType="VARCHAR" property="type" />
+    <result column="add_time" jdbcType="TIMESTAMP" property="addTime" />
+    <result column="tag" jdbcType="VARCHAR" property="tag" />
+    <result column="is_intercept" jdbcType="VARCHAR" property="isIntercept" />
+    <result column="add_type" jdbcType="VARCHAR" property="addType" />
+    <result column="detail" jdbcType="VARCHAR" property="detail" />
+    <result column="third_id" jdbcType="VARCHAR" property="thirdId" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="orderBys">
+      order by create_time desc
+  </sql>
+  <sql id="Base_Column_List">
+    id, coin_code, content, type, add_time, tag, is_intercept, add_type, detail, third_id,
+    create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from blacklist
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from blacklist
+    <where>
+      <if test="type != null and type != ''">
+        and type = #{type}
+      </if>
+      <if test="content != null and content != ''">
+        and content = #{content}
+      </if>
+      <if test="isIntercept != null and isIntercept != ''">
+        and is_intercept = #{isIntercept}
+      </if>
+      <if test="addType != null and addType != ''">
+        and add_type = #{addType}
+      </if>
+    </where>
+  </select>
+  <select id="selectLastByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from blacklist
+    <where>
+      <if test="type != null and type != ''">
+        and type = #{type}
+      </if>
+      <if test="content != null and content != ''">
+        and content = #{content}
+      </if>
+      <if test="isIntercept != null and isIntercept != ''">
+        and is_intercept = #{isIntercept}
+      </if>
+      <if test="addType != null and addType != ''">
+        and add_type = #{addType}
+      </if>
+      order by add_time desc limit 10
+    </where>
+  </select>
+  <select id="queryBlackListInfo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from blacklist
+    <where>
+      <if test="type != null and type != ''">
+        and type = #{type}
+      </if>
+      and add_type like 'BLACK-%' and is_intercept = 'Y'
+    </where>
+    <include refid="orderBys" />
+  </select>
+  <select id="selectByLikeParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from blacklist
+        <where>
+            <if test="blacklistPO != null and blacklistPO.size() > 0 ">
+                content in
+                    <foreach item="blacklistPO" index="index" collection="blacklistPO" open="(" separator="," close=")">
+                        #{blacklistPO.content}
+                    </foreach>
+            </if>
+                and add_type like 'BLACK-%' and is_intercept = 'Y'
+        </where>
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from blacklist
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.blacklist.BlacklistPO">
+    insert into blacklist (id, coin_code, content, 
+      type, add_time, tag, 
+      is_intercept, add_type,
+      detail, third_id, create_time, update_time
+      )
+    values (#{id,jdbcType=BIGINT}, #{coinCode,jdbcType=VARCHAR}, #{content,jdbcType=VARCHAR}, 
+      #{type,jdbcType=VARCHAR}, #{addTime,jdbcType=TIMESTAMP}, #{tag,jdbcType=VARCHAR}, 
+      #{isIntercept,jdbcType=VARCHAR}, #{addType,jdbcType=VARCHAR},
+      #{detail,jdbcType=VARCHAR}, #{thirdId,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.blacklist.BlacklistPO">
+    insert into blacklist
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="addTime != null">
+        add_time,
+      </if>
+      <if test="tag != null">
+        tag,
+      </if>
+      <if test="isIntercept != null">
+        is_intercept,
+      </if>
+      <if test="addType != null">
+        add_type,
+      </if>
+      <if test="detail != null">
+        detail,
+      </if>
+      <if test="thirdId != null">
+        third_id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="addTime != null">
+        #{addTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="tag != null">
+        #{tag,jdbcType=VARCHAR},
+      </if>
+      <if test="isIntercept != null">
+        #{isIntercept,jdbcType=VARCHAR},
+      </if>
+      <if test="addType != null">
+        #{addType,jdbcType=VARCHAR},
+      </if>
+      <if test="detail != null">
+        #{detail,jdbcType=VARCHAR},
+      </if>
+      <if test="thirdId != null">
+        #{thirdId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.blacklist.BlacklistPO">
+    update blacklist
+    <set>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        type = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="addTime != null">
+        add_time = #{addTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="tag != null">
+        tag = #{tag,jdbcType=VARCHAR},
+      </if>
+      <if test="isIntercept != null">
+        is_intercept = #{isIntercept,jdbcType=VARCHAR},
+      </if>
+      <if test="addType != null">
+        add_type = #{addType,jdbcType=VARCHAR},
+      </if>
+      <if test="detail != null">
+        detail = #{detail,jdbcType=VARCHAR},
+      </if>
+      <if test="thirdId != null">
+        third_id = #{thirdId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.blacklist.BlacklistPO">
+    update blacklist
+    set coin_code = #{coinCode,jdbcType=VARCHAR},
+      content = #{content,jdbcType=VARCHAR},
+      type = #{type,jdbcType=VARCHAR},
+      add_time = #{addTime,jdbcType=TIMESTAMP},
+      tag = #{tag,jdbcType=VARCHAR},
+      is_intercept = #{isIntercept,jdbcType=VARCHAR},
+      add_type = #{addType,jdbcType=VARCHAR},
+      detail = #{detail,jdbcType=VARCHAR},
+      third_id = #{thirdId,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectByThirdId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from blacklist
+    where third_id = #{thirdId,jdbcType=VARCHAR}
+  </select>
+  <select id="selectByExtParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from blacklist
+    <where>
+      <if test="type != null and type != ''">
+        and type = #{type}
+      </if>
+      <if test="content != null and content != ''">
+        and content = #{content}
+      </if>
+      <if test="isIntercept != null and isIntercept != ''">
+        and is_intercept = #{isIntercept}
+      </if>
+      <if test="addType != null and addType != ''">
+        and add_type = #{addType}
+      </if>
+      <if test="contentList != null and contentList.size != 0">
+        and `content` in
+        <foreach collection="contentList" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+    </where>
+  </select>
+</mapper>

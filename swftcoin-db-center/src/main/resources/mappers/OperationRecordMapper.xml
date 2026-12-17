@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.operationRecord.OperationRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.operationRecord.OperationRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="operator" jdbcType="VARCHAR" property="operator" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="operation_time" jdbcType="TIMESTAMP" property="operationTime" />
+    <result column="request_method" jdbcType="VARCHAR" property="requestMethod" />
+    <result column="response_msg" jdbcType="VARCHAR" property="responseMsg" />
+    <result column="request_params" jdbcType="VARCHAR" property="requestParams" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, operator, create_time, operation_time, request_method, response_msg, request_params
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from operation_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from operation_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.operationRecord.OperationRecordPO">
+    insert into operation_record (id, operator, create_time, 
+      operation_time, request_method, response_msg, 
+      request_params)
+    values (#{id,jdbcType=BIGINT}, #{operator,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{operationTime,jdbcType=TIMESTAMP}, #{requestMethod,jdbcType=VARCHAR}, #{responseMsg,jdbcType=VARCHAR}, 
+      #{requestParams,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.operationRecord.OperationRecordPO">
+    insert into operation_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="operator != null">
+        operator,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="operationTime != null">
+        operation_time,
+      </if>
+      <if test="requestMethod != null">
+        request_method,
+      </if>
+      <if test="responseMsg != null">
+        response_msg,
+      </if>
+      <if test="requestParams != null">
+        request_params,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="operator != null">
+        #{operator,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operationTime != null">
+        #{operationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="requestMethod != null">
+        #{requestMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="responseMsg != null">
+        #{responseMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="requestParams != null">
+        #{requestParams,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.operationRecord.OperationRecordPO">
+    update operation_record
+    <set>
+      <if test="operator != null">
+        operator = #{operator,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operationTime != null">
+        operation_time = #{operationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="requestMethod != null">
+        request_method = #{requestMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="responseMsg != null">
+        response_msg = #{responseMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="requestParams != null">
+        request_params = #{requestParams,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.operationRecord.OperationRecordPO">
+    update operation_record
+    set operator = #{operator,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      operation_time = #{operationTime,jdbcType=TIMESTAMP},
+      request_method = #{requestMethod,jdbcType=VARCHAR},
+      response_msg = #{responseMsg,jdbcType=VARCHAR},
+      request_params = #{requestParams,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

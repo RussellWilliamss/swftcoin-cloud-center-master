@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.exSubDepositRecord.ExSubDepositRecordMapper">
+
+    <select id="selectByTxId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from ex_sub_deposit_record
+        WHERE deposit_txid = #{depositTxid}
+    </select>
+
+    <select id="selectBySubAddr" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from ex_sub_deposit_record
+        WHERE sub_acct_addr = #{subAcctAddr}
+    </select>
+
+    <select id="selectByOrderIdList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from ex_sub_deposit_record
+        <where>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="recordStatus != null and recordStatus != ''">
+                and record_status = #{recordStatus}
+            </if>
+            <if test="orderIdList != null and orderIdList.size != 0">
+                and `relate_order_id` in
+                <foreach collection="orderIdList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+    </select>
+
+</mapper>

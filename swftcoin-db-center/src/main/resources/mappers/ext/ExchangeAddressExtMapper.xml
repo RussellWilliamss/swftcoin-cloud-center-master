@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.exchangeAddress.ExchangeAddressMapper">
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from exchange_address
+        <where>
+            <if test="exName != '' and exName != null ">
+                and ex_name = #{exName}
+            </if>
+            <if test="exCoinCode != '' and exCoinCode != null ">
+                and ex_coin_code = #{exCoinCode}
+            </if>
+            <if test="exAddress != '' and exAddress != null ">
+                and ex_address = #{exAddress}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from exchange_address
+        <where>
+            <if test="exName != '' and exName != null ">
+                and ex_name = #{exName}
+            </if>
+            <if test="exCoinCode != '' and exCoinCode != null ">
+                and ex_coin_code = #{exCoinCode}
+            </if>
+            <if test="exAddress != '' and exAddress != null ">
+                and ex_address = #{exAddress}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+</mapper>

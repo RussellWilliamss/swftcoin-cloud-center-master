@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.marketCmcCoinInfo.MarketCmcCoinInfoMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.marketCmcCoinInfo.MarketCmcCoinInfoPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="cmc_coin_id" jdbcType="VARCHAR" property="cmcCoinId" />
+    <result column="market_code" jdbcType="VARCHAR" property="marketCode" />
+    <result column="market_all_code" jdbcType="VARCHAR" property="marketAllCode" />
+    <result column="slug" jdbcType="VARCHAR" property="slug" />
+    <result column="coin_image" jdbcType="VARCHAR" property="coinImage" />
+    <result column="is_show" jdbcType="VARCHAR" property="isShow" />
+    <result column="is_own_online" jdbcType="VARCHAR" property="isOwnOnline" />
+    <result column="rank" jdbcType="INTEGER" property="rank" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, cmc_coin_id, market_code, market_all_code, slug, coin_image, is_show, is_own_online, 
+    rank, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from market_cmc_coin_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from market_cmc_coin_info
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.marketCmcCoinInfo.MarketCmcCoinInfoPO">
+    insert into market_cmc_coin_info (id, cmc_coin_id, market_code, 
+      market_all_code, slug, coin_image, 
+      is_show, is_own_online, rank, 
+      create_time, update_time)
+    values (#{id,jdbcType=BIGINT}, #{cmcCoinId,jdbcType=VARCHAR}, #{marketCode,jdbcType=VARCHAR}, 
+      #{marketAllCode,jdbcType=VARCHAR}, #{slug,jdbcType=VARCHAR}, #{coinImage,jdbcType=VARCHAR}, 
+      #{isShow,jdbcType=VARCHAR}, #{isOwnOnline,jdbcType=VARCHAR}, #{rank,jdbcType=INTEGER}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.marketCmcCoinInfo.MarketCmcCoinInfoPO">
+    insert into market_cmc_coin_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="cmcCoinId != null">
+        cmc_coin_id,
+      </if>
+      <if test="marketCode != null">
+        market_code,
+      </if>
+      <if test="marketAllCode != null">
+        market_all_code,
+      </if>
+      <if test="slug != null">
+        slug,
+      </if>
+      <if test="coinImage != null">
+        coin_image,
+      </if>
+      <if test="isShow != null">
+        is_show,
+      </if>
+      <if test="isOwnOnline != null">
+        is_own_online,
+      </if>
+      <if test="rank != null">
+        rank,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="cmcCoinId != null">
+        #{cmcCoinId,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCode != null">
+        #{marketCode,jdbcType=VARCHAR},
+      </if>
+      <if test="marketAllCode != null">
+        #{marketAllCode,jdbcType=VARCHAR},
+      </if>
+      <if test="slug != null">
+        #{slug,jdbcType=VARCHAR},
+      </if>
+      <if test="coinImage != null">
+        #{coinImage,jdbcType=VARCHAR},
+      </if>
+      <if test="isShow != null">
+        #{isShow,jdbcType=VARCHAR},
+      </if>
+      <if test="isOwnOnline != null">
+        #{isOwnOnline,jdbcType=VARCHAR},
+      </if>
+      <if test="rank != null">
+        #{rank,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.marketCmcCoinInfo.MarketCmcCoinInfoPO">
+    update market_cmc_coin_info
+    <set>
+      <if test="cmcCoinId != null">
+        cmc_coin_id = #{cmcCoinId,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCode != null">
+        market_code = #{marketCode,jdbcType=VARCHAR},
+      </if>
+      <if test="marketAllCode != null">
+        market_all_code = #{marketAllCode,jdbcType=VARCHAR},
+      </if>
+      <if test="slug != null">
+        slug = #{slug,jdbcType=VARCHAR},
+      </if>
+      <if test="coinImage != null">
+        coin_image = #{coinImage,jdbcType=VARCHAR},
+      </if>
+      <if test="isShow != null">
+        is_show = #{isShow,jdbcType=VARCHAR},
+      </if>
+      <if test="isOwnOnline != null">
+        is_own_online = #{isOwnOnline,jdbcType=VARCHAR},
+      </if>
+      <if test="rank != null">
+        rank = #{rank,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.marketCmcCoinInfo.MarketCmcCoinInfoPO">
+    update market_cmc_coin_info
+    set cmc_coin_id = #{cmcCoinId,jdbcType=VARCHAR},
+      market_code = #{marketCode,jdbcType=VARCHAR},
+      market_all_code = #{marketAllCode,jdbcType=VARCHAR},
+      slug = #{slug,jdbcType=VARCHAR},
+      coin_image = #{coinImage,jdbcType=VARCHAR},
+      is_show = #{isShow,jdbcType=VARCHAR},
+      is_own_online = #{isOwnOnline,jdbcType=VARCHAR},
+      rank = #{rank,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

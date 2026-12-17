@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coinTradeOrder.CoinTradeOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.coinTradeOrder.CoinTradeOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="type" jdbcType="VARCHAR" property="type" />
+    <result column="trade_pair" jdbcType="VARCHAR" property="tradePair" />
+    <result column="price" jdbcType="VARCHAR" property="price" />
+    <result column="total_amount" jdbcType="VARCHAR" property="totalAmount" />
+    <result column="success_amount" jdbcType="VARCHAR" property="successAmount" />
+    <result column="total_trade_amount" jdbcType="VARCHAR" property="totalTradeAmount" />
+    <result column="success_trade_amount" jdbcType="VARCHAR" property="successTradeAmount" />
+    <result column="trade_fee" jdbcType="VARCHAR" property="tradeFee" />
+    <result column="trade_details" jdbcType="VARCHAR" property="tradeDetails" />
+    <result column="fee_details" jdbcType="VARCHAR" property="feeDetails" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, order_id, type, trade_pair, price, total_amount, success_amount, total_trade_amount, 
+    success_trade_amount, trade_fee, trade_details, fee_details, status, ip, create_time, 
+    update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from coin_trade_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from coin_trade_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.coinTradeOrder.CoinTradeOrderPO">
+    insert into coin_trade_order (id, user_no, order_id, 
+      type, trade_pair, price, 
+      total_amount, success_amount, total_trade_amount, 
+      success_trade_amount, trade_fee, trade_details, 
+      fee_details, status, ip, 
+      create_time, update_time)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{orderId,jdbcType=VARCHAR}, 
+      #{type,jdbcType=VARCHAR}, #{tradePair,jdbcType=VARCHAR}, #{price,jdbcType=VARCHAR}, 
+      #{totalAmount,jdbcType=VARCHAR}, #{successAmount,jdbcType=VARCHAR}, #{totalTradeAmount,jdbcType=VARCHAR}, 
+      #{successTradeAmount,jdbcType=VARCHAR}, #{tradeFee,jdbcType=VARCHAR}, #{tradeDetails},
+      #{feeDetails}, #{status,jdbcType=VARCHAR}, #{ip,jdbcType=VARCHAR},
+      now(), now())
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.coinTradeOrder.CoinTradeOrderPO">
+    insert into coin_trade_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="tradePair != null">
+        trade_pair,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="totalAmount != null">
+        total_amount,
+      </if>
+      <if test="successAmount != null">
+        success_amount,
+      </if>
+      <if test="totalTradeAmount != null">
+        total_trade_amount,
+      </if>
+      <if test="successTradeAmount != null">
+        success_trade_amount,
+      </if>
+      <if test="tradeFee != null">
+        trade_fee,
+      </if>
+      <if test="tradeDetails != null">
+        trade_details,
+      </if>
+      <if test="feeDetails != null">
+        fee_details,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="tradePair != null">
+        #{tradePair,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmount != null">
+        #{totalAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="successAmount != null">
+        #{successAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="totalTradeAmount != null">
+        #{totalTradeAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="successTradeAmount != null">
+        #{successTradeAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeFee != null">
+        #{tradeFee,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeDetails != null">
+        #{tradeDetails},
+      </if>
+      <if test="feeDetails != null">
+        #{feeDetails},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.coinTradeOrder.CoinTradeOrderPO">
+    update coin_trade_order
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        type = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="tradePair != null">
+        trade_pair = #{tradePair,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmount != null">
+        total_amount = #{totalAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="successAmount != null">
+        success_amount = #{successAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="totalTradeAmount != null">
+        total_trade_amount = #{totalTradeAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="successTradeAmount != null">
+        success_trade_amount = #{successTradeAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeFee != null">
+        trade_fee = #{tradeFee,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeDetails != null">
+        trade_details = #{tradeDetails},
+      </if>
+      <if test="feeDetails != null">
+        fee_details = #{feeDetails},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+        update_time = now(),
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.coinTradeOrder.CoinTradeOrderPO">
+    update coin_trade_order
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      order_id = #{orderId,jdbcType=VARCHAR},
+      type = #{type,jdbcType=VARCHAR},
+      trade_pair = #{tradePair,jdbcType=VARCHAR},
+      price = #{price,jdbcType=VARCHAR},
+      total_amount = #{totalAmount,jdbcType=VARCHAR},
+      success_amount = #{successAmount,jdbcType=VARCHAR},
+      total_trade_amount = #{totalTradeAmount,jdbcType=VARCHAR},
+      success_trade_amount = #{successTradeAmount,jdbcType=VARCHAR},
+      trade_fee = #{tradeFee,jdbcType=VARCHAR},
+      trade_details = #{tradeDetails},
+      fee_details = #{feeDetails},
+      status = #{status,jdbcType=VARCHAR},
+      ip = #{ip,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = now()
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

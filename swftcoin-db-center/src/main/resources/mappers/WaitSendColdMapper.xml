@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.waitSendCold.WaitSendColdMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.waitSendCold.WaitSendColdPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="currency_type" jdbcType="VARCHAR" property="currencyType" />
+    <result column="wallet_account" jdbcType="VARCHAR" property="walletAccount" />
+    <result column="currency_address" jdbcType="VARCHAR" property="currencyAddress" />
+    <result column="total_amount" jdbcType="VARCHAR" property="totalAmount" />
+    <result column="available_amount" jdbcType="VARCHAR" property="availableAmount" />
+    <result column="freeze_amount" jdbcType="VARCHAR" property="freezeAmount" />
+    <result column="label" jdbcType="VARCHAR" property="label" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="flag" jdbcType="INTEGER" property="flag" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="tx_id" jdbcType="VARCHAR" property="txId" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, currency_type, wallet_account, currency_address, total_amount, available_amount, 
+    freeze_amount, label, create_time, update_time, flag, status, tx_id, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from wait_send_cold
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from wait_send_cold
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.waitSendCold.WaitSendColdPO">
+    insert into wait_send_cold (id, user_no, currency_type, 
+      wallet_account, currency_address, total_amount, 
+      available_amount, freeze_amount, label, 
+      create_time, update_time, flag, 
+      status, tx_id, remark
+      )
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{currencyType,jdbcType=VARCHAR}, 
+      #{walletAccount,jdbcType=VARCHAR}, #{currencyAddress,jdbcType=VARCHAR}, #{totalAmount,jdbcType=VARCHAR}, 
+      #{availableAmount,jdbcType=VARCHAR}, #{freezeAmount,jdbcType=VARCHAR}, #{label,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{flag,jdbcType=INTEGER}, 
+      #{status,jdbcType=VARCHAR}, #{txId,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.waitSendCold.WaitSendColdPO">
+    insert into wait_send_cold
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="currencyType != null">
+        currency_type,
+      </if>
+      <if test="walletAccount != null">
+        wallet_account,
+      </if>
+      <if test="currencyAddress != null">
+        currency_address,
+      </if>
+      <if test="totalAmount != null">
+        total_amount,
+      </if>
+      <if test="availableAmount != null">
+        available_amount,
+      </if>
+      <if test="freezeAmount != null">
+        freeze_amount,
+      </if>
+      <if test="label != null">
+        label,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="flag != null">
+        flag,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="txId != null">
+        tx_id,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="currencyType != null">
+        #{currencyType,jdbcType=VARCHAR},
+      </if>
+      <if test="walletAccount != null">
+        #{walletAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="currencyAddress != null">
+        #{currencyAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmount != null">
+        #{totalAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="availableAmount != null">
+        #{availableAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="freezeAmount != null">
+        #{freezeAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="label != null">
+        #{label,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="flag != null">
+        #{flag,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.waitSendCold.WaitSendColdPO">
+    update wait_send_cold
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="currencyType != null">
+        currency_type = #{currencyType,jdbcType=VARCHAR},
+      </if>
+      <if test="walletAccount != null">
+        wallet_account = #{walletAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="currencyAddress != null">
+        currency_address = #{currencyAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmount != null">
+        total_amount = #{totalAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="availableAmount != null">
+        available_amount = #{availableAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="freezeAmount != null">
+        freeze_amount = #{freezeAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="label != null">
+        label = #{label,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="flag != null">
+        flag = #{flag,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        tx_id = #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.waitSendCold.WaitSendColdPO">
+    update wait_send_cold
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      currency_type = #{currencyType,jdbcType=VARCHAR},
+      wallet_account = #{walletAccount,jdbcType=VARCHAR},
+      currency_address = #{currencyAddress,jdbcType=VARCHAR},
+      total_amount = #{totalAmount,jdbcType=VARCHAR},
+      available_amount = #{availableAmount,jdbcType=VARCHAR},
+      freeze_amount = #{freezeAmount,jdbcType=VARCHAR},
+      label = #{label,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      flag = #{flag,jdbcType=INTEGER},
+      status = #{status,jdbcType=VARCHAR},
+      tx_id = #{txId,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

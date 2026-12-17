@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.exSubDepositRecord.ExSubDepositRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.exSubDepositRecord.ExSubDepositRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="ex_name" jdbcType="VARCHAR" property="exName" />
+    <result column="sub_acct_name" jdbcType="VARCHAR" property="subAcctName" />
+    <result column="sub_acct_id" jdbcType="VARCHAR" property="subAcctId" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="sub_acct_addr" jdbcType="VARCHAR" property="subAcctAddr" />
+    <result column="deposit_amt" jdbcType="VARCHAR" property="depositAmt" />
+    <result column="ex_status" jdbcType="VARCHAR" property="exStatus" />
+    <result column="deposit_txid" jdbcType="VARCHAR" property="depositTxid" />
+    <result column="deposit_source_addr" jdbcType="VARCHAR" property="depositSourceAddr" />
+    <result column="record_status" jdbcType="VARCHAR" property="recordStatus" />
+    <result column="relate_order_id" jdbcType="VARCHAR" property="relateOrderId" />
+    <result column="ex_insert_time" jdbcType="TIMESTAMP" property="exInsertTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="deposit_time" jdbcType="TIMESTAMP" property="depositTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, ex_name, sub_acct_name, sub_acct_id, coin_code, sub_acct_addr, deposit_amt, ex_status, deposit_txid, deposit_source_addr, record_status, relate_order_id, ex_insert_time,
+    create_time, update_time, deposit_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ex_sub_deposit_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from ex_sub_deposit_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.exSubDepositRecord.ExSubDepositRecordPO">
+    insert into ex_sub_deposit_record (id, ex_name, sub_acct_name,
+      sub_acct_id, coin_code, sub_acct_addr,
+      deposit_amt, ex_status, deposit_txid, deposit_source_addr, record_status,
+      relate_order_id, ex_insert_time,
+      create_time, update_time, deposit_time)
+    values (#{id,jdbcType=BIGINT}, #{exName,jdbcType=VARCHAR}, #{subAcctName,jdbcType=VARCHAR}, 
+      #{subAcctId,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, #{subAcctAddr,jdbcType=VARCHAR}, 
+      #{depositAmt,jdbcType=VARCHAR}, #{exStatus,jdbcType=VARCHAR}, #{depositTxid,jdbcType=VARCHAR}, 
+      #{depositSourceAddr,jdbcType=VARCHAR},#{recordStatus,jdbcType=VARCHAR}, #{relateOrderId,jdbcType=VARCHAR}, #{exInsertTime,jdbcType=TIMESTAMP},
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{depositTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.exSubDepositRecord.ExSubDepositRecordPO">
+    insert into ex_sub_deposit_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="exName != null">
+        ex_name,
+      </if>
+      <if test="subAcctName != null">
+        sub_acct_name,
+      </if>
+      <if test="subAcctId != null">
+        sub_acct_id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="subAcctAddr != null">
+        sub_acct_addr,
+      </if>
+      <if test="depositAmt != null">
+        deposit_amt,
+      </if>
+      <if test="exStatus != null">
+        ex_status,
+      </if>
+      <if test="depositTxid != null">
+        deposit_txid,
+      </if>
+      <if test="depositSourceAddr != null">
+        deposit_source_addr,
+      </if>
+      <if test="recordStatus != null">
+        record_status,
+      </if>
+      <if test="relateOrderId != null">
+        relate_order_id,
+      </if>
+      <if test="exInsertTime != null">
+        ex_insert_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="depositTime != null">
+        deposit_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="exName != null">
+        #{exName,jdbcType=VARCHAR},
+      </if>
+      <if test="subAcctName != null">
+        #{subAcctName,jdbcType=VARCHAR},
+      </if>
+      <if test="subAcctId != null">
+        #{subAcctId,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="subAcctAddr != null">
+        #{subAcctAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="depositAmt != null">
+        #{depositAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="exStatus != null">
+        #{exStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="depositTxid != null">
+        #{depositTxid,jdbcType=VARCHAR},
+      </if>
+      <if test="depositSourceAddr != null">
+        #{depositSourceAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="recordStatus != null">
+        #{recordStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="relateOrderId != null">
+        #{relateOrderId,jdbcType=VARCHAR},
+      </if>
+      <if test="exInsertTime != null">
+        #{exInsertTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="depositTime != null">
+        #{depositTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.exSubDepositRecord.ExSubDepositRecordPO">
+    update ex_sub_deposit_record
+    <set>
+      <if test="exName != null">
+        ex_name = #{exName,jdbcType=VARCHAR},
+      </if>
+      <if test="subAcctName != null">
+        sub_acct_name = #{subAcctName,jdbcType=VARCHAR},
+      </if>
+      <if test="subAcctId != null">
+        sub_acct_id = #{subAcctId,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="subAcctAddr != null">
+        sub_acct_addr = #{subAcctAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="depositAmt != null">
+        deposit_amt = #{depositAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="exStatus != null">
+        ex_status = #{exStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="depositTxid != null">
+        deposit_txid = #{depositTxid,jdbcType=VARCHAR},
+      </if>
+      <if test="depositSourceAddr != null">
+        deposit_source_addr = #{depositSourceAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="recordStatus != null">
+        record_status = #{recordStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="relateOrderId != null">
+        relate_order_id = #{relateOrderId,jdbcType=VARCHAR},
+      </if>
+      <if test="exInsertTime != null">
+        ex_insert_time = #{exInsertTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="depositTime != null">
+        deposit_time = #{depositTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.exSubDepositRecord.ExSubDepositRecordPO">
+    update ex_sub_deposit_record
+    set ex_name = #{exName,jdbcType=VARCHAR},
+      sub_acct_name = #{subAcctName,jdbcType=VARCHAR},
+      sub_acct_id = #{subAcctId,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      sub_acct_addr = #{subAcctAddr,jdbcType=VARCHAR},
+      deposit_amt = #{depositAmt,jdbcType=VARCHAR},
+      ex_status = #{exStatus,jdbcType=VARCHAR},
+      deposit_txid = #{depositTxid,jdbcType=VARCHAR},
+      deposit_source_addr = #{depositSourceAddr,jdbcType=VARCHAR},
+      record_status = #{recordStatus,jdbcType=VARCHAR},
+      relate_order_id = #{relateOrderId,jdbcType=VARCHAR},
+      ex_insert_time = #{exInsertTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      deposit_time = #{depositTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

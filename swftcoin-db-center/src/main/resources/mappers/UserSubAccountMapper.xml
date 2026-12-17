@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.userSubAccount.UserSubAccountMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.userSubAccount.UserSubAccountPo">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="user_sub_id" jdbcType="VARCHAR" property="userSubId" />
+    <result column="is_avail" jdbcType="VARCHAR" property="isAvail" />
+    <result column="remarks" jdbcType="VARCHAR" property="remarks" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, user_no, user_sub_id, is_avail, remarks, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from user_sub_account
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from user_sub_account
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+
+  <insert id="batchInsertUserSubAccount">
+    insert into user_sub_account
+    (user_no,user_sub_id,is_avail) VALUES
+    <foreach collection ="userSubAccountPo" index="index" item="item" separator =",">
+          (
+          #{item.userNo},
+          #{item.userSubId},
+          #{item.isAvail}
+          )
+    </foreach>
+  </insert>
+
+  <insert id="insert" parameterType="com.swftcoin.db.dao.userSubAccount.UserSubAccountPo">
+    insert into user_sub_account (id, user_no, user_sub_id, is_avail, remarks, create_time, update_time)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{userSubId,jdbcType=VARCHAR},
+      #{isAvail,jdbcType=VARCHAR}, #{remarks,jdbcType=VARCHAR},#{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.userSubAccount.UserSubAccountPo">
+    insert into user_sub_account
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="userSubId != null">
+        user_sub_id,
+      </if>
+      <if test="isAvail != null">
+        is_avail,
+      </if>
+      <if test="remarks != null">
+        remarks,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="userSubId != null">
+        #{userSubId,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvail != null">
+        #{isAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="remarks != null">
+        #{remarks,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.userSubAccount.UserSubAccountPo">
+    update user_sub_account
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="userSubId != null">
+        user_sub_id = #{userSubId,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvail != null">
+        is_avail = #{isAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="remarks != null">
+        remarks = #{remarks,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.userSubAccount.UserSubAccountPo">
+    update user_sub_account
+    set user_no = #{userNo,jdbcType=VARCHAR},
+        user_sub_id = #{userSubId,jdbcType=VARCHAR},
+        is_avail = #{isAvail,jdbcType=VARCHAR},
+        remarks = #{remarks,jdbcType=VARCHAR},
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+        update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectByPage" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_sub_account
+    <where>
+      <if test="userNo != null and userNo != ''">
+        and `user_no` = #{userNo}
+      </if>
+      <if test="isAvail != null and isAvail != ''">
+        and `is_avail` = #{isAvail}
+      </if>
+    </where>
+  </select>
+  <select id="selectByUserNo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_sub_account where user_no = #{userNo} and is_avail = 'Y'
+  </select>
+  <select id="selectByParamsUnique" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_sub_account
+    <where>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+      <if test="userSubId != null and userSubId != ''">
+        and user_sub_id = #{userSubId}
+      </if>
+      <if test="isAvail != null and isAvail != ''">
+        and `is_avail` = #{isAvail}
+      </if>
+    </where>
+  </select>
+
+</mapper>

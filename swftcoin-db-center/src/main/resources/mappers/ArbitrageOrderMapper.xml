@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.arbitrageOrder.ArbitrageOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.arbitrageOrder.ArbitrageOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="exchange" jdbcType="CHAR" property="exchange" />
+    <result column="symbol" jdbcType="CHAR" property="symbol" />
+    <result column="order_id" jdbcType="CHAR" property="orderId" />
+    <result column="client_order_id" jdbcType="CHAR" property="clientOrderId" />
+    <result column="relate_order_id" jdbcType="CHAR" property="relateOrderId" />
+    <result column="price" jdbcType="CHAR" property="price" />
+    <result column="orig_qty" jdbcType="CHAR" property="origQty" />
+    <result column="executed_qty" jdbcType="CHAR" property="executedQty" />
+    <result column="cummulative_quote_qty" jdbcType="CHAR" property="cummulativeQuoteQty" />
+    <result column="status" jdbcType="CHAR" property="status" />
+    <result column="type" jdbcType="CHAR" property="type" />
+    <result column="sys_type" jdbcType="CHAR" property="sysType" />
+    <result column="side" jdbcType="CHAR" property="side" />
+    <result column="stop_price" jdbcType="CHAR" property="stopPrice" />
+    <result column="slippage_tolerance" jdbcType="CHAR" property="slippageTolerance" />
+    <result column="fee" jdbcType="CHAR" property="fee" />
+    <result column="pair_info_before" jdbcType="VARCHAR" property="pairInfoBefore" />
+    <result column="pair_info_after" jdbcType="VARCHAR" property="pairInfoAfter" />
+    <result column="remark" jdbcType="CHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, exchange, symbol, order_id, client_order_id, relate_order_id, price, orig_qty, 
+    executed_qty, cummulative_quote_qty, status, type, sys_type, side, stop_price, slippage_tolerance, 
+    fee, pair_info_before, pair_info_after, remark, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from arbitrage_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+    <select id="selectByRelateOrderId" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from arbitrage_order
+      where relate_order_id = #{relateOrderId,jdbcType=CHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from arbitrage_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.arbitrageOrder.ArbitrageOrderPO">
+    insert into arbitrage_order (id, exchange, symbol, 
+      order_id, client_order_id, relate_order_id, 
+      price, orig_qty, executed_qty, 
+      cummulative_quote_qty, status, type, 
+      sys_type, side, stop_price, slippage_tolerance, 
+      fee, pair_info_before, pair_info_after, 
+      remark, create_time, update_time
+      )
+    values (#{id,jdbcType=BIGINT}, #{exchange,jdbcType=CHAR}, #{symbol,jdbcType=CHAR}, 
+      #{orderId,jdbcType=CHAR}, #{clientOrderId,jdbcType=CHAR}, #{relateOrderId,jdbcType=CHAR}, 
+      #{price,jdbcType=CHAR}, #{origQty,jdbcType=CHAR}, #{executedQty,jdbcType=CHAR}, 
+      #{cummulativeQuoteQty,jdbcType=CHAR}, #{status,jdbcType=CHAR}, #{type,jdbcType=CHAR}, 
+      #{sysType,jdbcType=CHAR}, #{side,jdbcType=CHAR}, #{stopPrice,jdbcType=CHAR}, #{slippageTolerance,jdbcType=CHAR}, 
+      #{fee,jdbcType=CHAR}, #{pairInfoBefore}, #{pairInfoAfter},
+      #{remark,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.arbitrageOrder.ArbitrageOrderPO">
+    insert into arbitrage_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="exchange != null">
+        exchange,
+      </if>
+      <if test="symbol != null">
+        symbol,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="clientOrderId != null">
+        client_order_id,
+      </if>
+      <if test="relateOrderId != null">
+        relate_order_id,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="origQty != null">
+        orig_qty,
+      </if>
+      <if test="executedQty != null">
+        executed_qty,
+      </if>
+      <if test="cummulativeQuoteQty != null">
+        cummulative_quote_qty,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="sysType != null">
+        sys_type,
+      </if>
+      <if test="side != null">
+        side,
+      </if>
+      <if test="stopPrice != null">
+        stop_price,
+      </if>
+      <if test="slippageTolerance != null">
+        slippage_tolerance,
+      </if>
+      <if test="fee != null">
+        fee,
+      </if>
+      <if test="pairInfoBefore != null">
+        pair_info_before,
+      </if>
+      <if test="pairInfoAfter != null">
+        pair_info_after,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="exchange != null">
+        #{exchange,jdbcType=CHAR},
+      </if>
+      <if test="symbol != null">
+        #{symbol,jdbcType=CHAR},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=CHAR},
+      </if>
+      <if test="clientOrderId != null">
+        #{clientOrderId,jdbcType=CHAR},
+      </if>
+      <if test="relateOrderId != null">
+        #{relateOrderId,jdbcType=CHAR},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=CHAR},
+      </if>
+      <if test="origQty != null">
+        #{origQty,jdbcType=CHAR},
+      </if>
+      <if test="executedQty != null">
+        #{executedQty,jdbcType=CHAR},
+      </if>
+      <if test="cummulativeQuoteQty != null">
+        #{cummulativeQuoteQty,jdbcType=CHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=CHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=CHAR},
+      </if>
+      <if test="sysType != null">
+        #{sysType,jdbcType=CHAR},
+      </if>
+      <if test="side != null">
+        #{side,jdbcType=CHAR},
+      </if>
+      <if test="stopPrice != null">
+        #{stopPrice,jdbcType=CHAR},
+      </if>
+      <if test="slippageTolerance != null">
+        #{slippageTolerance,jdbcType=CHAR},
+      </if>
+      <if test="fee != null">
+        #{fee,jdbcType=CHAR},
+      </if>
+      <if test="pairInfoBefore != null">
+        #{pairInfoBefore},
+      </if>
+      <if test="pairInfoAfter != null">
+        #{pairInfoAfter},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.arbitrageOrder.ArbitrageOrderPO">
+    update arbitrage_order
+    <set>
+      <if test="exchange != null">
+        exchange = #{exchange,jdbcType=CHAR},
+      </if>
+      <if test="symbol != null">
+        symbol = #{symbol,jdbcType=CHAR},
+      </if>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=CHAR},
+      </if>
+      <if test="clientOrderId != null">
+        client_order_id = #{clientOrderId,jdbcType=CHAR},
+      </if>
+      <if test="relateOrderId != null">
+        relate_order_id = #{relateOrderId,jdbcType=CHAR},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=CHAR},
+      </if>
+      <if test="origQty != null">
+        orig_qty = #{origQty,jdbcType=CHAR},
+      </if>
+      <if test="executedQty != null">
+        executed_qty = #{executedQty,jdbcType=CHAR},
+      </if>
+      <if test="cummulativeQuoteQty != null">
+        cummulative_quote_qty = #{cummulativeQuoteQty,jdbcType=CHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=CHAR},
+      </if>
+      <if test="type != null">
+        type = #{type,jdbcType=CHAR},
+      </if>
+      <if test="sysType != null">
+        sys_type = #{sysType,jdbcType=CHAR},
+      </if>
+      <if test="side != null">
+        side = #{side,jdbcType=CHAR},
+      </if>
+      <if test="stopPrice != null">
+        stop_price = #{stopPrice,jdbcType=CHAR},
+      </if>
+      <if test="slippageTolerance != null">
+        slippage_tolerance = #{slippageTolerance,jdbcType=CHAR},
+      </if>
+      <if test="fee != null">
+        fee = #{fee,jdbcType=CHAR},
+      </if>
+      <if test="pairInfoBefore != null">
+        pair_info_before = #{pairInfoBefore},
+      </if>
+      <if test="pairInfoAfter != null">
+        pair_info_after = #{pairInfoAfter},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.arbitrageOrder.ArbitrageOrderPO">
+    update arbitrage_order
+    set exchange = #{exchange,jdbcType=CHAR},
+      symbol = #{symbol,jdbcType=CHAR},
+      order_id = #{orderId,jdbcType=CHAR},
+      client_order_id = #{clientOrderId,jdbcType=CHAR},
+      relate_order_id = #{relateOrderId,jdbcType=CHAR},
+      price = #{price,jdbcType=CHAR},
+      orig_qty = #{origQty,jdbcType=CHAR},
+      executed_qty = #{executedQty,jdbcType=CHAR},
+      cummulative_quote_qty = #{cummulativeQuoteQty,jdbcType=CHAR},
+      status = #{status,jdbcType=CHAR},
+      type = #{type,jdbcType=CHAR},
+      sys_type = #{sysType,jdbcType=CHAR},
+      side = #{side,jdbcType=CHAR},
+      stop_price = #{stopPrice,jdbcType=CHAR},
+      slippage_tolerance = #{slippageTolerance,jdbcType=CHAR},
+      fee = #{fee,jdbcType=CHAR},
+      pair_info_before = #{pairInfoBefore},
+      pair_info_after = #{pairInfoAfter},
+      remark = #{remark,jdbcType=CHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

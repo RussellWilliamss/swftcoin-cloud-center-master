@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.tokenKline.TokenKlineMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.tokenKline.TokenklinePO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="ts" jdbcType="BIGINT" property="ts" />
+    <result column="trade_pair" jdbcType="VARCHAR" property="tradePair" />
+    <result column="amount" jdbcType="VARCHAR" property="amount" />
+    <result column="vol" jdbcType="VARCHAR" property="vol" />
+    <result column="open" jdbcType="VARCHAR" property="open" />
+    <result column="close" jdbcType="VARCHAR" property="close" />
+    <result column="high" jdbcType="VARCHAR" property="high" />
+    <result column="low" jdbcType="VARCHAR" property="low" />
+    <result column="count" jdbcType="VARCHAR" property="count" />
+    <result column="k_type" jdbcType="VARCHAR" property="kType" />
+    <result column="token_contract" jdbcType="VARCHAR" property="tokenContract" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, ts, trade_pair, amount, vol, open, close, high, low, count, k_type, token_contract
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from token_kline
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_kline
+    <where>
+      <if test="tokenContract != null and tokenContract != ''">
+        and token_contract = #{tokenContract}
+      </if>
+      <if test="kType != null and kType != ''">
+        and k_type = #{kType}
+      </if>
+      <if test="ts != null and ts != ''">
+        and ts = #{ts}
+      </if>
+    </where>
+  </select>
+  <select id="selectListByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_kline
+    <where>
+      <if test="tokenContract != null and tokenContract != ''">
+        and token_contract = #{tokenContract}
+      </if>
+      <if test="kType != null and kType != ''">
+        and k_type = #{kType}
+      </if>
+      <if test="ts != null and ts != ''">
+        and ts = #{ts}
+      </if>
+    </where>
+    order by ts asc limit 500
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from token_kline
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.tokenKline.TokenklinePO">
+    insert into token_kline (id, ts, trade_pair, 
+      amount, vol, open, 
+      close, high, low, count, 
+      k_type, token_contract)
+    values (#{id,jdbcType=BIGINT}, #{ts,jdbcType=BIGINT}, #{tradePair,jdbcType=VARCHAR}, 
+      #{amount,jdbcType=VARCHAR}, #{vol,jdbcType=VARCHAR}, #{open,jdbcType=VARCHAR}, 
+      #{close,jdbcType=VARCHAR}, #{high,jdbcType=VARCHAR}, #{low,jdbcType=VARCHAR}, #{count,jdbcType=VARCHAR}, 
+      #{kType,jdbcType=VARCHAR}, #{tokenContract,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.tokenKline.TokenklinePO">
+    insert into token_kline
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="ts != null">
+        ts,
+      </if>
+      <if test="tradePair != null">
+        trade_pair,
+      </if>
+      <if test="amount != null">
+        amount,
+      </if>
+      <if test="vol != null">
+        vol,
+      </if>
+      <if test="open != null">
+        open,
+      </if>
+      <if test="close != null">
+        close,
+      </if>
+      <if test="high != null">
+        high,
+      </if>
+      <if test="low != null">
+        low,
+      </if>
+      <if test="count != null">
+        count,
+      </if>
+      <if test="kType != null">
+        k_type,
+      </if>
+      <if test="tokenContract != null">
+        token_contract,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="ts != null">
+        #{ts,jdbcType=BIGINT},
+      </if>
+      <if test="tradePair != null">
+        #{tradePair,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="vol != null">
+        #{vol,jdbcType=VARCHAR},
+      </if>
+      <if test="open != null">
+        #{open,jdbcType=VARCHAR},
+      </if>
+      <if test="close != null">
+        #{close,jdbcType=VARCHAR},
+      </if>
+      <if test="high != null">
+        #{high,jdbcType=VARCHAR},
+      </if>
+      <if test="low != null">
+        #{low,jdbcType=VARCHAR},
+      </if>
+      <if test="count != null">
+        #{count,jdbcType=VARCHAR},
+      </if>
+      <if test="kType != null">
+        #{kType,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenContract != null">
+        #{tokenContract,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.tokenKline.TokenklinePO">
+    update token_kline
+    <set>
+      <if test="ts != null">
+        ts = #{ts,jdbcType=BIGINT},
+      </if>
+      <if test="tradePair != null">
+        trade_pair = #{tradePair,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        amount = #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="vol != null">
+        vol = #{vol,jdbcType=VARCHAR},
+      </if>
+      <if test="open != null">
+        open = #{open,jdbcType=VARCHAR},
+      </if>
+      <if test="close != null">
+        close = #{close,jdbcType=VARCHAR},
+      </if>
+      <if test="high != null">
+        high = #{high,jdbcType=VARCHAR},
+      </if>
+      <if test="low != null">
+        low = #{low,jdbcType=VARCHAR},
+      </if>
+      <if test="count != null">
+        count = #{count,jdbcType=VARCHAR},
+      </if>
+      <if test="kType != null">
+        k_type = #{kType,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenContract != null">
+        token_contract = #{tokenContract,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.tokenKline.TokenklinePO">
+    update token_kline
+    set ts = #{ts,jdbcType=BIGINT},
+      trade_pair = #{tradePair,jdbcType=VARCHAR},
+      amount = #{amount,jdbcType=VARCHAR},
+      vol = #{vol,jdbcType=VARCHAR},
+      open = #{open,jdbcType=VARCHAR},
+      close = #{close,jdbcType=VARCHAR},
+      high = #{high,jdbcType=VARCHAR},
+      low = #{low,jdbcType=VARCHAR},
+      count = #{count,jdbcType=VARCHAR},
+      k_type = #{kType,jdbcType=VARCHAR},
+      token_contract = #{tokenContract,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

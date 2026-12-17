@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.platformAddress.PlatformAddressMapper">
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from platform_address
+        <where>
+            <if test="coinCode != '' and coinCode != null ">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="address != '' and address != null ">
+                and address = #{address}
+            </if>
+            <if test="isAvail != '' and isAvail != null ">
+                and is_avail = #{isAvail}
+            </if>
+            <if test="isUsed != '' and isUsed != null ">
+                and is_used = #{isUsed}
+            </if>
+            <if test="minBalance != null and minBalance != ''">
+                and `balance` <![CDATA[ > ]]> #{minBalance} + 0
+            </if>
+            <if test="maxBalance != null and maxBalance != ''">
+                and `balance` <![CDATA[ < ]]> #{maxBalance} + 0
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from platform_address
+        <where>
+            <if test="coinCode != '' and coinCode != null ">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="address != '' and address != null ">
+                and address = #{address}
+            </if>
+            <if test="isUsed != '' and isUsed != null ">
+                and is_used = #{isUsed}
+            </if>
+            <if test="isAvail != '' and isAvail != null ">
+                and is_avail = #{isAvail}
+            </if>
+            <if test="minBalance != null and minBalance != ''">
+                and `balance` <![CDATA[ > ]]> #{minBalance} + 0
+            </if>
+            <if test="maxBalance != null and maxBalance != ''">
+                and `balance` <![CDATA[ < ]]> #{maxBalance} + 0
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+    <select id="selectAmtByCode" resultType="java.lang.String">
+        select sum(balance) from platform_address where coin_code = #{coinCode}
+    </select>
+</mapper>

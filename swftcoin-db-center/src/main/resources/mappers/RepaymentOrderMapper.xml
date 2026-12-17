@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.repaymentOrder.RepaymentOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.repaymentOrder.RepaymentOrderPO">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="repayment_coin_code" jdbcType="VARCHAR" property="repaymentCoinCode" />
+    <result column="repayment_amount" jdbcType="VARCHAR" property="repaymentAmount" />
+    <result column="order_status" jdbcType="VARCHAR" property="orderStatus" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, order_id, repayment_coin_code, repayment_amount, order_status, create_time, 
+    update_time, ip, equipment_no, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from repayment_order
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from repayment_order
+      where order_id = #{orderId,jdbcType=VARCHAR}
+    </select>
+    <select id="selectByParamsPage" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from repayment_order
+      <where>
+        <if test="userNo != null and userNo != ''">
+          and user_no = #{userNo}
+        </if>
+      </where>
+      <include refid="orderBy" />
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from repayment_order
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.repaymentOrder.RepaymentOrderPO">
+    insert into repayment_order (id, user_no, order_id, 
+      repayment_coin_code, repayment_amount, order_status, 
+      create_time, update_time, ip, 
+      equipment_no, remark)
+    values (#{id,jdbcType=INTEGER}, #{userNo,jdbcType=VARCHAR}, #{orderId,jdbcType=VARCHAR}, 
+      #{repaymentCoinCode,jdbcType=VARCHAR}, #{repaymentAmount,jdbcType=VARCHAR}, #{orderStatus,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{ip,jdbcType=VARCHAR}, 
+      #{equipmentNo,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.repaymentOrder.RepaymentOrderPO">
+    insert into repayment_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="repaymentCoinCode != null">
+        repayment_coin_code,
+      </if>
+      <if test="repaymentAmount != null">
+        repayment_amount,
+      </if>
+      <if test="orderStatus != null">
+        order_status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="repaymentCoinCode != null">
+        #{repaymentCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="repaymentAmount != null">
+        #{repaymentAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="orderStatus != null">
+        #{orderStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.repaymentOrder.RepaymentOrderPO">
+    update repayment_order
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="repaymentCoinCode != null">
+        repayment_coin_code = #{repaymentCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="repaymentAmount != null">
+        repayment_amount = #{repaymentAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="orderStatus != null">
+        order_status = #{orderStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.repaymentOrder.RepaymentOrderPO">
+    update repayment_order
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      order_id = #{orderId,jdbcType=VARCHAR},
+      repayment_coin_code = #{repaymentCoinCode,jdbcType=VARCHAR},
+      repayment_amount = #{repaymentAmount,jdbcType=VARCHAR},
+      order_status = #{orderStatus,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      ip = #{ip,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+</mapper>

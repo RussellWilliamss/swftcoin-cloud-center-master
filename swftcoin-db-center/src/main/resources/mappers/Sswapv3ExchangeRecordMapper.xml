@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.sswapv3ExchangeRecord.Sswapv3ExchangeRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.sswapv3ExchangeRecord.Sswapv3ExchangeRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="from_amount" jdbcType="VARCHAR" property="fromAmount" />
+    <result column="from_coin_code" jdbcType="VARCHAR" property="fromCoinCode" />
+    <result column="to_amount" jdbcType="VARCHAR" property="toAmount" />
+    <result column="to_coin_code" jdbcType="VARCHAR" property="toCoinCode" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="source" jdbcType="VARCHAR" property="source" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="hash" jdbcType="VARCHAR" property="hash" />
+    <result column="to_hash" jdbcType="LONGVARCHAR" property="toHash" />
+    <result column="from_address" jdbcType="VARCHAR" property="fromAddress" />
+    <result column="to_address" jdbcType="VARCHAR" property="toAddress" />
+    <result column="from_token_address" jdbcType="VARCHAR" property="fromTokenAddress" />
+    <result column="to_token_address" jdbcType="VARCHAR" property="toTokenAddress" />
+    <result column="from_token_amount" jdbcType="VARCHAR" property="fromTokenAmount" />
+    <result column="to_token_amount" jdbcType="VARCHAR" property="toTokenAmount" />
+    <result column="slippage" jdbcType="VARCHAR" property="slippage" />
+    <result column="from_chain" jdbcType="VARCHAR" property="fromChain" />
+    <result column="to_chain" jdbcType="VARCHAR" property="toChain" />
+    <result column="dex_name" jdbcType="VARCHAR" property="dexName" />
+    <result column="crosschain_infos" jdbcType="LONGVARCHAR" property="crosschainInfos" />
+    <result column="from_data" jdbcType="LONGVARCHAR" property="fromData" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="refund_coin_amt" jdbcType="VARCHAR" property="refundCoinAmt" />
+    <result column="refund_hash" jdbcType="LONGVARCHAR" property="refund_hash" />
+    <result column="from_decimals" jdbcType="VARCHAR" property="fromDecimals" />
+    <result column="to_decimals" jdbcType="VARCHAR" property="toDecimals" />
+    <result column="finish_time" jdbcType="TIMESTAMP" property="finishTime" />
+    <result column="raw_data" jdbcType="LONGVARCHAR" property="rawData" />
+    <result column="push_time" jdbcType="TIMESTAMP" property="pushTime" />
+    <result column="expect_receive_coin_amt" jdbcType="VARCHAR" property="expectReceiveCoinAmt" />
+    <result column="partial_success" jdbcType="VARCHAR" property="partialSuccess" />
+    <result column="failed_reason" jdbcType="VARCHAR" property="failedReason" />
+    <result column="deal_receive_coin_amt" jdbcType="VARCHAR" property="dealReceiveCoinAmt" />
+    <result column="swap_usdt_amt" jdbcType="VARCHAR" property="swapUsdtAmt" />
+    <result column="fee_usdt_amt" jdbcType="VARCHAR" property="feeUsdtAmt" />
+    <result column="deposit_coin_fee_rate" jdbcType="VARCHAR" property="depositCoinFeeRate" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, order_id, from_amount, from_coin_code, to_amount, to_coin_code,
+     status, source, create_time, update_time, hash, to_hash,
+     from_address, to_address, from_token_address, to_token_address,
+     from_token_amount, to_token_amount, slippage, from_chain, to_chain,
+     dex_name, crosschain_infos, from_data, equipment_no, refund_coin_amt,
+     refund_hash, from_decimals, to_decimals, finish_time, raw_data,
+     push_time, expect_receive_coin_amt, partial_success, failed_reason,
+     deal_receive_coin_amt, swap_usdt_amt, fee_usdt_amt,deposit_coin_fee_rate
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from sswapv3_exchange_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from sswapv3_exchange_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.sswapv3ExchangeRecord.Sswapv3ExchangeRecordPO">
+    insert into sswapv3_exchange_record (id, order_id, from_amount, from_coin_code, to_amount, to_coin_code,
+     status, source, create_time, update_time, hash, to_hash,
+     from_address, to_address, from_token_address, to_token_address,
+     from_token_amount, to_token_amount, slippage, from_chain, to_chain,
+     dex_name, crosschain_infos, from_data, equipment_no, refund_coin_amt,
+     refund_hash, from_decimals, to_decimals, finish_time, raw_data,
+     push_time, expect_receive_coin_amt, partial_success, failed_reason,
+     deal_receive_coin_amt, swap_usdt_amt, fee_usdt_amt,deposit_coin_fee_rate
+      )
+    values (#{id,jdbcType=BIGINT}, #{orderId,jdbcType=VARCHAR}, #{fromAmount,jdbcType=VARCHAR},
+      #{fromCoinCode,jdbcType=VARCHAR}, #{toAmount,jdbcType=VARCHAR}, #{toCoinCode,jdbcType=VARCHAR},
+      #{status,jdbcType=VARCHAR}, #{source,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP},
+      #{updateTime,jdbcType=TIMESTAMP}, #{hash,jdbcType=VARCHAR}, #{toHash,jdbcType=LONGVARCHAR},
+      #{fromAddress,jdbcType=VARCHAR}, #{toAddress,jdbcType=VARCHAR}, #{fromTokenAddress,jdbcType=VARCHAR},
+      #{toTokenAddress,jdbcType=VARCHAR},
+      #{fromTokenAmount,jdbcType=VARCHAR}, #{toTokenAmount,jdbcType=VARCHAR},
+      #{slippage,jdbcType=VARCHAR}, #{fromChain,jdbcType=VARCHAR}, #{toChain,jdbcType=VARCHAR},
+      #{dexName,jdbcType=VARCHAR}, #{crosschainInfos,jdbcType=LONGVARCHAR}, #{fromData,jdbcType=LONGVARCHAR},
+      #{equipmentNo,jdbcType=VARCHAR}, #{refundCoinAmt,jdbcType=VARCHAR},
+       #{refundHash,jdbcType=LONGVARCHAR}, #{fromDecimals,jdbcType=VARCHAR},
+      #{toDecimals,jdbcType=VARCHAR}, #{finishTime,jdbcType=TIMESTAMP},
+      #{rawData,jdbcType=LONGVARCHAR}, #{pushTime,jdbcType=TIMESTAMP}, #{expectReceiveCoinAmt,jdbcType=VARCHAR},
+      #{partialSuccess,jdbcType=VARCHAR}, #{failedReason,jdbcType=VARCHAR}, #{dealReceiveCoinAmt,jdbcType=VARCHAR},
+      #{swapUsdtAmt,jdbcType=VARCHAR}, #{feeUsdtAmt,jdbcType=VARCHAR},#{depositCoinFeeRate,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.sswapv3ExchangeRecord.Sswapv3ExchangeRecordPO">
+    insert into sswapv3_exchange_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="fromAmount != null">
+        from_amount,
+      </if>
+      <if test="fromCoinCode != null">
+        from_coin_code,
+      </if>
+      <if test="toAmount != null">
+        to_amount,
+      </if>
+      <if test="toCoinCode != null">
+        to_coin_code,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="source != null">
+        source,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="hash != null">
+        hash,
+      </if>
+      <if test="toHash != null">
+        to_hash,
+      </if>
+      <if test="fromAddress != null">
+        from_address,
+      </if>
+      <if test="toAddress != null">
+        to_address,
+      </if>
+      <if test="fromTokenAddress != null">
+        from_token_address,
+      </if>
+      <if test="toTokenAddress != null">
+        to_token_address,
+      </if>
+      <if test="fromTokenAmount != null">
+        from_token_amount,
+      </if>
+      <if test="toTokenAmount != null">
+        to_token_amount,
+      </if>
+      <if test="slippage != null">
+        slippage,
+      </if>
+      <if test="fromChain != null">
+        from_chain,
+      </if>
+      <if test="toChain != null">
+        to_chain,
+      </if>
+      <if test="dexName != null">
+        dex_name,
+      </if>
+      <if test="crosschainInfos != null">
+        crosschain_infos,
+      </if>
+      <if test="fromData != null">
+        from_data,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="refundCoinAmt != null">
+        refund_coin_amt,
+      </if>
+      <if test="refundHash != null">
+        refund_hash,
+      </if>
+      <if test="fromDecimals != null">
+        from_decimals,
+      </if>
+      <if test="toDecimals != null">
+        to_decimals,
+      </if>
+      <if test="finishTime != null">
+        finish_time,
+      </if>
+      <if test="rawData != null">
+        raw_data,
+      </if>
+      <if test="pushTime != null">
+        push_time,
+      </if>
+      <if test="expectReceiveCoinAmt != null">
+        expect_receive_coin_amt,
+      </if>
+      <if test="partialSuccess != null">
+        partial_success,
+      </if>
+      <if test="failedReason != null">
+        failed_reason,
+      </if>
+      <if test="dealReceiveCoinAmt != null">
+        deal_receive_coin_amt,
+      </if>
+      <if test="swapUsdtAmt != null">
+        swap_usdt_amt,
+      </if>
+      <if test="feeUsdtAmt != null">
+        fee_usdt_amt,
+      </if>
+      <if test="depositCoinFeeRate != null">
+        deposit_coin_fee_rate,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAmount != null">
+        #{fromAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCoinCode != null">
+        #{fromCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="toAmount != null">
+        #{toAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="toCoinCode != null">
+        #{toCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        #{source,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="hash != null">
+        #{hash,jdbcType=VARCHAR},
+      </if>
+      <if test="toHash != null">
+        #{toHash,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="fromAddress != null">
+        #{fromAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="toAddress != null">
+        #{toAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="fromTokenAddress != null">
+        #{fromTokenAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="toTokenAddress != null">
+        #{toTokenAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="fromTokenAmount != null">
+        #{fromTokenAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="toTokenAmount != null">
+        #{toTokenAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="slippage != null">
+        #{slippage,jdbcType=VARCHAR},
+      </if>
+      <if test="fromChain != null">
+        #{fromChain,jdbcType=VARCHAR},
+      </if>
+      <if test="toChain != null">
+        #{toChain,jdbcType=VARCHAR},
+      </if>
+      <if test="dexName != null">
+        #{dexName,jdbcType=VARCHAR},
+      </if>
+      <if test="crosschainInfos != null">
+        #{crosschainInfos,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="fromData != null">
+        #{fromData,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="refundCoinAmt != null">
+        #{refundCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="refundHash != null">
+        #{refundHash,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="fromDecimals != null">
+        #{fromDecimals,jdbcType=VARCHAR},
+      </if>
+      <if test="toDecimals != null">
+        #{toDecimals,jdbcType=VARCHAR},
+      </if>
+      <if test="finishTime != null">
+        #{finishTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="rawData != null">
+        #{rawData,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="pushTime != null">
+        #{pushTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="expectReceiveCoinAmt != null">
+        #{expectReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="partialSuccess != null">
+        #{partialSuccess,jdbcType=VARCHAR},
+      </if>
+      <if test="failedReason != null">
+        #{failedReason,jdbcType=VARCHAR},
+      </if>
+      <if test="dealReceiveCoinAmt != null">
+        #{dealReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="swapUsdtAmt != null">
+        #{swapUsdtAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="feeUsdtAmt != null">
+        #{feeUsdtAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinReeRate != null">
+        #{depositCoinReeRate,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

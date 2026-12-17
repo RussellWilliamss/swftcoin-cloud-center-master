@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.stakingOrder.StakingOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.stakingOrder.StakingOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="amount" jdbcType="VARCHAR" property="amount" />
+    <result column="hash" jdbcType="VARCHAR" property="hash" />
+    <result column="to_address" jdbcType="VARCHAR" property="toAddress" />
+    <result column="interest_rate" jdbcType="VARCHAR" property="interestRate" />
+    <result column="nonce" jdbcType="VARCHAR" property="nonce" />
+    <result column="deposit_time" jdbcType="TIMESTAMP" property="depositTime" />
+    <result column="ransom_time" jdbcType="TIMESTAMP" property="ransomTime" />
+    <result column="total_revenue" jdbcType="VARCHAR" property="totalRevenue" />
+    <result column="unreceived_revenue" jdbcType="VARCHAR" property="unreceivedRevenue" />
+    <result column="last_revenue" jdbcType="VARCHAR" property="lastRevenue" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="source" jdbcType="VARCHAR" property="source" />
+    <result column="ip_address" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="port" jdbcType="VARCHAR" property="port" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="redemption_days" jdbcType="VARCHAR" property="redemptionDays" />
+    <result column="platform_source" jdbcType="VARCHAR" property="platformSource" />
+    <result column="utm_source" jdbcType="VARCHAR" property="utmSource" />
+    <result column="staking_address" jdbcType="VARCHAR" property="stakingAddress" />
+    <result column="resource_code" jdbcType="VARCHAR" property="resourceCode" />
+    <result column="renewal_days" jdbcType="VARCHAR" property="renewalDays" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, order_id, address, coin_code, amount, hash, to_address, interest_rate, nonce, deposit_time, ransom_time,
+    total_revenue, unreceived_revenue, last_revenue, status, source, ip_address, port, remark, create_time, update_time, redemption_days, platform_source, utm_source, staking_address, resource_code, renewal_days
+  </sql>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from staking_order
+    <where>
+      <if test="orderId != null and orderId != ''">
+        and order_id = #{orderId}
+      </if>
+      <if test="address != null and address != ''">
+        and address = #{address}
+      </if>
+      <if test="coinCode != null and coinCode != ''">
+        and coin_code = #{coinCode}
+      </if>
+      <if test="hash != null and hash != ''">
+        and hash = #{hash}
+      </if>
+      <if test="status != null and status != ''">
+        and status = #{status}
+      </if>
+      <if test="stakingAddress != null and stakingAddress != ''">
+        and staking_address = #{stakingAddress}
+      </if>
+    </where>
+  </select>
+  <select id="selectByParamsPage" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from staking_order
+    <where>
+      <if test="orderId != null and orderId != ''">
+        and order_id = #{orderId}
+      </if>
+      <if test="address != null and address != ''">
+        and address = #{address}
+      </if>
+      <if test="coinCode != null and coinCode != ''">
+        and coin_code = #{coinCode}
+      </if>
+      <if test="hash != null and hash != ''">
+        and hash = #{hash}
+      </if>
+      <if test="status != null and status != ''">
+        and status = #{status}
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from staking_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByOrderId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from staking_order
+    where order_id = #{orderId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from staking_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.stakingOrder.StakingOrderPO">
+    insert into staking_order (id, order_id, address, 
+      coin_code, amount, hash, to_address, interest_rate,
+      nonce, deposit_time, ransom_time, 
+      total_revenue, unreceived_revenue, last_revenue, 
+      status, source, ip_address, port, remark, create_time, update_time, redemption_days, platform_source ,utm_source,staking_address, resource_code, renewal_days
+      )
+    values (#{id,jdbcType=BIGINT}, #{orderId,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, 
+      #{coinCode,jdbcType=VARCHAR}, #{amount,jdbcType=VARCHAR}, #{hash,jdbcType=VARCHAR},
+      #{toAddress,jdbcType=VARCHAR},#{interestRate,jdbcType=VARCHAR},#{nonce,jdbcType=VARCHAR}, #{depositTime,jdbcType=TIMESTAMP},
+      #{ransomTime,jdbcType=TIMESTAMP},#{totalRevenue,jdbcType=VARCHAR},
+      #{unreceivedRevenue,jdbcType=VARCHAR}, #{lastRevenue,jdbcType=VARCHAR},
+      #{status,jdbcType=VARCHAR}, #{source,jdbcType=VARCHAR}, #{ipAddress,jdbcType=VARCHAR},
+      #{port,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{redemptionDays,jdbcType=VARCHAR},
+      #{platformSource,jdbcType=VARCHAR}, #{utmSource,jdbcType=VARCHAR}, #{stakingAddress,jdbcType=VARCHAR}, #{resourceCode,jdbcType=VARCHAR}, #{renewalDays,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.stakingOrder.StakingOrderPO">
+    insert into staking_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="address != null">
+        address,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="amount != null">
+        amount,
+      </if>
+      <if test="hash != null">
+        hash,
+      </if>
+      <if test="toAddress != null">
+        to_address,
+      </if>
+      <if test="interestRate != null">
+        interest_rate,
+      </if>
+      <if test="nonce != null">
+        nonce,
+      </if>
+      <if test="depositTime != null">
+        deposit_time,
+      </if>
+      <if test="ransomTime != null">
+        ransom_time,
+      </if>
+      <if test="totalRevenue != null">
+        total_revenue,
+      </if>
+      <if test="unreceivedRevenue != null">
+        unreceived_revenue,
+      </if>
+      <if test="lastRevenue != null">
+        last_revenue,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="source != null">
+        source,
+      </if>
+      <if test="ipAddress != null">
+        ip_address,
+      </if>
+      <if test="port != null">
+        port,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="redemptionDays != null">
+        redemption_days,
+      </if>
+      <if test="platformSource != null">
+        platform_source,
+      </if>
+      <if test="utmSource != null">
+        utm_source,
+      </if>
+      <if test="stakingAddress != null">
+        staking_address,
+      </if>
+      <if test="resourceCode != null">
+        resource_code,
+      </if>
+      <if test="renewalDays != null">
+        renewal_days,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="hash != null">
+        #{hash,jdbcType=VARCHAR},
+      </if>
+      <if test="toAddress != null">
+        #{toAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="interestRate != null">
+        #{interestRate,jdbcType=VARCHAR},
+      </if>
+      <if test="nonce != null">
+        #{nonce,jdbcType=VARCHAR},
+      </if>
+      <if test="depositTime != null">
+        #{depositTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ransomTime != null">
+        #{ransomTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="totalRevenue != null">
+        #{totalRevenue,jdbcType=VARCHAR},
+      </if>
+      <if test="unreceivedRevenue != null">
+        #{unreceivedRevenue,jdbcType=VARCHAR},
+      </if>
+      <if test="lastRevenue != null">
+        #{lastRevenue,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="redemptionDays != null">
+        #{redemptionDays,jdbcType=VARCHAR},
+      </if>
+      <if test="platformSource != null">
+        #{platformSource,jdbcType=VARCHAR},
+      </if>
+      <if test="utmSource != null">
+        #{utmSource,jdbcType=VARCHAR},
+      </if>
+      <if test="stakingAddress != null">
+        #{stakingAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="resourceCode != null">
+        #{resourceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="renewalDays != null">
+        #{renewalDays,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.stakingOrder.StakingOrderPO">
+    update staking_order
+    <set>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        address = #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        amount = #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="hash != null">
+        hash = #{hash,jdbcType=VARCHAR},
+      </if>
+      <if test="toAddress != null">
+        to_address = #{toAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="interestRate != null">
+        interest_rate = #{interestRate,jdbcType=VARCHAR},
+      </if>
+      <if test="depositTime != null">
+        deposit_time = #{depositTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ransomTime != null">
+        ransom_time = #{ransomTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="totalRevenue != null">
+        total_revenue = #{totalRevenue,jdbcType=VARCHAR},
+      </if>
+      <if test="unreceivedRevenue != null">
+        unreceived_revenue = #{unreceivedRevenue,jdbcType=VARCHAR},
+      </if>
+      <if test="lastRevenue != null">
+        last_revenue = #{lastRevenue,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        source = #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        ip_address = #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        port = #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="redemptionDays != null">
+        redemption_days = #{redemptionDays,jdbcType=VARCHAR},
+      </if>
+      <if test="platformSource != null">
+        platform_source = #{platformSource,jdbcType=VARCHAR},
+      </if>
+      <if test="utmSource != null">
+        utm_source = #{utmSource,jdbcType=VARCHAR},
+      </if>
+      <if test="stakingAddress != null">
+        staking_address = #{stakingAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="resourceCode != null">
+        resource_code = #{resourceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="renewalDays != null">
+        renewal_days = #{renewalDays,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.stakingOrder.StakingOrderPO">
+    update staking_order
+    set order_id = #{orderId,jdbcType=VARCHAR},
+      address = #{address,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      amount = #{amount,jdbcType=VARCHAR},
+      hash = #{hash,jdbcType=VARCHAR},
+        to_address = #{toAddress,jdbcType=VARCHAR},
+        interest_rate = #{interestRate,jdbcType=VARCHAR},
+      nonce = #{nonce,jdbcType=VARCHAR},
+      deposit_time = #{depositTime,jdbcType=TIMESTAMP},
+      ransom_time = #{ransomTime,jdbcType=TIMESTAMP},
+      total_revenue = #{totalRevenue,jdbcType=VARCHAR},
+      unreceived_revenue = #{unreceivedRevenue,jdbcType=VARCHAR},
+      last_revenue = #{lastRevenue,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      source = #{source,jdbcType=VARCHAR},
+      ip_address = #{ipAddress,jdbcType=VARCHAR},
+      port = #{port,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      redemption_days = #{redemptionDays,jdbcType=VARCHAR},
+      platform_source = #{platformSource,jdbcType=VARCHAR},
+      utm_source = #{utmSource,jdbcType=VARCHAR},
+      staking_address = #{stakingAddress,jdbcType=VARCHAR},
+      resource_code = #{resourceCode,jdbcType=VARCHAR},
+      renewal_days = #{renewalDays,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="totalDepositAmtByCoinCode" resultType="java.lang.String">
+    SELECT SUM(amount) FROM staking_order WHERE coin_code = #{coinCode,jdbcType=VARCHAR} AND redemption_days = #{redemptionDays,jdbcType=VARCHAR}  AND status != 'receive_complete'
+  </select>
+  <select id="totalRevenueAmtByCoinCode" resultType="java.lang.String">
+    SELECT SUM(total_revenue) FROM staking_order WHERE coin_code = #{coinCode,jdbcType=VARCHAR} AND redemption_days = #{redemptionDays,jdbcType=VARCHAR}  AND status != 'receive_complete'
+  </select>
+  <select id="totalDepositAmtByAddress" resultType="java.lang.String">
+    SELECT SUM(amount) FROM staking_order WHERE address = #{address,jdbcType=VARCHAR} AND status != 'receive_complete'
+  </select>
+
+  <select id="selectLikeByHash" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM staking_order
+    WHERE
+    hash LIKE concat('%', #{hash}, '%')
+  </select>
+  <select id="queryPositionList" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from staking_order
+    <where>
+      <if test="address != null and address != ''">
+        and address = #{address}
+      </if>
+      <if test="status != null and status != ''">
+        and status != #{status}
+      </if>
+    </where>
+  </select>
+</mapper>

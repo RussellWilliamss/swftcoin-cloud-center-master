@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.assetsCmcInfo.AssetsCmcInfoMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.assetsCmcInfo.AssetsCmcInfoPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="cmc_code_id" jdbcType="BIGINT" property="cmcCodeId" />
+    <result column="slug" jdbcType="VARCHAR" property="slug" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="my_coin_id" jdbcType="BIGINT" property="myCoinId" />
+    <result column="ticker_id" jdbcType="BIGINT" property="tickerId" />
+    <result column="percent" jdbcType="VARCHAR" property="percent" />
+    <result column="usdt_amt" jdbcType="VARCHAR" property="usdtAmt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_code, cmc_code_id, slug, create_time, update_time, my_coin_id, ticker_id, 
+    percent, usdt_amt
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from assets_cmc_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from assets_cmc_info
+  </select>
+  <select id="selectByCurrencyList" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from assets_cmc_info
+    where `coin_code` in
+    <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+      #{item}
+    </foreach>
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from assets_cmc_info
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.assetsCmcInfo.AssetsCmcInfoPO">
+    insert into assets_cmc_info (id, coin_code, cmc_code_id, 
+      slug, create_time, update_time, 
+      my_coin_id, ticker_id, percent, 
+      usdt_amt)
+    values (#{id,jdbcType=BIGINT}, #{coinCode,jdbcType=VARCHAR}, #{cmcCodeId,jdbcType=BIGINT}, 
+      #{slug,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{myCoinId,jdbcType=BIGINT}, #{tickerId,jdbcType=BIGINT}, #{percent,jdbcType=VARCHAR}, 
+      #{usdtAmt,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.assetsCmcInfo.AssetsCmcInfoPO">
+    insert into assets_cmc_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="cmcCodeId != null">
+        cmc_code_id,
+      </if>
+      <if test="slug != null">
+        slug,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="myCoinId != null">
+        my_coin_id,
+      </if>
+      <if test="tickerId != null">
+        ticker_id,
+      </if>
+      <if test="percent != null">
+        percent,
+      </if>
+      <if test="usdtAmt != null">
+        usdt_amt,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cmcCodeId != null">
+        #{cmcCodeId,jdbcType=BIGINT},
+      </if>
+      <if test="slug != null">
+        #{slug,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="myCoinId != null">
+        #{myCoinId,jdbcType=BIGINT},
+      </if>
+      <if test="tickerId != null">
+        #{tickerId,jdbcType=BIGINT},
+      </if>
+      <if test="percent != null">
+        #{percent,jdbcType=VARCHAR},
+      </if>
+      <if test="usdtAmt != null">
+        #{usdtAmt,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.assetsCmcInfo.AssetsCmcInfoPO">
+    update assets_cmc_info
+    <set>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cmcCodeId != null">
+        cmc_code_id = #{cmcCodeId,jdbcType=BIGINT},
+      </if>
+      <if test="slug != null">
+        slug = #{slug,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="myCoinId != null">
+        my_coin_id = #{myCoinId,jdbcType=BIGINT},
+      </if>
+      <if test="tickerId != null">
+        ticker_id = #{tickerId,jdbcType=BIGINT},
+      </if>
+      <if test="percent != null">
+        percent = #{percent,jdbcType=VARCHAR},
+      </if>
+      <if test="usdtAmt != null">
+        usdt_amt = #{usdtAmt,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.assetsCmcInfo.AssetsCmcInfoPO">
+    update assets_cmc_info
+    set coin_code = #{coinCode,jdbcType=VARCHAR},
+      cmc_code_id = #{cmcCodeId,jdbcType=BIGINT},
+      slug = #{slug,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      my_coin_id = #{myCoinId,jdbcType=BIGINT},
+      ticker_id = #{tickerId,jdbcType=BIGINT},
+      percent = #{percent,jdbcType=VARCHAR},
+      usdt_amt = #{usdtAmt,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <insert id="insertBatch">
+    insert into assets_cmc_info (id, coin_code, cmc_code_id,
+    slug, create_time, update_time,
+    my_coin_id, ticker_id, percent,
+    usdt_amt)
+    values
+    <foreach collection="list" item="item" separator="," close=";">
+      (
+      #{item.id,jdbcType=BIGINT}, #{item.coinCode,jdbcType=VARCHAR}, #{item.cmcCodeId,jdbcType=BIGINT},
+      #{item.slug,jdbcType=VARCHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.updateTime,jdbcType=TIMESTAMP},
+      #{item.myCoinId,jdbcType=BIGINT}, #{item.tickerId,jdbcType=BIGINT}, #{item.percent,jdbcType=VARCHAR},
+      #{item.usdtAmt,jdbcType=VARCHAR}
+      )
+    </foreach>
+  </insert>
+</mapper>

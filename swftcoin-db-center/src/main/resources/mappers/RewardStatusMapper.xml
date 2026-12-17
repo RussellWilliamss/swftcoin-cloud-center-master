@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.rewardStatus.RewardStatusMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.rewardStatus.RewardStatusPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="c1" jdbcType="VARCHAR" property="c1" />
+    <result column="c2" jdbcType="VARCHAR" property="c2" />
+    <result column="c3" jdbcType="VARCHAR" property="c3" />
+    <result column="c1_prize" jdbcType="VARCHAR" property="c1Prize" />
+    <result column="c2_prize" jdbcType="VARCHAR" property="c2Prize" />
+    <result column="c3_prize" jdbcType="VARCHAR" property="c3Prize" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, c1, c2, c3, c1_prize, c2_prize, c3_prize
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from reward_status
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+    <select id="selectByUserNo" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from reward_status
+      where user_no = #{userNo}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from reward_status
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.rewardStatus.RewardStatusPO">
+    insert into reward_status (id, user_no, c1, 
+      c2, c3, c1_prize, c2_prize, 
+      c3_prize)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{c1,jdbcType=VARCHAR}, 
+      #{c2,jdbcType=VARCHAR}, #{c3,jdbcType=VARCHAR}, #{c1Prize,jdbcType=VARCHAR}, #{c2Prize,jdbcType=VARCHAR}, 
+      #{c3Prize,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.rewardStatus.RewardStatusPO">
+    insert into reward_status
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="c1 != null">
+        c1,
+      </if>
+      <if test="c2 != null">
+        c2,
+      </if>
+      <if test="c3 != null">
+        c3,
+      </if>
+      <if test="c1Prize != null">
+        c1_prize,
+      </if>
+      <if test="c2Prize != null">
+        c2_prize,
+      </if>
+      <if test="c3Prize != null">
+        c3_prize,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="c1 != null">
+        #{c1,jdbcType=VARCHAR},
+      </if>
+      <if test="c2 != null">
+        #{c2,jdbcType=VARCHAR},
+      </if>
+      <if test="c3 != null">
+        #{c3,jdbcType=VARCHAR},
+      </if>
+      <if test="c1Prize != null">
+        #{c1Prize,jdbcType=VARCHAR},
+      </if>
+      <if test="c2Prize != null">
+        #{c2Prize,jdbcType=VARCHAR},
+      </if>
+      <if test="c3Prize != null">
+        #{c3Prize,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.rewardStatus.RewardStatusPO">
+    update reward_status
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="c1 != null">
+        c1 = #{c1,jdbcType=VARCHAR},
+      </if>
+      <if test="c2 != null">
+        c2 = #{c2,jdbcType=VARCHAR},
+      </if>
+      <if test="c3 != null">
+        c3 = #{c3,jdbcType=VARCHAR},
+      </if>
+      <if test="c1Prize != null">
+        c1_prize = #{c1Prize,jdbcType=VARCHAR},
+      </if>
+      <if test="c2Prize != null">
+        c2_prize = #{c2Prize,jdbcType=VARCHAR},
+      </if>
+      <if test="c3Prize != null">
+        c3_prize = #{c3Prize,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.rewardStatus.RewardStatusPO">
+    update reward_status
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      c1 = #{c1,jdbcType=VARCHAR},
+      c2 = #{c2,jdbcType=VARCHAR},
+      c3 = #{c3,jdbcType=VARCHAR},
+      c1_prize = #{c1Prize,jdbcType=VARCHAR},
+      c2_prize = #{c2Prize,jdbcType=VARCHAR},
+      c3_prize = #{c3Prize,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

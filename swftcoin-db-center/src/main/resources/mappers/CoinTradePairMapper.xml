@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coinTradePair.CoinTradePairMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.coinTradePair.CoinTradePairPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="trade_area" jdbcType="VARCHAR" property="tradeArea" />
+    <result column="trade_code" jdbcType="VARCHAR" property="tradeCode" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="is_show" jdbcType="VARCHAR" property="isShow" />
+    <result column="trade_fee_buy" jdbcType="VARCHAR" property="tradeFeeBuy" />
+    <result column="trade_fee_sell" jdbcType="VARCHAR" property="tradeFeeSell" />
+    <result column="trade_num_accuracy" jdbcType="INTEGER" property="tradeNumAccuracy" />
+    <result column="trade_price_accuracy" jdbcType="INTEGER" property="tradePriceAccuracy" />
+    <result column="allow_coin_low" jdbcType="VARCHAR" property="allowCoinLow" />
+    <result column="allow_trade_low" jdbcType="VARCHAR" property="allowTradeLow" />
+    <result column="limit_direct_num" jdbcType="VARCHAR" property="limitDirectNum" />
+    <result column="sort" jdbcType="INTEGER" property="sort" />
+    <result column="market_trade_num_accuracy" jdbcType="INTEGER" property="marketTradeNumAccuracy" />
+    <result column="market_price_rmb_accuracy" jdbcType="INTEGER" property="marketPriceRmbAccuracy" />
+    <result column="market_price_usdt_accuracy" jdbcType="INTEGER" property="marketPriceUsdtAccuracy" />
+    <result column="free_trade_acct" jdbcType="VARCHAR" property="freeTradeAcct" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.swftcoin.db.dao.coinTradePair.CoinTradePairPO">
+    <result column="free_trade_acct" jdbcType="LONGVARCHAR" property="freeTradeAcct" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, trade_area, trade_code, coin_code, is_show, trade_fee_buy, trade_fee_sell, trade_num_accuracy, 
+    trade_price_accuracy, allow_coin_low, allow_trade_low, limit_direct_num, sort, market_trade_num_accuracy, 
+    market_price_rmb_accuracy, market_price_usdt_accuracy,free_trade_acct, create_time, update_time
+  </sql>
+  <sql id="Blob_Column_List">
+    free_trade_acct
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from coin_trade_pair
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from coin_trade_pair
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.coinTradePair.CoinTradePairPO">
+    insert into coin_trade_pair (id, trade_area, trade_code, 
+      coin_code, is_show, trade_fee_buy, 
+      trade_fee_sell, trade_num_accuracy, trade_price_accuracy, 
+      allow_coin_low, allow_trade_low, limit_direct_num, 
+      sort, market_trade_num_accuracy, market_price_rmb_accuracy, 
+      market_price_usdt_accuracy, create_time, 
+      update_time, free_trade_acct)
+    values (#{id,jdbcType=BIGINT}, #{tradeArea,jdbcType=VARCHAR}, #{tradeCode,jdbcType=VARCHAR}, 
+      #{coinCode,jdbcType=VARCHAR}, #{isShow,jdbcType=VARCHAR}, #{tradeFeeBuy,jdbcType=VARCHAR}, 
+      #{tradeFeeSell,jdbcType=VARCHAR}, #{tradeNumAccuracy,jdbcType=INTEGER}, #{tradePriceAccuracy,jdbcType=INTEGER}, 
+      #{allowCoinLow,jdbcType=VARCHAR}, #{allowTradeLow,jdbcType=VARCHAR}, #{limitDirectNum,jdbcType=VARCHAR}, 
+      #{sort,jdbcType=INTEGER}, #{marketTradeNumAccuracy,jdbcType=INTEGER}, #{marketPriceRmbAccuracy,jdbcType=INTEGER}, 
+      #{marketPriceUsdtAccuracy,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{freeTradeAcct,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.coinTradePair.CoinTradePairPO">
+    insert into coin_trade_pair
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="tradeArea != null">
+        trade_area,
+      </if>
+      <if test="tradeCode != null">
+        trade_code,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="isShow != null">
+        is_show,
+      </if>
+      <if test="tradeFeeBuy != null">
+        trade_fee_buy,
+      </if>
+      <if test="tradeFeeSell != null">
+        trade_fee_sell,
+      </if>
+      <if test="tradeNumAccuracy != null">
+        trade_num_accuracy,
+      </if>
+      <if test="tradePriceAccuracy != null">
+        trade_price_accuracy,
+      </if>
+      <if test="allowCoinLow != null">
+        allow_coin_low,
+      </if>
+      <if test="allowTradeLow != null">
+        allow_trade_low,
+      </if>
+      <if test="limitDirectNum != null">
+        limit_direct_num,
+      </if>
+      <if test="sort != null">
+        sort,
+      </if>
+      <if test="marketTradeNumAccuracy != null">
+        market_trade_num_accuracy,
+      </if>
+      <if test="marketPriceRmbAccuracy != null">
+        market_price_rmb_accuracy,
+      </if>
+      <if test="marketPriceUsdtAccuracy != null">
+        market_price_usdt_accuracy,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="freeTradeAcct != null">
+        free_trade_acct,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="tradeArea != null">
+        #{tradeArea,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCode != null">
+        #{tradeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="isShow != null">
+        #{isShow,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeFeeBuy != null">
+        #{tradeFeeBuy,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeFeeSell != null">
+        #{tradeFeeSell,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeNumAccuracy != null">
+        #{tradeNumAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="tradePriceAccuracy != null">
+        #{tradePriceAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="allowCoinLow != null">
+        #{allowCoinLow,jdbcType=VARCHAR},
+      </if>
+      <if test="allowTradeLow != null">
+        #{allowTradeLow,jdbcType=VARCHAR},
+      </if>
+      <if test="limitDirectNum != null">
+        #{limitDirectNum,jdbcType=VARCHAR},
+      </if>
+      <if test="sort != null">
+        #{sort,jdbcType=INTEGER},
+      </if>
+      <if test="marketTradeNumAccuracy != null">
+        #{marketTradeNumAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="marketPriceRmbAccuracy != null">
+        #{marketPriceRmbAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="marketPriceUsdtAccuracy != null">
+        #{marketPriceUsdtAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="freeTradeAcct != null">
+        #{freeTradeAcct,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.coinTradePair.CoinTradePairPO">
+    update coin_trade_pair
+    <set>
+      <if test="tradeArea != null">
+        trade_area = #{tradeArea,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCode != null">
+        trade_code = #{tradeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="isShow != null">
+        is_show = #{isShow,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeFeeBuy != null">
+        trade_fee_buy = #{tradeFeeBuy,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeFeeSell != null">
+        trade_fee_sell = #{tradeFeeSell,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeNumAccuracy != null">
+        trade_num_accuracy = #{tradeNumAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="tradePriceAccuracy != null">
+        trade_price_accuracy = #{tradePriceAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="allowCoinLow != null">
+        allow_coin_low = #{allowCoinLow,jdbcType=VARCHAR},
+      </if>
+      <if test="allowTradeLow != null">
+        allow_trade_low = #{allowTradeLow,jdbcType=VARCHAR},
+      </if>
+      <if test="limitDirectNum != null">
+        limit_direct_num = #{limitDirectNum,jdbcType=VARCHAR},
+      </if>
+      <if test="sort != null">
+        sort = #{sort,jdbcType=INTEGER},
+      </if>
+      <if test="marketTradeNumAccuracy != null">
+        market_trade_num_accuracy = #{marketTradeNumAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="marketPriceRmbAccuracy != null">
+        market_price_rmb_accuracy = #{marketPriceRmbAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="marketPriceUsdtAccuracy != null">
+        market_price_usdt_accuracy = #{marketPriceUsdtAccuracy,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="freeTradeAcct != null">
+        free_trade_acct = #{freeTradeAcct,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.swftcoin.db.dao.coinTradePair.CoinTradePairPO">
+    update coin_trade_pair
+    set trade_area = #{tradeArea,jdbcType=VARCHAR},
+      trade_code = #{tradeCode,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      is_show = #{isShow,jdbcType=VARCHAR},
+      trade_fee_buy = #{tradeFeeBuy,jdbcType=VARCHAR},
+      trade_fee_sell = #{tradeFeeSell,jdbcType=VARCHAR},
+      trade_num_accuracy = #{tradeNumAccuracy,jdbcType=INTEGER},
+      trade_price_accuracy = #{tradePriceAccuracy,jdbcType=INTEGER},
+      allow_coin_low = #{allowCoinLow,jdbcType=VARCHAR},
+      allow_trade_low = #{allowTradeLow,jdbcType=VARCHAR},
+      limit_direct_num = #{limitDirectNum,jdbcType=VARCHAR},
+      sort = #{sort,jdbcType=INTEGER},
+      market_trade_num_accuracy = #{marketTradeNumAccuracy,jdbcType=INTEGER},
+      market_price_rmb_accuracy = #{marketPriceRmbAccuracy,jdbcType=INTEGER},
+      market_price_usdt_accuracy = #{marketPriceUsdtAccuracy,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      free_trade_acct = #{freeTradeAcct,jdbcType=LONGVARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.coinTradePair.CoinTradePairPO">
+    update coin_trade_pair
+    set trade_area = #{tradeArea,jdbcType=VARCHAR},
+      trade_code = #{tradeCode,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      is_show = #{isShow,jdbcType=VARCHAR},
+      trade_fee_buy = #{tradeFeeBuy,jdbcType=VARCHAR},
+      trade_fee_sell = #{tradeFeeSell,jdbcType=VARCHAR},
+      trade_num_accuracy = #{tradeNumAccuracy,jdbcType=INTEGER},
+      trade_price_accuracy = #{tradePriceAccuracy,jdbcType=INTEGER},
+      allow_coin_low = #{allowCoinLow,jdbcType=VARCHAR},
+      allow_trade_low = #{allowTradeLow,jdbcType=VARCHAR},
+      limit_direct_num = #{limitDirectNum,jdbcType=VARCHAR},
+      sort = #{sort,jdbcType=INTEGER},
+      market_trade_num_accuracy = #{marketTradeNumAccuracy,jdbcType=INTEGER},
+      market_price_rmb_accuracy = #{marketPriceRmbAccuracy,jdbcType=INTEGER},
+      market_price_usdt_accuracy = #{marketPriceUsdtAccuracy,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

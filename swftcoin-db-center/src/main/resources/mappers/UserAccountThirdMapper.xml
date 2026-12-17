@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.userAccountThird.UserAccountThirdMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.userAccountThird.UserAccountThirdPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="regist_time" jdbcType="TIMESTAMP" property="registTime" />
+    <result column="source_flag" jdbcType="VARCHAR" property="sourceFlag" />
+    <result column="kyc_state" jdbcType="VARCHAR" property="kycState" />
+    <result column="fail_reason" jdbcType="VARCHAR" property="failReason" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="check_success_time" jdbcType="TIMESTAMP" property="checkSuccessTime" />
+    <result column="check_fail_time" jdbcType="TIMESTAMP" property="checkFailTime" />
+    <result column="last_fail_reason" jdbcType="VARCHAR" property="lastFailReason" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, equipment_no, regist_time, source_flag, kyc_state, fail_reason, ip, check_success_time, check_fail_time, last_fail_reason, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from user_account_third
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="findByUserNo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_account_third
+    where user_no = #{userNo}
+  </select>
+    <select id="selectByParams" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from user_account_third
+      <where>
+        <if test="equipmentNo != null">
+          equipment_no = #{equipmentNo,jdbcType=VARCHAR}
+        </if>
+      </where>
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from user_account_third
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.userAccountThird.UserAccountThirdPO">
+    insert into user_account_third (id, user_no, equipment_no, 
+      regist_time, source_flag, kyc_state, 
+      fail_reason, ip, check_success_time, check_fail_time, last_fail_reason, update_time)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{equipmentNo,jdbcType=VARCHAR}, 
+      #{registTime,jdbcType=TIMESTAMP}, #{sourceFlag,jdbcType=VARCHAR}, #{kycState,jdbcType=VARCHAR}, 
+      #{failReason,jdbcType=VARCHAR}, #{ip,jdbcType=VARCHAR}, #{checkSuccessTime,jdbcType=TIMESTAMP},
+      #{checkFailTime,jdbcType=TIMESTAMP}, #{lastFailReason,jdbcType=VARCHAR}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.userAccountThird.UserAccountThirdPO">
+    insert into user_account_third
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="registTime != null">
+        regist_time,
+      </if>
+      <if test="sourceFlag != null">
+        source_flag,
+      </if>
+      <if test="kycState != null">
+        kyc_state,
+      </if>
+      <if test="failReason != null">
+        fail_reason,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="checkSuccessTime != null">
+        check_success_time,
+      </if>
+      <if test="checkFailTime != null">
+        check_fail_time,
+      </if>
+      <if test="lastFailReason != null">
+        last_fail_reason,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="registTime != null">
+        #{registTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sourceFlag != null">
+        #{sourceFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="kycState != null">
+        #{kycState,jdbcType=VARCHAR},
+      </if>
+      <if test="failReason != null">
+        #{failReason,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="checkSuccessTime != null">
+        #{checkSuccessTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="checkFailTime != null">
+        #{checkFailTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastFailReason != null">
+        #{lastFailReason,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.userAccountThird.UserAccountThirdPO">
+    update user_account_third
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="registTime != null">
+        regist_time = #{registTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sourceFlag != null">
+        source_flag = #{sourceFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="kycState != null">
+        kyc_state = #{kycState,jdbcType=VARCHAR},
+      </if>
+      <if test="failReason != null">
+        fail_reason = #{failReason,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="checkSuccessTime != null">
+        check_success_time = #{checkSuccessTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="checkFailTime != null">
+        check_fail_time = #{checkFailTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastFailReason != null">
+        last_fail_reason = #{lastFailReason,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.userAccountThird.UserAccountThirdPO">
+    update user_account_third
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      regist_time = #{registTime,jdbcType=TIMESTAMP},
+      source_flag = #{sourceFlag,jdbcType=VARCHAR},
+      kyc_state = #{kycState,jdbcType=VARCHAR},
+      fail_reason = #{failReason,jdbcType=VARCHAR},
+      ip = #{ip,jdbcType=VARCHAR},
+      check_success_time = #{checkSuccessTime,jdbcType=TIMESTAMP},
+      check_fail_time = #{checkFailTime,jdbcType=TIMESTAMP},
+      last_fail_reason = #{lastFailReason,jdbcType=VARCHAR},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

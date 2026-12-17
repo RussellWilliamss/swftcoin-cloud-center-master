@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.userTxRecord.UserTxRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.userTxRecord.UserTxRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="tx_id" jdbcType="VARCHAR" property="txId" />
+    <result column="change_flag" jdbcType="VARCHAR" property="changeFlag" />
+    <result column="change_balance" jdbcType="VARCHAR" property="changeBalance" />
+    <result column="change_before" jdbcType="VARCHAR" property="changeBefore" />
+    <result column="change_after" jdbcType="VARCHAR" property="changeAfter" />
+    <result column="trade_type" jdbcType="VARCHAR" property="tradeType" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="tx_status" jdbcType="VARCHAR" property="txStatus" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="serial_no" jdbcType="VARCHAR" property="serialNo" />
+    <result column="source_address" jdbcType="VARCHAR" property="sourceAddress" />
+    <result column="target_address" jdbcType="VARCHAR" property="targetAddress" />
+    <result column="target_user_no" jdbcType="VARCHAR" property="targetUserNo" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column=" user_language" jdbcType="VARCHAR" property="userLanguage" />
+    <result column="eq_usd_amt" jdbcType="VARCHAR" property="eqUsdAmt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, tx_id, change_flag, change_balance, change_before, change_after, trade_type, 
+    coin_code, tx_status, create_time, serial_no, source_address, target_address, target_user_no, 
+    ip, equipment_no, remark, update_time,user_language, eq_usd_amt
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from user_tx_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from user_tx_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.userTxRecord.UserTxRecordPO">
+    insert into user_tx_record (id, user_no, tx_id, 
+      change_flag, change_balance, change_before, 
+      change_after, trade_type, coin_code, 
+      tx_status, create_time, serial_no, 
+      source_address, target_address, target_user_no, 
+      ip, equipment_no, remark, 
+      update_time,user_language,eq_usd_amt)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{txId,jdbcType=VARCHAR}, 
+      #{changeFlag,jdbcType=VARCHAR}, #{changeBalance,jdbcType=VARCHAR}, #{changeBefore,jdbcType=VARCHAR}, 
+      #{changeAfter,jdbcType=VARCHAR}, #{tradeType,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{txStatus,jdbcType=VARCHAR}, now(), #{serialNo,jdbcType=VARCHAR},
+      #{sourceAddress,jdbcType=VARCHAR}, #{targetAddress,jdbcType=VARCHAR}, #{targetUserNo,jdbcType=VARCHAR}, 
+      #{ip,jdbcType=VARCHAR}, #{equipmentNo,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      now(), #{userLanguage,jdbcType=VARCHAR}, #{eqUsdAmt,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.userTxRecord.UserTxRecordPO">
+    insert into user_tx_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="txId != null">
+        tx_id,
+      </if>
+      <if test="changeFlag != null">
+        change_flag,
+      </if>
+      <if test="changeBalance != null">
+        change_balance,
+      </if>
+      <if test="changeBefore != null">
+        change_before,
+      </if>
+      <if test="changeAfter != null">
+        change_after,
+      </if>
+      <if test="tradeType != null">
+        trade_type,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="txStatus != null">
+        tx_status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="serialNo != null">
+        serial_no,
+      </if>
+      <if test="sourceAddress != null">
+        source_address,
+      </if>
+      <if test="targetAddress != null">
+        target_address,
+      </if>
+      <if test="targetUserNo != null">
+        target_user_no,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="userLanguage != null">
+        user_language,
+      </if>
+      <if test="eqUsdAmt != null">
+        eq_usd_amt,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="changeFlag != null">
+        #{changeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="changeBalance != null">
+        #{changeBalance,jdbcType=VARCHAR},
+      </if>
+      <if test="changeBefore != null">
+        #{changeBefore,jdbcType=VARCHAR},
+      </if>
+      <if test="changeAfter != null">
+        #{changeAfter,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeType != null">
+        #{tradeType,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="txStatus != null">
+        #{txStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="serialNo != null">
+        #{serialNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceAddress != null">
+        #{sourceAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="targetAddress != null">
+        #{targetAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="targetUserNo != null">
+        #{targetUserNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="userLanguage != null">
+        #{userLanguage,jdbcType=VARCHAR},
+      </if>
+      <if test="eqUsdAmt != null">
+        #{eqUsdAmt,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.userTxRecord.UserTxRecordPO">
+    update user_tx_record
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        tx_id = #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="changeFlag != null">
+        change_flag = #{changeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="changeBalance != null">
+        change_balance = #{changeBalance,jdbcType=VARCHAR},
+      </if>
+      <if test="changeBefore != null">
+        change_before = #{changeBefore,jdbcType=VARCHAR},
+      </if>
+      <if test="changeAfter != null">
+        change_after = #{changeAfter,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeType != null">
+        trade_type = #{tradeType,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="txStatus != null">
+        tx_status = #{txStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="serialNo != null">
+        serial_no = #{serialNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceAddress != null">
+        source_address = #{sourceAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="targetAddress != null">
+        target_address = #{targetAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="targetUserNo != null">
+        target_user_no = #{targetUserNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+        update_time = now(),
+      <if test="userLanguage != null">
+        userLanguage = #{userLanguage,jdbcType=VARCHAR},
+      </if>
+      <if test="eqUsdAmt != null">
+        eqUsdAmt = #{eqUsdAmt,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.userTxRecord.UserTxRecordPO">
+    update user_tx_record
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      tx_id = #{txId,jdbcType=VARCHAR},
+      change_flag = #{changeFlag,jdbcType=VARCHAR},
+      change_balance = #{changeBalance,jdbcType=VARCHAR},
+      change_before = #{changeBefore,jdbcType=VARCHAR},
+      change_after = #{changeAfter,jdbcType=VARCHAR},
+      trade_type = #{tradeType,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      tx_status = #{txStatus,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      serial_no = #{serialNo,jdbcType=VARCHAR},
+      source_address = #{sourceAddress,jdbcType=VARCHAR},
+      target_address = #{targetAddress,jdbcType=VARCHAR},
+      target_user_no = #{targetUserNo,jdbcType=VARCHAR},
+      ip = #{ip,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      update_time = now(),
+      user_language= #{userLanguage,jdbcType=VARCHAR},
+      eq_usd_amt= #{eqUsdAmt,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

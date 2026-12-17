@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.userAssetsInfoAddress1.UserAssetsInfoAddress1Mapper">
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from user_assets_info_address1
+        <where>
+            <if test="userNo != null and userNo != ''">
+                and `user_no` = #{userNo}
+            </if>
+            <if test="currencyType != null and currencyType != ''">
+                and currency_type = #{currencyType}
+            </if>
+            <if test="currencyAddress != null and currencyAddress != ''">
+                and currency_address = #{currencyAddress}
+            </if>
+            <if test="minAvailableAmount != null and minAvailableAmount != ''">
+                and available_amount <![CDATA[ > ]]> #{minAvailableAmount} + 0
+            </if>
+            <if test="maxAvailableAmount != null and maxAvailableAmount != ''">
+                and available_amount <![CDATA[ < ]]> #{maxAvailableAmount} + 0
+            </if>
+            <if test="minTotalAmount != null and minTotalAmount != ''">
+                and total_amount <![CDATA[ > ]]> #{minTotalAmount} + 0
+            </if>
+            <if test="maxTotalAmount != null and maxTotalAmount != ''">
+                and total_amount <![CDATA[ < ]]> #{maxTotalAmount} + 0
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+    <select id="selectAmtByCode" resultType="java.lang.String">
+        select sum(total_amount) from user_assets_info_address1 where currency_type = #{currencyType}
+    </select>
+
+</mapper>

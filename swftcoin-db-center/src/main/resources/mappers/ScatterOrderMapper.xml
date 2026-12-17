@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.scatterOrder.ScatterOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.scatterOrder.ScatterOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="deposit_coin_amt" jdbcType="VARCHAR" property="depositCoinAmt" />
+    <result column="deposit_coin_code" jdbcType="VARCHAR" property="depositCoinCode" />
+    <result column="receive_coin_amt" jdbcType="VARCHAR" property="receiveCoinAmt" />
+    <result column="receive_coin_code" jdbcType="VARCHAR" property="receiveCoinCode" />
+    <result column="fee" jdbcType="VARCHAR" property="fee" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="deal_finish_time" jdbcType="TIMESTAMP" property="dealFinishTime" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="source_type" jdbcType="VARCHAR" property="sourceType" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="port" jdbcType="VARCHAR" property="port" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="order_state" jdbcType="VARCHAR" property="orderState" />
+    <result column="batch_no" jdbcType="VARCHAR" property="batchNo" />
+    <result column="fee_rate" jdbcType="VARCHAR" property="feeRate" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, order_id, deposit_coin_amt, deposit_coin_code, receive_coin_amt, receive_coin_code, 
+    fee, create_time, update_time, deal_finish_time, equipment_no, source_type,
+    user_no, ip, port, remark, order_state, batch_no, fee_rate
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from scatter_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from scatter_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.scatterOrder.ScatterOrderPO">
+    insert into scatter_order (id, order_id, deposit_coin_amt, 
+      deposit_coin_code, receive_coin_amt, receive_coin_code, 
+      fee, create_time,
+      update_time, deal_finish_time, equipment_no, 
+      source_type, user_no, ip, 
+      port, remark, order_state, 
+      batch_no, fee_rate)
+    values (#{id,jdbcType=BIGINT}, #{orderId,jdbcType=VARCHAR}, #{depositCoinAmt,jdbcType=VARCHAR}, 
+      #{depositCoinCode,jdbcType=VARCHAR}, #{receiveCoinAmt,jdbcType=VARCHAR}, #{receiveCoinCode,jdbcType=VARCHAR}, 
+      #{fee,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP},
+      #{updateTime,jdbcType=TIMESTAMP}, #{dealFinishTime,jdbcType=TIMESTAMP}, #{equipmentNo,jdbcType=VARCHAR}, 
+      #{sourceType,jdbcType=VARCHAR}, #{userNo,jdbcType=VARCHAR}, #{ip,jdbcType=VARCHAR}, 
+      #{port,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{orderState,jdbcType=VARCHAR}, 
+      #{batchNo,jdbcType=VARCHAR}, #{feeRate,jdbcType=VARCHAR} )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.scatterOrder.ScatterOrderPO">
+    insert into scatter_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="depositCoinAmt != null">
+        deposit_coin_amt,
+      </if>
+      <if test="depositCoinCode != null">
+        deposit_coin_code,
+      </if>
+      <if test="receiveCoinAmt != null">
+        receive_coin_amt,
+      </if>
+      <if test="receiveCoinCode != null">
+        receive_coin_code,
+      </if>
+      <if test="fee != null">
+        fee,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="dealFinishTime != null">
+        deal_finish_time,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="sourceType != null">
+        source_type,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="port != null">
+        port,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="orderState != null">
+        order_state,
+      </if>
+      <if test="batchNo != null">
+        batch_no,
+      </if>
+      <if test="feeRate != null">
+        fee_rate,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinAmt != null">
+        #{depositCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinCode != null">
+        #{depositCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinAmt != null">
+        #{receiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinCode != null">
+        #{receiveCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fee != null">
+        #{fee,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dealFinishTime != null">
+        #{dealFinishTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceType != null">
+        #{sourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="orderState != null">
+        #{orderState,jdbcType=VARCHAR},
+      </if>
+      <if test="batchNo != null">
+        #{batch_no,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        #{feeRate,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.scatterOrder.ScatterOrderPO">
+    update scatter_order
+    <set>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinAmt != null">
+        deposit_coin_amt = #{depositCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinCode != null">
+        deposit_coin_code = #{depositCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinAmt != null">
+        receive_coin_amt = #{receiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinCode != null">
+        receive_coin_code = #{receiveCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fee != null">
+        fee = #{fee,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dealFinishTime != null">
+        deal_finish_time = #{dealFinishTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceType != null">
+        source_type = #{sourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        port = #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="orderState != null">
+        order_state = #{orderState,jdbcType=VARCHAR},
+      </if>
+      <if test="batchNo != null">
+        batch_no = #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        fee_rate = #{feeRate,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.scatterOrder.ScatterOrderPO">
+    update scatter_order
+    set order_id = #{orderId,jdbcType=VARCHAR},
+      deposit_coin_amt = #{depositCoinAmt,jdbcType=VARCHAR},
+      deposit_coin_code = #{depositCoinCode,jdbcType=VARCHAR},
+      receive_coin_amt = #{receiveCoinAmt,jdbcType=VARCHAR},
+      receive_coin_code = #{receiveCoinCode,jdbcType=VARCHAR},
+      fee = #{fee,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      deal_finish_time = #{dealFinishTime,jdbcType=TIMESTAMP},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      source_type = #{sourceType,jdbcType=VARCHAR},
+      user_no = #{userNo,jdbcType=VARCHAR},
+      ip = #{ip,jdbcType=VARCHAR},
+      port = #{port,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      order_state = #{orderState,jdbcType=VARCHAR},
+      fee_rate = #{feeRate,jdbcType=VARCHAR},
+      batch_no = #{batchNo,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

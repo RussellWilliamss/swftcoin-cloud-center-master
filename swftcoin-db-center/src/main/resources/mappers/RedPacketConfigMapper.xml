@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.redPacketConfig.RedPacketConfigMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.redPacketConfig.RedPacketConfigPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="total_num" jdbcType="VARCHAR" property="totalNum" />
+    <result column="total_amt" jdbcType="VARCHAR" property="totalAmt" />
+    <result column="min_amt" jdbcType="VARCHAR" property="minAmt" />
+    <result column="max_amt" jdbcType="VARCHAR" property="maxAmt" />
+    <result column="decimal_number" jdbcType="VARCHAR" property="decimalNumber" />
+    <result column="title_cn" jdbcType="VARCHAR" property="titleCn" />
+    <result column="title_en" jdbcType="VARCHAR" property="titleEn" />
+    <result column="is_decentralized" jdbcType="VARCHAR" property="isDecentralized" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_code, total_num, total_amt, min_amt, max_amt, decimal_number, title_cn, 
+    title_en, is_decentralized, create_time, update_time, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from red_packet_config
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+    <select id="selectByCoinCode" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from red_packet_config
+      where coin_code = #{coinCode}
+    </select>
+  <select id="selectListAll" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from red_packet_config
+  </select>
+  <select id="selectByParams" resultType="com.swftcoin.db.dao.redPacketConfig.RedPacketConfigPO">
+    select
+    <include refid="Base_Column_List" />
+    from red_packet_config
+    <where>
+      <if test="coinCode != '' and coinCode != null ">
+        and coin_code = #{coinCode}
+      </if>
+      <if test="totalNum != '' and totalNum != null ">
+        and total_num = #{totalNum}
+      </if>
+      <if test="totalAmt != '' and totalAmt != null ">
+        and total_amt = #{totalAmt}
+      </if>
+      <if test="minAmt != '' and minAmt != null ">
+        and min_amt = #{minAmt}
+      </if>
+      <if test="maxAmt != '' and maxAmt != null ">
+        and max_amt = #{maxAmt}
+      </if>
+      <if test="decimalNumber != '' and decimalNumber != null ">
+        and decimal_number = #{decimalNumber}
+      </if>
+      <if test="isDecentralized != '' and isDecentralized != null ">
+        and is_decentralized = #{isDecentralized}
+      </if>
+      <if test="coinCodeNotIn != null and coinCodeNotIn.size != 0">
+        and `coin_code` not in
+        <foreach collection="coinCodeNotIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+      <if test="coinCodeIn != null and coinCodeIn.size != 0">
+        and `coin_code` in
+        <foreach collection="coinCodeIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+    </where>
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from red_packet_config
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.redPacketConfig.RedPacketConfigPO">
+    insert into red_packet_config (id, coin_code, total_num, 
+      total_amt, min_amt, max_amt, 
+      decimal_number, title_cn, title_en, 
+      is_decentralized, create_time, update_time, 
+      remark)
+    values (#{id,jdbcType=BIGINT}, #{coinCode,jdbcType=VARCHAR}, #{totalNum,jdbcType=VARCHAR}, 
+      #{totalAmt,jdbcType=VARCHAR}, #{minAmt,jdbcType=VARCHAR}, #{maxAmt,jdbcType=VARCHAR}, 
+      #{decimalNumber,jdbcType=VARCHAR}, #{titleCn,jdbcType=VARCHAR}, #{titleEn,jdbcType=VARCHAR}, 
+      #{isDecentralized,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.redPacketConfig.RedPacketConfigPO">
+    insert into red_packet_config
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="totalNum != null">
+        total_num,
+      </if>
+      <if test="totalAmt != null">
+        total_amt,
+      </if>
+      <if test="minAmt != null">
+        min_amt,
+      </if>
+      <if test="maxAmt != null">
+        max_amt,
+      </if>
+      <if test="decimalNumber != null">
+        decimal_number,
+      </if>
+      <if test="titleCn != null">
+        title_cn,
+      </if>
+      <if test="titleEn != null">
+        title_en,
+      </if>
+      <if test="isDecentralized != null">
+        is_decentralized,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="totalNum != null">
+        #{totalNum,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmt != null">
+        #{totalAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="minAmt != null">
+        #{minAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="maxAmt != null">
+        #{maxAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="decimalNumber != null">
+        #{decimalNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="titleCn != null">
+        #{titleCn,jdbcType=VARCHAR},
+      </if>
+      <if test="titleEn != null">
+        #{titleEn,jdbcType=VARCHAR},
+      </if>
+      <if test="isDecentralized != null">
+        #{isDecentralized,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.redPacketConfig.RedPacketConfigPO">
+    update red_packet_config
+    <set>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="totalNum != null">
+        total_num = #{totalNum,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmt != null">
+        total_amt = #{totalAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="minAmt != null">
+        min_amt = #{minAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="maxAmt != null">
+        max_amt = #{maxAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="decimalNumber != null">
+        decimal_number = #{decimalNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="titleCn != null">
+        title_cn = #{titleCn,jdbcType=VARCHAR},
+      </if>
+      <if test="titleEn != null">
+        title_en = #{titleEn,jdbcType=VARCHAR},
+      </if>
+      <if test="isDecentralized != null">
+        is_decentralized = #{isDecentralized,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.redPacketConfig.RedPacketConfigPO">
+    update red_packet_config
+    set coin_code = #{coinCode,jdbcType=VARCHAR},
+      total_num = #{totalNum,jdbcType=VARCHAR},
+      total_amt = #{totalAmt,jdbcType=VARCHAR},
+      min_amt = #{minAmt,jdbcType=VARCHAR},
+      max_amt = #{maxAmt,jdbcType=VARCHAR},
+      decimal_number = #{decimalNumber,jdbcType=VARCHAR},
+      title_cn = #{titleCn,jdbcType=VARCHAR},
+      title_en = #{titleEn,jdbcType=VARCHAR},
+      is_decentralized = #{isDecentralized,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.callDataInfo.CallDataInfoMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.callDataInfo.CallDataInfoPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="r" jdbcType="VARCHAR" property="r" />
+    <result column="s" jdbcType="VARCHAR" property="s" />
+    <result column="v" jdbcType="VARCHAR" property="v" />
+    <result column="relation_order_id" jdbcType="VARCHAR" property="relationOrderId" />
+    <result column="call_data" jdbcType="VARCHAR" property="callData" />
+    <result column="gas_code" jdbcType="VARCHAR" property="gasCode" />
+    <result column="mainnet" jdbcType="VARCHAR" property="mainnet" />
+    <result column="gas_fee" jdbcType="VARCHAR" property="gasFee" />
+    <result column="gas_hash" jdbcType="VARCHAR" property="gasHash" />
+    <result column="call_data_hash" jdbcType="VARCHAR" property="callDataHash" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="deposit_coin_code" jdbcType="VARCHAR" property="depositCoinCode" />
+    <result column="user_address" jdbcType="VARCHAR" property="userAddress" />
+    <result column="is_delete" jdbcType="VARCHAR" property="isDelete" />
+    <result column="message_hash" jdbcType="VARCHAR" property="messageHash" />
+    <result column="raw_transaction" jdbcType="VARCHAR" property="rawTransaction" />
+    <result column="transaction_hash" jdbcType="VARCHAR" property="transactionHash" />
+    <result column="deposit_gas_fee_amt" jdbcType="VARCHAR" property="depositGasFeeAmt" />
+
+    <result column="gas_limit" jdbcType="VARCHAR" property="gasLimit" />
+    <result column="gas_price" jdbcType="VARCHAR" property="gasPrice" />
+    <result column="tx_info" jdbcType="VARCHAR" property="txInfo" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, create_time, update_time, r, s, v, relation_order_id, call_data, gas_code, mainnet, 
+    gas_fee, gas_hash, call_data_hash, status, deposit_coin_code, user_address, is_delete,
+    message_hash, raw_transaction, transaction_hash, deposit_gas_fee_amt, gas_limit, gas_price, tx_info
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from call_data_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByOrderId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from call_data_info
+    where relation_order_id = #{orderId,jdbcType=VARCHAR}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from call_data_info
+    <where>
+      <if test="status != null and status != ''">
+        and status = #{status}
+      </if>
+      <if test="statusIn != null and statusIn.size != 0">
+        and `status` in
+        <foreach collection="statusIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+      <if test="minCreateTime != null and minCreateTime != ''">
+        and create_time <![CDATA[ >= ]]> #{minCreateTime}
+      </if>
+    </where>
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from call_data_info
+    where id =  #{relationOrderId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.callDataInfo.CallDataInfoPO">
+    insert into call_data_info (id, create_time, update_time, 
+      r, s, v, relation_order_id, 
+      call_data, gas_code, mainnet, 
+      gas_fee, gas_hash, call_data_hash, 
+      status, deposit_coin_code, user_address, 
+      is_delete, message_hash, raw_transaction,
+      transaction_hash, deposit_gas_fee_amt, gas_limit, gas_price, tx_info)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{r,jdbcType=VARCHAR}, #{s,jdbcType=VARCHAR}, #{v,jdbcType=VARCHAR}, #{relationOrderId,jdbcType=VARCHAR}, 
+      #{callData,jdbcType=VARCHAR}, #{gasCode,jdbcType=VARCHAR}, #{mainnet,jdbcType=VARCHAR},
+      #{gasFee,jdbcType=VARCHAR}, #{gasHash,jdbcType=VARCHAR}, #{callDataHash,jdbcType=VARCHAR}, 
+      #{status,jdbcType=VARCHAR}, #{depositCoinCode,jdbcType=VARCHAR}, #{userAddress,jdbcType=VARCHAR}, 
+      #{isDelete,jdbcType=VARCHAR},  #{messageHash,jdbcType=VARCHAR}, #{rawTransaction,jdbcType=VARCHAR}),
+     #{transactionHash,jdbcType=VARCHAR}), #{depositGasFeeAmt,jdbcType=VARCHAR}), #{gasLimit,jdbcType=VARCHAR}), #{gasPrice,jdbcType=VARCHAR}), #{txInfo,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.callDataInfo.CallDataInfoPO">
+    insert into call_data_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="r != null">
+        r,
+      </if>
+      <if test="s != null">
+        s,
+      </if>
+      <if test="v != null">
+        v,
+      </if>
+      <if test="relationOrderId != null">
+        relation_order_id,
+      </if>
+      <if test="callData != null">
+        call_data,
+      </if>
+      <if test="gasCode != null">
+        gas_code,
+      </if>
+      <if test="mainnet != null">
+        mainnet,
+      </if>
+      <if test="gasFee != null">
+        gas_fee,
+      </if>
+      <if test="gasHash != null">
+        gas_hash,
+      </if>
+      <if test="callDataHash != null">
+        call_data_hash,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="depositCoinCode != null">
+        deposit_coin_code,
+      </if>
+      <if test="userAddress != null">
+        user_address,
+      </if>
+      <if test="isDelete != null">
+        is_delete,
+      </if>
+      <if test="messageHash != null">
+        message_hash,
+      </if>
+      <if test="rawTransaction != null">
+        raw_transaction,
+      </if>
+      <if test="transactionHash != null">
+        transaction_hash,
+      </if>
+      <if test="depositGasFeeAmt != null">
+        deposit_gas_fee_amt,
+      </if>
+      <if test="gasLimit != null">
+        gas_limit,
+      </if>
+      <if test="gasPrice != null">
+        gas_price,
+      </if>
+      <if test="txInfo != null">
+        tx_info,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="r != null">
+        #{r,jdbcType=VARCHAR},
+      </if>
+      <if test="s != null">
+        #{s,jdbcType=VARCHAR},
+      </if>
+      <if test="v != null">
+        #{v,jdbcType=VARCHAR},
+      </if>
+      <if test="relationOrderId != null">
+        #{relationOrderId,jdbcType=VARCHAR},
+      </if>
+      <if test="callData != null">
+        #{callData,jdbcType=VARCHAR},
+      </if>
+      <if test="gasCode != null">
+        #{gasCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mainnet != null">
+        #{mainnet,jdbcType=VARCHAR},
+      </if>
+      <if test="gasFee != null">
+        #{gasFee,jdbcType=VARCHAR},
+      </if>
+      <if test="gasHash != null">
+        #{gasHash,jdbcType=VARCHAR},
+      </if>
+      <if test="callDataHash != null">
+        #{callDataHash,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinCode != null">
+        #{depositCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="userAddress != null">
+        #{userAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="isDelete != null">
+        #{isDelete,jdbcType=VARCHAR},
+      </if>
+      <if test="messageHash != null">
+        #{messageHash,jdbcType=VARCHAR},
+      </if>
+      <if test="rawTransaction != null">
+        #{rawTransaction,jdbcType=VARCHAR},
+      </if>
+      <if test="transactionHash != null">
+        #{transactionHash,jdbcType=VARCHAR},
+      </if>
+      <if test="depositGasFeeAmt != null">
+        #{depositGasFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="gasLimit != null">
+        #{gasLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="gasPrice != null">
+        #{gasPrice,jdbcType=VARCHAR},
+      </if>
+      <if test="txInfo != null">
+        #{txInfo,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.callDataInfo.CallDataInfoPO">
+    update call_data_info
+    <set>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="r != null">
+        r = #{r,jdbcType=VARCHAR},
+      </if>
+      <if test="s != null">
+        s = #{s,jdbcType=VARCHAR},
+      </if>
+      <if test="v != null">
+        v = #{v,jdbcType=VARCHAR},
+      </if>
+      <if test="relationOrderId != null">
+        relation_order_id = #{relationOrderId,jdbcType=VARCHAR},
+      </if>
+      <if test="callData != null">
+        call_data = #{callData,jdbcType=VARCHAR},
+      </if>
+      <if test="gasCode != null">
+        gas_code = #{gasCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mainnet != null">
+        mainnet = #{mainnet,jdbcType=VARCHAR},
+      </if>
+      <if test="gasFee != null">
+        gas_fee = #{gasFee,jdbcType=VARCHAR},
+      </if>
+      <if test="gasHash != null">
+        gas_hash = #{gasHash,jdbcType=VARCHAR},
+      </if>
+      <if test="callDataHash != null">
+        call_data_hash = #{callDataHash,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinCode != null">
+        deposit_coin_code = #{depositCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="userAddress != null">
+        user_address = #{userAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="isDelete != null">
+        is_delete = #{isDelete,jdbcType=VARCHAR},
+      </if>
+      <if test="messageHash != null">
+        message_hash = #{messageHash,jdbcType=VARCHAR},
+      </if>
+      <if test="rawTransaction != null">
+        raw_transaction = #{rawTransaction,jdbcType=VARCHAR},
+      </if>
+      <if test="transactionHash != null">
+        transaction_hash = #{transactionHash,jdbcType=VARCHAR},
+      </if>
+      <if test="depositGasFeeAmt != null">
+        deposit_gas_fee_amt = #{depositGasFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="gasLimit != null">
+        gas_limit = #{gasLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="gasPrice != null">
+        gas_price = #{gasPrice,jdbcType=VARCHAR},
+      </if>
+      <if test="txInfo != null">
+        tx_info = #{txInfo,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.callDataInfo.CallDataInfoPO">
+    update call_data_info
+    set create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      r = #{r,jdbcType=VARCHAR},
+      s = #{s,jdbcType=VARCHAR},
+      v = #{v,jdbcType=VARCHAR},
+      relation_order_id = #{relationOrderId,jdbcType=VARCHAR},
+      call_data = #{callData,jdbcType=VARCHAR},
+      gas_code = #{gasCode,jdbcType=VARCHAR},
+      mainnet = #{mainnet,jdbcType=VARCHAR},
+      gas_fee = #{gasFee,jdbcType=VARCHAR},
+      gas_hash = #{gasHash,jdbcType=VARCHAR},
+      call_data_hash = #{callDataHash,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      deposit_coin_code = #{depositCoinCode,jdbcType=VARCHAR},
+      user_address = #{userAddress,jdbcType=VARCHAR},
+      is_delete = #{isDelete,jdbcType=VARCHAR},
+      message_hash = #{messageHash,jdbcType=VARCHAR},
+      raw_transaction = #{rawTransaction,jdbcType=VARCHAR},
+      transaction_hash = #{transactionHash,jdbcType=VARCHAR},
+      deposit_gas_fee_amt = #{depositGasFeeAmt,jdbcType=VARCHAR},
+      gas_limit = #{gasLimit,jdbcType=VARCHAR},
+      gas_price = #{gasPrice,jdbcType=VARCHAR},
+      tx_info = #{txInfo,jdbcType=VARCHAR}
+
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.sswapv3ExchangeRecord.Sswapv3ExchangeRecordMapper">
+
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+    <select id="selectByParamsPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from sswapv3_exchange_record
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="fromCoinCode != null and fromCoinCode != ''">
+                and from_coin_code = #{fromCoinCode}
+            </if>
+            <if test="toCoinCode != null and toCoinCode != ''">
+                and to_coin_code = #{toCoinCode}
+            </if>
+            <if test="sourceFlagList != null and sourceFlagList.size != 0">
+                and `source` in
+                <foreach collection="sourceFlagList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="startTime != null and startTime != ''">
+                and create_time <![CDATA[ >= ]]> #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                and create_time <![CDATA[ <= ]]> #{endTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `status` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `status` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        <include refid="orderBy" />
+    </select>
+
+    <select id="selectByParams" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from sswapv3_exchange_record
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="fromCoinCode != null and fromCoinCode != ''">
+                and from_coin_code = #{fromCoinCode}
+            </if>
+            <if test="toCoinCode != null and toCoinCode != ''">
+                and to_coin_code = #{toCoinCode}
+            </if>
+            <if test="sourceFlagList != null and sourceFlagList.size != 0">
+                and `source` in
+                <foreach collection="sourceFlagList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="startTime != null and startTime != ''">
+                and create_time <![CDATA[ >= ]]> #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                and create_time <![CDATA[ <= ]]> #{endTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `status` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `status` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+    </select>
+
+    <select id="selectFeeByParams" resultType="bigDecimal">
+        select
+        sum(fee_usdt_amt)
+        from sswapv3_exchange_record
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="fromCoinCode != null and fromCoinCode != ''">
+                and from_coin_code = #{fromCoinCode}
+            </if>
+            <if test="toCoinCode != null and toCoinCode != ''">
+                and to_coin_code = #{toCoinCode}
+            </if>
+            <if test="sourceFlagList != null and sourceFlagList.size != 0">
+                and `source` in
+                <foreach collection="sourceFlagList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="startTime != null and startTime != ''">
+                and create_time <![CDATA[ >= ]]> #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                and create_time <![CDATA[ <= ]]> #{endTime}
+            </if>
+            <if test="detailStateListIn != null and detailStateListIn.size != 0">
+                and `status` in
+                <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="detailStateListNotIn != null and detailStateListNotIn.size != 0">
+                and `status` not in
+                <foreach collection="detailStateListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+    </select>
+
+</mapper>

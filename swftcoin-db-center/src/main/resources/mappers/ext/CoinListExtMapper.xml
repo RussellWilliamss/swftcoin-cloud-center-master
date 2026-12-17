@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coinList.CoinListMapper">
+
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+    <select id="selectByParams" resultMap="BaseResultMap" parameterType="com.swftcoin.db.dao.coinList.CoinListExtPO">
+        select
+        <include refid="Base_Column_List" />
+        from coin_list
+        <where>
+            <if test="isSupportAdvanced != '' and isSupportAdvanced != null ">
+                and is_support_advanced = #{isSupportAdvanced}
+            </if>
+            <if test="isAvailable != '' and isAvailable != null ">
+                and is_available = #{isAvailable}
+            </if>
+            <if test="isStable != '' and isStable != null ">
+                and is_stable = #{isStable}
+            </if>
+            <if test="isOnline != '' and isOnline != null ">
+                and is_online = #{isOnline}
+            </if>
+            <if test="isStable != '' and isStable != null ">
+                and is_stable = #{isStable}
+            </if>
+            <if test="isNft != '' and isNft != null ">
+                and is_nft = #{isNft}
+            </if>
+            <if test="isDot != '' and isDot != null ">
+                and is_dot = #{isDot}
+            </if>
+            <if test="isGamefi != '' and isGamefi != null ">
+                and is_gamefi = #{isGamefi}
+            </if>
+            <if test="isCoinbase != '' and isCoinbase != null ">
+                and is_coinbase = #{isCoinbase}
+            </if>
+            <if test="mainNetwork != '' and mainNetwork != null ">
+                and main_network = #{mainNetwork}
+            </if>
+            <if test="coinCode != '' and coinCode != null ">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="contact != '' and contact != null ">
+                and contact = #{contact}
+            </if>
+            <if test="nftContact != '' and nftContact != null ">
+                and nft_contact = #{nftContact}
+            </if>
+            <if test="isPay != '' and isPay != null ">
+                and is_pay = #{isPay}
+            </if>
+            <if test="isRedPacket != '' and isRedPacket != null ">
+                and is_redpacket = #{isRedPacket}
+            </if>
+            <if test="addressSeries != '' and addressSeries != null ">
+                and address_series = #{addressSeries}
+            </if>
+            <if test="chainId != '' and chainId != null ">
+                and chain_id = #{chainId}
+            </if>
+            <if test="coinCodeNotIn != null and coinCodeNotIn.size != 0">
+                and `coin_code` not in
+                <foreach collection="coinCodeNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="coinCodeIn != null and coinCodeIn.size != 0">
+                and `coin_code` in
+                <foreach collection="coinCodeIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByCoinCode" resultMap="BaseResultMap" >
+        select
+        <include refid="Base_Column_List" />
+        from coin_list
+        where coin_code = #{coinCode}
+    </select>
+    <select id="selectLikeCoinCode" resultMap="BaseResultMap" parameterType="com.swftcoin.db.dao.coinList.CoinListExtPO">
+        select
+        <include refid="Base_Column_List" />
+        from coin_list
+        <where>
+            coin_code like #{coinCode}
+            <if test="isSupportAdvanced != '' and isSupportAdvanced != null ">
+                and is_support_advanced = #{isSupportAdvanced}
+            </if>
+        </where>
+    </select>
+    <select id="selectByContactAndChainId" resultMap="BaseResultMap" parameterType="com.swftcoin.db.dao.coinList.CoinListExtPO">
+        select
+        <include refid="Base_Column_List" />
+        from coin_list
+        <where>
+            <if test="nftContact != '' and nftContact != null ">
+                and nft_contact = #{nftContact}
+            </if>
+            <if test="chainId != '' and chainId != null ">
+                and chain_id = #{chainId}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectMainCode" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_list
+        where main_network = #{mainNetwork} and contact = ''
+    </select>
+
+    <select id="selectMainUSDT" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_list where main_network = #{mainNetwork} and coin_code like 'USDT(%)' and (contact is not null and contact != '');
+    </select>
+
+    <select id="selectMainETH" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_list where main_network = #{mainNetwork} and coin_code like 'ETH(%)';
+    </select>
+
+</mapper>

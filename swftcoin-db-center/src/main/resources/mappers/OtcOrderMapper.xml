@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.otcOrder.OtcOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.otcOrder.OtcOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="type" jdbcType="VARCHAR" property="type" />
+    <result column="base_on" jdbcType="VARCHAR" property="baseOn" />
+    <result column="coin_num" jdbcType="VARCHAR" property="coinNum" />
+    <result column="pay_money" jdbcType="VARCHAR" property="payMoney" />
+    <result column="instant" jdbcType="VARCHAR" property="instant" />
+    <result column="pay_method" jdbcType="VARCHAR" property="payMethod" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="pay_method_id" jdbcType="BIGINT" property="payMethodId" />
+    <result column="promise_user_no" jdbcType="VARCHAR" property="promiseUserNo" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="is_exchange" jdbcType="VARCHAR" property="isExchange" />
+    <result column="theory_rmb_instant" jdbcType="VARCHAR" property="theoryRmbInstant" />
+    <result column="promise_rmb_instant" jdbcType="VARCHAR" property="promiseRmbInstant" />
+    <result column="promise_coin_precision" jdbcType="INTEGER" property="promiseCoinPrecision" />
+    <result column="from_code" jdbcType="VARCHAR" property="fromCode" />
+    <result column="from_amt" jdbcType="VARCHAR" property="fromAmt" />
+    <result column="coin_instant" jdbcType="VARCHAR" property="coinInstant" />
+    <result column="to_code" jdbcType="VARCHAR" property="toCode" />
+    <result column="to_amt" jdbcType="VARCHAR" property="toAmt" />
+    <result column="actual_amt" jdbcType="VARCHAR" property="actualAmt" />
+    <result column="actual_coin_instant" jdbcType="VARCHAR" property="actualCoinInstant" />
+    <result column="exchange_status" jdbcType="VARCHAR" property="exchangeStatus" />
+    <result column="failed_reason" jdbcType="VARCHAR" property="failedReason" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, order_id, user_no, coin_code, type, base_on, coin_num, pay_money, instant, pay_method, 
+    status, pay_method_id, promise_user_no, ip, remark, create_time, update_time, is_exchange, 
+    theory_rmb_instant, promise_rmb_instant, promise_coin_precision, from_code, from_amt, 
+    coin_instant, to_code, to_amt, actual_amt, actual_coin_instant, exchange_status, 
+    failed_reason
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from otc_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from otc_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.otcOrder.OtcOrderPO">
+    insert into otc_order (id, order_id, user_no, 
+      coin_code, type, base_on, 
+      coin_num, pay_money, instant, 
+      pay_method, status, pay_method_id, 
+      promise_user_no, ip, remark, 
+      create_time, update_time, is_exchange, 
+      theory_rmb_instant, promise_rmb_instant, promise_coin_precision, 
+      from_code, from_amt, coin_instant, 
+      to_code, to_amt, actual_amt, 
+      actual_coin_instant, exchange_status, failed_reason
+      )
+    values (#{id,jdbcType=BIGINT}, #{orderId,jdbcType=VARCHAR}, #{userNo,jdbcType=VARCHAR}, 
+      #{coinCode,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR}, #{baseOn,jdbcType=VARCHAR}, 
+      #{coinNum,jdbcType=VARCHAR}, #{payMoney,jdbcType=VARCHAR}, #{instant,jdbcType=VARCHAR}, 
+      #{payMethod,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, #{payMethodId,jdbcType=BIGINT}, 
+      #{promiseUserNo,jdbcType=VARCHAR}, #{ip,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{isExchange,jdbcType=VARCHAR}, 
+      #{theoryRmbInstant,jdbcType=VARCHAR}, #{promiseRmbInstant,jdbcType=VARCHAR}, #{promiseCoinPrecision,jdbcType=INTEGER}, 
+      #{fromCode,jdbcType=VARCHAR}, #{fromAmt,jdbcType=VARCHAR}, #{coinInstant,jdbcType=VARCHAR}, 
+      #{toCode,jdbcType=VARCHAR}, #{toAmt,jdbcType=VARCHAR}, #{actualAmt,jdbcType=VARCHAR}, 
+      #{actualCoinInstant,jdbcType=VARCHAR}, #{exchangeStatus,jdbcType=VARCHAR}, #{failedReason,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.otcOrder.OtcOrderPO">
+    insert into otc_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="baseOn != null">
+        base_on,
+      </if>
+      <if test="coinNum != null">
+        coin_num,
+      </if>
+      <if test="payMoney != null">
+        pay_money,
+      </if>
+      <if test="instant != null">
+        instant,
+      </if>
+      <if test="payMethod != null">
+        pay_method,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="payMethodId != null">
+        pay_method_id,
+      </if>
+      <if test="promiseUserNo != null">
+        promise_user_no,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="isExchange != null">
+        is_exchange,
+      </if>
+      <if test="theoryRmbInstant != null">
+        theory_rmb_instant,
+      </if>
+      <if test="promiseRmbInstant != null">
+        promise_rmb_instant,
+      </if>
+      <if test="promiseCoinPrecision != null">
+        promise_coin_precision,
+      </if>
+      <if test="fromCode != null">
+        from_code,
+      </if>
+      <if test="fromAmt != null">
+        from_amt,
+      </if>
+      <if test="coinInstant != null">
+        coin_instant,
+      </if>
+      <if test="toCode != null">
+        to_code,
+      </if>
+      <if test="toAmt != null">
+        to_amt,
+      </if>
+      <if test="actualAmt != null">
+        actual_amt,
+      </if>
+      <if test="actualCoinInstant != null">
+        actual_coin_instant,
+      </if>
+      <if test="exchangeStatus != null">
+        exchange_status,
+      </if>
+      <if test="failedReason != null">
+        failed_reason,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="baseOn != null">
+        #{baseOn,jdbcType=VARCHAR},
+      </if>
+      <if test="coinNum != null">
+        #{coinNum,jdbcType=VARCHAR},
+      </if>
+      <if test="payMoney != null">
+        #{payMoney,jdbcType=VARCHAR},
+      </if>
+      <if test="instant != null">
+        #{instant,jdbcType=VARCHAR},
+      </if>
+      <if test="payMethod != null">
+        #{payMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="payMethodId != null">
+        #{payMethodId,jdbcType=BIGINT},
+      </if>
+      <if test="promiseUserNo != null">
+        #{promiseUserNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isExchange != null">
+        #{isExchange,jdbcType=VARCHAR},
+      </if>
+      <if test="theoryRmbInstant != null">
+        #{theoryRmbInstant,jdbcType=VARCHAR},
+      </if>
+      <if test="promiseRmbInstant != null">
+        #{promiseRmbInstant,jdbcType=VARCHAR},
+      </if>
+      <if test="promiseCoinPrecision != null">
+        #{promiseCoinPrecision,jdbcType=INTEGER},
+      </if>
+      <if test="fromCode != null">
+        #{fromCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAmt != null">
+        #{fromAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="coinInstant != null">
+        #{coinInstant,jdbcType=VARCHAR},
+      </if>
+      <if test="toCode != null">
+        #{toCode,jdbcType=VARCHAR},
+      </if>
+      <if test="toAmt != null">
+        #{toAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="actualAmt != null">
+        #{actualAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="actualCoinInstant != null">
+        #{actualCoinInstant,jdbcType=VARCHAR},
+      </if>
+      <if test="exchangeStatus != null">
+        #{exchangeStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="failedReason != null">
+        #{failedReason,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.otcOrder.OtcOrderPO">
+    update otc_order
+    <set>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        type = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="baseOn != null">
+        base_on = #{baseOn,jdbcType=VARCHAR},
+      </if>
+      <if test="coinNum != null">
+        coin_num = #{coinNum,jdbcType=VARCHAR},
+      </if>
+      <if test="payMoney != null">
+        pay_money = #{payMoney,jdbcType=VARCHAR},
+      </if>
+      <if test="instant != null">
+        instant = #{instant,jdbcType=VARCHAR},
+      </if>
+      <if test="payMethod != null">
+        pay_method = #{payMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="payMethodId != null">
+        pay_method_id = #{payMethodId,jdbcType=BIGINT},
+      </if>
+      <if test="promiseUserNo != null">
+        promise_user_no = #{promiseUserNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isExchange != null">
+        is_exchange = #{isExchange,jdbcType=VARCHAR},
+      </if>
+      <if test="theoryRmbInstant != null">
+        theory_rmb_instant = #{theoryRmbInstant,jdbcType=VARCHAR},
+      </if>
+      <if test="promiseRmbInstant != null">
+        promise_rmb_instant = #{promiseRmbInstant,jdbcType=VARCHAR},
+      </if>
+      <if test="promiseCoinPrecision != null">
+        promise_coin_precision = #{promiseCoinPrecision,jdbcType=INTEGER},
+      </if>
+      <if test="fromCode != null">
+        from_code = #{fromCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAmt != null">
+        from_amt = #{fromAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="coinInstant != null">
+        coin_instant = #{coinInstant,jdbcType=VARCHAR},
+      </if>
+      <if test="toCode != null">
+        to_code = #{toCode,jdbcType=VARCHAR},
+      </if>
+      <if test="toAmt != null">
+        to_amt = #{toAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="actualAmt != null">
+        actual_amt = #{actualAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="actualCoinInstant != null">
+        actual_coin_instant = #{actualCoinInstant,jdbcType=VARCHAR},
+      </if>
+      <if test="exchangeStatus != null">
+        exchange_status = #{exchangeStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="failedReason != null">
+        failed_reason = #{failedReason,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.otcOrder.OtcOrderPO">
+    update otc_order
+    set order_id = #{orderId,jdbcType=VARCHAR},
+      user_no = #{userNo,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      type = #{type,jdbcType=VARCHAR},
+      base_on = #{baseOn,jdbcType=VARCHAR},
+      coin_num = #{coinNum,jdbcType=VARCHAR},
+      pay_money = #{payMoney,jdbcType=VARCHAR},
+      instant = #{instant,jdbcType=VARCHAR},
+      pay_method = #{payMethod,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      pay_method_id = #{payMethodId,jdbcType=BIGINT},
+      promise_user_no = #{promiseUserNo,jdbcType=VARCHAR},
+      ip = #{ip,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      is_exchange = #{isExchange,jdbcType=VARCHAR},
+      theory_rmb_instant = #{theoryRmbInstant,jdbcType=VARCHAR},
+      promise_rmb_instant = #{promiseRmbInstant,jdbcType=VARCHAR},
+      promise_coin_precision = #{promiseCoinPrecision,jdbcType=INTEGER},
+      from_code = #{fromCode,jdbcType=VARCHAR},
+      from_amt = #{fromAmt,jdbcType=VARCHAR},
+      coin_instant = #{coinInstant,jdbcType=VARCHAR},
+      to_code = #{toCode,jdbcType=VARCHAR},
+      to_amt = #{toAmt,jdbcType=VARCHAR},
+      actual_amt = #{actualAmt,jdbcType=VARCHAR},
+      actual_coin_instant = #{actualCoinInstant,jdbcType=VARCHAR},
+      exchange_status = #{exchangeStatus,jdbcType=VARCHAR},
+      failed_reason = #{failedReason,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

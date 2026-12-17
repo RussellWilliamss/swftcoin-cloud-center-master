@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coldWalletBalance.ColdWalletBalanceMapper">
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from cold_wallet_balance
+        <where>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="coinCodeLike != null and coinCodeLike != ''">
+                and `coin_code` like CONCAT('%',#{coinCodeLike},'%')
+            </if>
+            <if test="coldAddress != null and coldAddress != ''">
+                and `cold_address` = #{coldAddress}
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from cold_wallet_balance
+        <where>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="coinCodeLike != null and coinCodeLike != ''">
+                and `coin_code` like CONCAT('%',#{coinCodeLike},'%')
+            </if>
+            <if test="coldAddress != null and coldAddress != ''">
+                and `cold_address` = #{coldAddress}
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+</mapper>

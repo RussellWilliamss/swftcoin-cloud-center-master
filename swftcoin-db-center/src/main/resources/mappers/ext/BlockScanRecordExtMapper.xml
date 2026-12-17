@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.blockScanRecord.BlockScanRecordMapper">
+
+    <select id="selectByTxId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from block_scan_record
+        WHERE tx_id = #{txId}
+    </select>
+
+    <select id="selectLikeByHash" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM block_scan_record
+        WHERE
+        tx_id LIKE concat('%', #{hash}, '%')
+    </select>
+
+</mapper>

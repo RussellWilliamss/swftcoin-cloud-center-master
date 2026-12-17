@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.purchaseRule.PurchaseRuleMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.purchaseRule.PurchaseRulePO">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="rule_id" jdbcType="VARCHAR" property="ruleId" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="discount" jdbcType="VARCHAR" property="discount" />
+    <result column="per_limit" jdbcType="VARCHAR" property="perLimit" />
+    <result column="left_limit" jdbcType="VARCHAR" property="leftLimit" />
+    <result column="total_limit" jdbcType="VARCHAR" property="totalLimit" />
+    <result column="fixed_limit" jdbcType="VARCHAR" property="fixedLimit" />
+    <result column="up_float" jdbcType="VARCHAR" property="upFloat" />
+    <result column="is_show" jdbcType="VARCHAR" property="isShow" />
+    <result column="wallet_force_show" jdbcType="VARCHAR" property="walletForceShow" />
+    <result column="exchange_code" jdbcType="VARCHAR" property="exchangeCode" />
+    <result column="exchange_rate" jdbcType="VARCHAR" property="exchangeRate" />
+    <result column="release_rule" jdbcType="VARCHAR" property="releaseRule" />
+    <result column="period" jdbcType="VARCHAR" property="period" />
+    <result column="begin_time" jdbcType="TIMESTAMP" property="beginTime" />
+    <result column="end_time" jdbcType="TIMESTAMP" property="endTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, rule_id, coin_code, discount, per_limit, left_limit, total_limit, fixed_limit, 
+    up_float, is_show, wallet_force_show, exchange_code, exchange_rate, release_rule, 
+    period, begin_time, end_time, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from purchase_rule
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <select id="selectByIsShow" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from purchase_rule
+    where is_show = #{isShow}
+  </select>
+  <select id="selectByCoinCode" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from purchase_rule
+    where coin_code = #{coinCode} and is_show = 'Y'
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from purchase_rule
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.purchaseRule.PurchaseRulePO">
+    insert into purchase_rule (id, rule_id, coin_code, 
+      discount, per_limit, left_limit, 
+      total_limit, fixed_limit, up_float, 
+      is_show, wallet_force_show, exchange_code, 
+      exchange_rate, release_rule, period, 
+      begin_time, end_time, create_time, 
+      update_time)
+    values (#{id,jdbcType=INTEGER}, #{ruleId,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{discount,jdbcType=VARCHAR}, #{perLimit,jdbcType=VARCHAR}, #{leftLimit,jdbcType=VARCHAR}, 
+      #{totalLimit,jdbcType=VARCHAR}, #{fixedLimit,jdbcType=VARCHAR}, #{upFloat,jdbcType=VARCHAR}, 
+      #{isShow,jdbcType=VARCHAR}, #{walletForceShow,jdbcType=VARCHAR}, #{exchangeCode,jdbcType=VARCHAR}, 
+      #{exchangeRate,jdbcType=VARCHAR}, #{releaseRule,jdbcType=VARCHAR}, #{period,jdbcType=VARCHAR}, 
+      #{beginTime,jdbcType=TIMESTAMP}, #{endTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.purchaseRule.PurchaseRulePO">
+    insert into purchase_rule
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="ruleId != null">
+        rule_id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="discount != null">
+        discount,
+      </if>
+      <if test="perLimit != null">
+        per_limit,
+      </if>
+      <if test="leftLimit != null">
+        left_limit,
+      </if>
+      <if test="totalLimit != null">
+        total_limit,
+      </if>
+      <if test="fixedLimit != null">
+        fixed_limit,
+      </if>
+      <if test="upFloat != null">
+        up_float,
+      </if>
+      <if test="isShow != null">
+        is_show,
+      </if>
+      <if test="walletForceShow != null">
+        wallet_force_show,
+      </if>
+      <if test="exchangeCode != null">
+        exchange_code,
+      </if>
+      <if test="exchangeRate != null">
+        exchange_rate,
+      </if>
+      <if test="releaseRule != null">
+        release_rule,
+      </if>
+      <if test="period != null">
+        period,
+      </if>
+      <if test="beginTime != null">
+        begin_time,
+      </if>
+      <if test="endTime != null">
+        end_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="ruleId != null">
+        #{ruleId,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="discount != null">
+        #{discount,jdbcType=VARCHAR},
+      </if>
+      <if test="perLimit != null">
+        #{perLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="leftLimit != null">
+        #{leftLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="totalLimit != null">
+        #{totalLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="fixedLimit != null">
+        #{fixedLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="upFloat != null">
+        #{upFloat,jdbcType=VARCHAR},
+      </if>
+      <if test="isShow != null">
+        #{isShow,jdbcType=VARCHAR},
+      </if>
+      <if test="walletForceShow != null">
+        #{walletForceShow,jdbcType=VARCHAR},
+      </if>
+      <if test="exchangeCode != null">
+        #{exchangeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="exchangeRate != null">
+        #{exchangeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="releaseRule != null">
+        #{releaseRule,jdbcType=VARCHAR},
+      </if>
+      <if test="period != null">
+        #{period,jdbcType=VARCHAR},
+      </if>
+      <if test="beginTime != null">
+        #{beginTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endTime != null">
+        #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.purchaseRule.PurchaseRulePO">
+    update purchase_rule
+    <set>
+      <if test="ruleId != null">
+        rule_id = #{ruleId,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="discount != null">
+        discount = #{discount,jdbcType=VARCHAR},
+      </if>
+      <if test="perLimit != null">
+        per_limit = #{perLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="leftLimit != null">
+        left_limit = #{leftLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="totalLimit != null">
+        total_limit = #{totalLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="fixedLimit != null">
+        fixed_limit = #{fixedLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="upFloat != null">
+        up_float = #{upFloat,jdbcType=VARCHAR},
+      </if>
+      <if test="isShow != null">
+        is_show = #{isShow,jdbcType=VARCHAR},
+      </if>
+      <if test="walletForceShow != null">
+        wallet_force_show = #{walletForceShow,jdbcType=VARCHAR},
+      </if>
+      <if test="exchangeCode != null">
+        exchange_code = #{exchangeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="exchangeRate != null">
+        exchange_rate = #{exchangeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="releaseRule != null">
+        release_rule = #{releaseRule,jdbcType=VARCHAR},
+      </if>
+      <if test="period != null">
+        period = #{period,jdbcType=VARCHAR},
+      </if>
+      <if test="beginTime != null">
+        begin_time = #{beginTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endTime != null">
+        end_time = #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.purchaseRule.PurchaseRulePO">
+    update purchase_rule
+    set rule_id = #{ruleId,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      discount = #{discount,jdbcType=VARCHAR},
+      per_limit = #{perLimit,jdbcType=VARCHAR},
+      left_limit = #{leftLimit,jdbcType=VARCHAR},
+      total_limit = #{totalLimit,jdbcType=VARCHAR},
+      fixed_limit = #{fixedLimit,jdbcType=VARCHAR},
+      up_float = #{upFloat,jdbcType=VARCHAR},
+      is_show = #{isShow,jdbcType=VARCHAR},
+      wallet_force_show = #{walletForceShow,jdbcType=VARCHAR},
+      exchange_code = #{exchangeCode,jdbcType=VARCHAR},
+      exchange_rate = #{exchangeRate,jdbcType=VARCHAR},
+      release_rule = #{releaseRule,jdbcType=VARCHAR},
+      period = #{period,jdbcType=VARCHAR},
+      begin_time = #{beginTime,jdbcType=TIMESTAMP},
+      end_time = #{endTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

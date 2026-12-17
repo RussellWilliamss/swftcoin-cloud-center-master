@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coinList.CoinListMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.coinList.CoinListPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_all_code" jdbcType="VARCHAR" property="coinAllCode" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="coin_name" jdbcType="VARCHAR" property="coinName" />
+    <result column="coin_image_url" jdbcType="VARCHAR" property="coinImageUrl" />
+    <result column="is_online" jdbcType="VARCHAR" property="isOnline" />
+    <result column="is_charge" jdbcType="VARCHAR" property="isCharge" />
+    <result column="is_withdraw" jdbcType="VARCHAR" property="isWithdraw" />
+    <result column="is_transfer" jdbcType="VARCHAR" property="isTransfer" />
+    <result column="is_available" jdbcType="VARCHAR" property="isAvailable" />
+    <result column="is_support_advanced" jdbcType="VARCHAR" property="isSupportAdvanced" />
+    <result column="is_revert" jdbcType="VARCHAR" property="isRevert" />
+    <result column="is_stable" jdbcType="VARCHAR" property="isStable" />
+    <result column="is_defi" jdbcType="VARCHAR" property="isDefi" />
+    <result column="is_nft" jdbcType="VARCHAR" property="isNft" />
+    <result column="is_bsc" jdbcType="VARCHAR" property="isBsc" />
+    <result column="is_heco" jdbcType="VARCHAR" property="isHeco" />
+    <result column="is_dot" jdbcType="VARCHAR" property="isDot" />
+    <result column="is_gamefi" jdbcType="VARCHAR" property="isGamefi" />
+    <result column="is_coinbase" jdbcType="VARCHAR" property="isCoinbase" />
+    <result column="main_network" jdbcType="VARCHAR" property="mainNetwork" />
+    <result column="contact" jdbcType="VARCHAR" property="contact" />
+    <result column="nft_contact" jdbcType="VARCHAR" property="nftContact" />
+    <result column="coin_decimal" jdbcType="INTEGER" property="coinDecimal" />
+    <result column="coin_version" jdbcType="INTEGER" property="coinVersion" />
+    <result column="score" jdbcType="REAL" property="score" />
+    <result column="draw_tips" jdbcType="VARCHAR" property="drawTips" />
+    <result column="contract_code" jdbcType="VARCHAR" property="contractCode" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="is_support_fio" jdbcType="VARCHAR" property="isSupportFio" />
+    <result column="deposit_min" jdbcType="VARCHAR" property="depositMin" />
+    <result column="is_redpacket" jdbcType="VARCHAR" property="isRedPacket" />
+    <result column="is_pay" jdbcType="VARCHAR" property="isPay" />
+    <result column="chain_id" jdbcType="VARCHAR" property="chainId" />
+    <result column="address_series" jdbcType="VARCHAR" property="addressSeries" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_all_code, coin_code, coin_name, coin_image_url, is_online, is_charge, is_withdraw, 
+    is_transfer, is_available, is_support_advanced, is_revert, is_stable, is_defi, is_nft, 
+    is_bsc, is_heco, is_dot, is_coinbase, main_network, contact, coin_decimal, coin_version, 
+    score, draw_tips, remark, create_time, update_time, contract_code, nft_contact, is_gamefi, is_support_fio, deposit_min, is_redpacket, is_pay, chain_id, address_series
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from coin_list
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from coin_list
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.coinList.CoinListPO">
+    insert into coin_list (id, coin_all_code, coin_code, 
+      coin_name, coin_image_url, is_online, 
+      is_charge, is_withdraw, is_transfer, 
+      is_available, is_support_advanced, is_revert, 
+      is_stable, is_defi, is_nft, 
+      is_bsc, is_heco, is_dot, 
+      is_coinbase, main_network, contact, 
+      coin_decimal, coin_version, score, 
+      draw_tips, remark, create_time, contract_code,
+      update_time, nft_contact, is_gamefi, is_support_fio, deposit_min, is_redpacket, is_pay, chain_id, address_series)
+    values (#{id,jdbcType=BIGINT}, #{coinAllCode,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{coinName,jdbcType=VARCHAR}, #{coinImageUrl,jdbcType=VARCHAR}, #{isOnline,jdbcType=VARCHAR}, 
+      #{isCharge,jdbcType=VARCHAR}, #{isWithdraw,jdbcType=VARCHAR}, #{isTransfer,jdbcType=VARCHAR}, 
+      #{isAvailable,jdbcType=VARCHAR}, #{isSupportAdvanced,jdbcType=VARCHAR}, #{isRevert,jdbcType=VARCHAR}, 
+      #{isStable,jdbcType=VARCHAR}, #{isDefi,jdbcType=VARCHAR}, #{isNft,jdbcType=VARCHAR}, 
+      #{isBsc,jdbcType=VARCHAR}, #{isHeco,jdbcType=VARCHAR}, #{isDot,jdbcType=VARCHAR}, 
+      #{isCoinbase,jdbcType=VARCHAR}, #{mainNetwork,jdbcType=VARCHAR}, #{contact,jdbcType=VARCHAR}, 
+      #{coinDecimal,jdbcType=INTEGER}, #{coinVersion,jdbcType=INTEGER}, #{score,jdbcType=REAL}, 
+      #{drawTips,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{contractCode,jdbcType=VARCHAR},
+      #{updateTime,jdbcType=TIMESTAMP},  #{nftContact,jdbcType=VARCHAR},  #{isGamefi,jdbcType=VARCHAR},
+      #{isSupportFio,jdbcType=VARCHAR}, #{depositMin,jdbcType=VARCHAR}, #{isRedPacket,jdbcType=VARCHAR},  #{isPay,jdbcType=VARCHAR},
+      #{chainId,jdbcType=VARCHAR},#{addressSeries,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.coinList.CoinListPO">
+    insert into coin_list
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinAllCode != null">
+        coin_all_code,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="coinName != null">
+        coin_name,
+      </if>
+      <if test="coinImageUrl != null">
+        coin_image_url,
+      </if>
+      <if test="isOnline != null">
+        is_online,
+      </if>
+      <if test="isCharge != null">
+        is_charge,
+      </if>
+      <if test="isWithdraw != null">
+        is_withdraw,
+      </if>
+      <if test="isTransfer != null">
+        is_transfer,
+      </if>
+      <if test="isAvailable != null">
+        is_available,
+      </if>
+      <if test="isSupportAdvanced != null">
+        is_support_advanced,
+      </if>
+      <if test="isRevert != null">
+        is_revert,
+      </if>
+      <if test="isStable != null">
+        is_stable,
+      </if>
+      <if test="isDefi != null">
+        is_defi,
+      </if>
+      <if test="isNft != null">
+        is_nft,
+      </if>
+      <if test="isBsc != null">
+        is_bsc,
+      </if>
+      <if test="isHeco != null">
+        is_heco,
+      </if>
+      <if test="isDot != null">
+        is_dot,
+      </if>
+      <if test="isCoinbase != null">
+        is_coinbase,
+      </if>
+      <if test="mainNetwork != null">
+        main_network,
+      </if>
+      <if test="contact != null">
+        contact,
+      </if>
+      <if test="coinDecimal != null">
+        coin_decimal,
+      </if>
+      <if test="coinVersion != null">
+        coin_version,
+      </if>
+      <if test="score != null">
+        score,
+      </if>
+      <if test="drawTips != null">
+        draw_tips,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="contractCode != null">
+        contract_code,
+      </if>
+      <if test="nftContact != null">
+        nft_contact,
+      </if>
+      <if test="isGamefi != null">
+        nft_gamefi,
+      </if>
+      <if test="isSupportFio != null">
+        is_support_fio,
+      </if>
+      <if test="chainId != null">
+        chain_id,
+      </if>
+      <if test="addressSeries != null">
+        address_series,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinAllCode != null">
+        #{coinAllCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinName != null">
+        #{coinName,jdbcType=VARCHAR},
+      </if>
+      <if test="coinImageUrl != null">
+        #{coinImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="isOnline != null">
+        #{isOnline,jdbcType=VARCHAR},
+      </if>
+      <if test="isCharge != null">
+        #{isCharge,jdbcType=VARCHAR},
+      </if>
+      <if test="isWithdraw != null">
+        #{isWithdraw,jdbcType=VARCHAR},
+      </if>
+      <if test="isTransfer != null">
+        #{isTransfer,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvailable != null">
+        #{isAvailable,jdbcType=VARCHAR},
+      </if>
+      <if test="isSupportAdvanced != null">
+        #{isSupportAdvanced,jdbcType=VARCHAR},
+      </if>
+      <if test="isRevert != null">
+        #{isRevert,jdbcType=VARCHAR},
+      </if>
+      <if test="isStable != null">
+        #{isStable,jdbcType=VARCHAR},
+      </if>
+      <if test="isDefi != null">
+        #{isDefi,jdbcType=VARCHAR},
+      </if>
+      <if test="isNft != null">
+        #{isNft,jdbcType=VARCHAR},
+      </if>
+      <if test="isBsc != null">
+        #{isBsc,jdbcType=VARCHAR},
+      </if>
+      <if test="isHeco != null">
+        #{isHeco,jdbcType=VARCHAR},
+      </if>
+      <if test="isDot != null">
+        #{isDot,jdbcType=VARCHAR},
+      </if>
+      <if test="isCoinbase != null">
+        #{isCoinbase,jdbcType=VARCHAR},
+      </if>
+      <if test="mainNetwork != null">
+        #{mainNetwork,jdbcType=VARCHAR},
+      </if>
+      <if test="contact != null">
+        #{contact,jdbcType=VARCHAR},
+      </if>
+      <if test="coinDecimal != null">
+        #{coinDecimal,jdbcType=INTEGER},
+      </if>
+      <if test="coinVersion != null">
+        #{coinVersion,jdbcType=INTEGER},
+      </if>
+      <if test="score != null">
+        #{score,jdbcType=REAL},
+      </if>
+      <if test="drawTips != null">
+        #{drawTips,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="contractCode != null">
+        #{contractCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nftContact != null">
+        #{nftContact,jdbcType=VARCHAR},
+      </if>
+      <if test="isGamefi != null">
+        #{isGamefi,jdbcType=VARCHAR},
+      </if>
+      <if test="isSupportFio != null">
+        #{isSupportFio,jdbcType=VARCHAR},
+      </if>
+      <if test="chainId != null">
+        #{chainId,jdbcType=VARCHAR},
+      </if>
+      <if test="addressSeries != null">
+        #{addressSeries,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.coinList.CoinListPO">
+    update coin_list
+    <set>
+      <if test="coinAllCode != null">
+        coin_all_code = #{coinAllCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinName != null">
+        coin_name = #{coinName,jdbcType=VARCHAR},
+      </if>
+      <if test="coinImageUrl != null">
+        coin_image_url = #{coinImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="isOnline != null">
+        is_online = #{isOnline,jdbcType=VARCHAR},
+      </if>
+      <if test="isCharge != null">
+        is_charge = #{isCharge,jdbcType=VARCHAR},
+      </if>
+      <if test="isWithdraw != null">
+        is_withdraw = #{isWithdraw,jdbcType=VARCHAR},
+      </if>
+      <if test="isTransfer != null">
+        is_transfer = #{isTransfer,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvailable != null">
+        is_available = #{isAvailable,jdbcType=VARCHAR},
+      </if>
+      <if test="isSupportAdvanced != null">
+        is_support_advanced = #{isSupportAdvanced,jdbcType=VARCHAR},
+      </if>
+      <if test="isRevert != null">
+        is_revert = #{isRevert,jdbcType=VARCHAR},
+      </if>
+      <if test="isStable != null">
+        is_stable = #{isStable,jdbcType=VARCHAR},
+      </if>
+      <if test="isDefi != null">
+        is_defi = #{isDefi,jdbcType=VARCHAR},
+      </if>
+      <if test="isNft != null">
+        is_nft = #{isNft,jdbcType=VARCHAR},
+      </if>
+      <if test="isBsc != null">
+        is_bsc = #{isBsc,jdbcType=VARCHAR},
+      </if>
+      <if test="isHeco != null">
+        is_heco = #{isHeco,jdbcType=VARCHAR},
+      </if>
+      <if test="isDot != null">
+        is_dot = #{isDot,jdbcType=VARCHAR},
+      </if>
+      <if test="isGamefi != null">
+        is_gamefi = #{isGamefi,jdbcType=VARCHAR},
+      </if>
+      <if test="isCoinbase != null">
+        is_coinbase = #{isCoinbase,jdbcType=VARCHAR},
+      </if>
+      <if test="mainNetwork != null">
+        main_network = #{mainNetwork,jdbcType=VARCHAR},
+      </if>
+      <if test="contact != null">
+        contact = #{contact,jdbcType=VARCHAR},
+      </if>
+      <if test="coinDecimal != null">
+        coin_decimal = #{coinDecimal,jdbcType=INTEGER},
+      </if>
+      <if test="coinVersion != null">
+        coin_version = #{coinVersion,jdbcType=INTEGER},
+      </if>
+      <if test="score != null">
+        score = #{score,jdbcType=REAL},
+      </if>
+      <if test="drawTips != null">
+        draw_tips = #{drawTips,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="contractCode != null">
+        contract_code = #{contractCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nftContact != null">
+        nft_contact = #{nftContact,jdbcType=VARCHAR},
+      </if>
+      <if test="isSupportFio != null">
+        is_support_fio = #{isSupportFio,jdbcType=VARCHAR},
+      </if>
+      <if test="chainId != null">
+        chain_id = #{chainId,jdbcType=VARCHAR},
+      </if>
+      <if test="addressSeries != null">
+        address_series = #{addressSeries,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.coinList.CoinListPO">
+    update coin_list
+    set coin_all_code = #{coinAllCode,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      coin_name = #{coinName,jdbcType=VARCHAR},
+      coin_image_url = #{coinImageUrl,jdbcType=VARCHAR},
+      is_online = #{isOnline,jdbcType=VARCHAR},
+      is_charge = #{isCharge,jdbcType=VARCHAR},
+      is_withdraw = #{isWithdraw,jdbcType=VARCHAR},
+      is_transfer = #{isTransfer,jdbcType=VARCHAR},
+      is_available = #{isAvailable,jdbcType=VARCHAR},
+      is_support_advanced = #{isSupportAdvanced,jdbcType=VARCHAR},
+      is_revert = #{isRevert,jdbcType=VARCHAR},
+      is_stable = #{isStable,jdbcType=VARCHAR},
+      is_defi = #{isDefi,jdbcType=VARCHAR},
+      is_nft = #{isNft,jdbcType=VARCHAR},
+      is_bsc = #{isBsc,jdbcType=VARCHAR},
+      is_heco = #{isHeco,jdbcType=VARCHAR},
+      is_dot = #{isDot,jdbcType=VARCHAR},
+      is_gamefi = #{isGamefi,jdbcType=VARCHAR},
+      is_coinbase = #{isCoinbase,jdbcType=VARCHAR},
+      main_network = #{mainNetwork,jdbcType=VARCHAR},
+      contact = #{contact,jdbcType=VARCHAR},
+      coin_decimal = #{coinDecimal,jdbcType=INTEGER},
+      coin_version = #{coinVersion,jdbcType=INTEGER},
+      score = #{score,jdbcType=REAL},
+      draw_tips = #{drawTips,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      contract_code = #{contractCode,jdbcType=VARCHAR},
+      nft_contact = #{nftContact,jdbcType=VARCHAR},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      is_support_fio = #{isSupportFio,jdbcType=VARCHAR},
+      chain_id = #{chainId,jdbcType=VARCHAR},
+      address_series = #{addressSeries,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

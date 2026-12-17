@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.userUsualAddress.UserUsualAddressMapper">
+
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+    <select id="selectByList" resultMap="BaseResultMap"
+            parameterType="com.swftcoin.db.dao.userUsualAddress.UserUsualAddressExtPO">
+        select
+        <include refid="Base_Column_List" />
+        from user_usual_address
+        <where>
+          <if test="coinCode != '' and coinCode != null">
+           and coin_code = #{coinCode,jdbcType=VARCHAR}
+          </if>
+          <if test="userNo != '' and userNo != null">
+           and user_no = #{userNo,jdbcType=VARCHAR}
+          </if>
+    </where>
+    </select>
+
+    <select id="selectByEvm" resultMap="BaseResultMap"
+            parameterType="com.swftcoin.db.dao.userUsualAddress.UserUsualAddressExtPO">
+        select
+        <include refid="Base_Column_List" />
+        from user_usual_address
+        <where>
+            <if test="coinCodeList != null and coinCodeList.size != 0">
+                and `coin_code` in
+                <foreach collection="coinCodeList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="userNo != '' and userNo != null">
+                and user_no = #{userNo,jdbcType=VARCHAR}
+            </if>
+            <if test="coinCode != '' and coinCode != null">
+                and coin_code = #{coinCode,jdbcType=VARCHAR}
+            </if>
+        </where>
+    </select>
+
+</mapper>

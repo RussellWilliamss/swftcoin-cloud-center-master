@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.pettyCoinList.PettyCoinListMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.pettyCoinList.PettyCoinListPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="symbol" jdbcType="VARCHAR" property="symbol" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="decimals" jdbcType="VARCHAR" property="decimals" />
+    <result column="contract" jdbcType="VARCHAR" property="contract" />
+    <result column="main_network" jdbcType="VARCHAR" property="mainNetwork" />
+    <result column="is_enable" jdbcType="VARCHAR" property="isEnable" />
+    <result column="remarks" jdbcType="VARCHAR" property="remarks" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="exchange_range" jdbcType="VARCHAR" property="exchangeRange"/>
+    <result column="bridge_fee" jdbcType="VARCHAR" property="bridgeFee"/>
+    <result column="chain_fee" jdbcType="VARCHAR" property="chainFee"/>
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, symbol, coin_code, decimals, contract, main_network, is_enable, remarks, create_time, update_time, exchange_range, bridge_fee, chain_fee
+  </sql>
+
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from petty_coin_list
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from petty_coin_list
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.pettyCoinList.PettyCoinListPO">
+    insert into petty_coin_list (id, symbol, coin_code,
+      decimals, contract, main_network,
+      is_enable, remarks, create_time, contract_code,update_time)
+    values (#{id,jdbcType=BIGINT}, #{symbol,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR},
+      #{decimals,jdbcType=VARCHAR}, #{contract,jdbcType=VARCHAR}, #{mainNetwork,jdbcType=VARCHAR},
+      #{isEnable,jdbcType=VARCHAR}, #{remarks,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.pettyCoinList.PettyCoinListPO">
+    insert into petty_coin_list
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="symbol != null">
+        symbol,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="decimals != null">
+        decimals,
+      </if>
+      <if test="contract != null">
+        contract,
+      </if>
+      <if test="mainNetwork != null">
+        main_network,
+      </if>
+      <if test="isEnable != null">
+        is_enable,
+      </if>
+      <if test="remarks != null">
+        remarks,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="bridgeFee != null">
+        bridge_fee,
+      </if>
+      <if test="chainFee != null">
+        chain_fee,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="symbol != null">
+        #{symbol,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="decimals != null">
+        #{decimals,jdbcType=VARCHAR},
+      </if>
+      <if test="contract != null">
+        #{contract,jdbcType=VARCHAR},
+      </if>
+      <if test="mainNetwork != null">
+        #{mainNetwork,jdbcType=VARCHAR},
+      </if>
+      <if test="isEnable != null">
+        #{isEnable,jdbcType=VARCHAR},
+      </if>
+      <if test="remarks != null">
+        #{remarks,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bridgeFee != null">
+        #{bridgeFee,jdbcType=VARCHAR},
+      </if>
+      <if test="chainFee != null">
+        #{chainFee,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.pettyCoinList.PettyCoinListPO">
+    update petty_coin_list
+    <set>
+      <if test="symbol != null">
+        symbol = #{symbol,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="decimals != null">
+        decimals = #{decimals,jdbcType=VARCHAR},
+      </if>
+      <if test="contract != null">
+        contract = #{contract,jdbcType=VARCHAR},
+      </if>
+      <if test="mainNetwork != null">
+        main_network = #{mainNetwork,jdbcType=VARCHAR},
+      </if>
+      <if test="isEnable != null">
+        is_enable = #{isEnable,jdbcType=VARCHAR},
+      </if>
+      <if test="remarks != null">
+        remarks = #{remarks,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bridgeFee != null">
+        bridge_fee = #{bridgeFee,jdbcType=VARCHAR},
+      </if>
+      <if test="chainFee != null">
+        chain_fee = #{chainFee,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.pettyCoinList.PettyCoinListPO">
+    update petty_coin_list
+    set symbol = #{symbol,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      decimals = #{decimals,jdbcType=VARCHAR},
+      contract = #{contract,jdbcType=VARCHAR},
+      main_network = #{mainNetwork,jdbcType=VARCHAR},
+      is_enable = #{isEnable,jdbcType=VARCHAR},
+      remarks = #{remarks,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      bridge_fee = #{bridgeFee,jdbcType=VARCHAR},
+      chain_fee = #{chainFee,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectByContractAndNetwork" resultMap="BaseResultMap" >
+    select
+    <include refid="Base_Column_List" />
+    from petty_coin_list
+    where contract = #{contract}
+    and main_network = #{mainNetwork}
+  </select>
+
+
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from petty_coin_list
+    <where>
+      <if test="symbol != null and symbol != ''">
+        and symbol = #{symbol}
+      </if>
+      <if test="coinCode != null and coinCode != ''">
+        and coin_code = #{coinCode}
+      </if>
+      <if test="decimals != null and decimals != ''">
+        and decimals = #{decimals}
+      </if>
+      <if test="contract != null and contract != ''">
+        and contract = #{contract}
+      </if>
+      <if test="mainNetwork != null and mainNetwork != ''">
+        and main_network = #{mainNetwork}
+      </if>
+      <if test="isEnable != null and isEnable != ''">
+        and is_enable = #{isEnable}
+      </if>
+    </where>
+
+    <include refid="orderBy" />
+  </select>
+  <select id="selectByContact" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from petty_coin_list
+    <where>
+      <if test="contract != null and contract != ''">
+        and contract = #{contract}
+      </if>
+      <if test="mainNetwork != null and mainNetwork != ''">
+        and main_network = #{mainNetwork}
+      </if>
+    </where>
+  </select>
+  <select id="groupBySymbol" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from petty_coin_list where is_enable = 'Y' group by symbol
+  </select>
+</mapper>

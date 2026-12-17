@@ -1,0 +1,30 @@
+spring:
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+      username: nacos
+      password: nacos
+      config:
+        context-path: /nacos
+        file-extension: yaml
+        shared-configs:
+          - dataId: application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+            refresh: true
+          - dataId: blockchain-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+            refresh: true
+
+dubbo:
+  registry:
+    address: nacos://localhost:8848
+  protocol:
+    name: dubbo
+    port: 1200
+    accesslog: true
+  scan:
+    base-packages: com.swftcoin.swap.application.dubboservice
+  consumer:
+    check: false
+  cloud:
+    subscribed-services: ${spring.application.name}
+  application:
+    logger: log4j2

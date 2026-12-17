@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.orderFeeInfo.OrderFeeInfoMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.orderFeeInfo.OrderFeeInfoPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="system" jdbcType="VARCHAR" property="system" />
+    <result column="fee_type" jdbcType="VARCHAR" property="feeType" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="from_coin_code" jdbcType="VARCHAR" property="fromCoinCode" />
+    <result column="from_fee_amt" jdbcType="VARCHAR" property="fromFeeAmt" />
+    <result column="to_coin_code" jdbcType="VARCHAR" property="toCoinCode" />
+    <result column="to_fee_amt" jdbcType="VARCHAR" property="toFeeAmt" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="detail" jdbcType="VARCHAR" property="detail" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="fee_rate" jdbcType="VARCHAR" property="feeRate" />
+    <result column="serial_id" jdbcType="VARCHAR" property="serialId" />
+    <result column="mq_params" jdbcType="VARCHAR" property="mqParams" />
+    <result column="mq_result" jdbcType="VARCHAR" property="mqResult" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, system, fee_type, order_id, status, from_coin_code, from_fee_amt, to_coin_code, 
+    to_fee_amt, create_time, update_time, detail, remark, fee_rate, serial_id, mq_params, 
+    mq_result
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from order_fee_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByOrderId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from order_fee_info
+    where order_id = #{orderId,jdbcType=VARCHAR} and fee_type = #{feeType,jdbcType=VARCHAR} and system = #{system,jdbcType=VARCHAR}
+  </select>
+  <select id="selectBySerialId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from order_fee_info
+    where serial_id = #{serialId,jdbcType=VARCHAR}
+  </select>
+    <select id="selectByDetail" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from order_fee_info
+      where detail = #{detail,jdbcType=VARCHAR}
+    </select>
+  <select id="selectByOrderIdListAndDetail" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from order_fee_info
+    where
+    detail = #{detail,jdbcType=VARCHAR} and
+    order_id in
+    <foreach collection="orderIdList" index="index" item="item" open="(" separator="," close=")">
+      #{item}
+    </foreach>
+  </select>
+    <select id="selectByOrderIdAndFeeType" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from order_fee_info
+      where order_id = #{orderId,jdbcType=VARCHAR} and fee_type = #{feeType,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from order_fee_info
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.orderFeeInfo.OrderFeeInfoPO">
+    insert into order_fee_info (id, system, fee_type, 
+      order_id, status, from_coin_code, 
+      from_fee_amt, to_coin_code, to_fee_amt, 
+      create_time, update_time, detail, 
+      remark, fee_rate, serial_id, 
+      mq_params, mq_result)
+    values (#{id,jdbcType=BIGINT}, #{system,jdbcType=VARCHAR}, #{feeType,jdbcType=VARCHAR}, 
+      #{orderId,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, #{fromCoinCode,jdbcType=VARCHAR}, 
+      #{fromFeeAmt,jdbcType=VARCHAR}, #{toCoinCode,jdbcType=VARCHAR}, #{toFeeAmt,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{detail,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{feeRate,jdbcType=VARCHAR}, #{serialId,jdbcType=VARCHAR}, 
+      #{mqParams,jdbcType=VARCHAR}, #{mqResult,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.orderFeeInfo.OrderFeeInfoPO">
+    insert into order_fee_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="system != null">
+        system,
+      </if>
+      <if test="feeType != null">
+        fee_type,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="fromCoinCode != null">
+        from_coin_code,
+      </if>
+      <if test="fromFeeAmt != null">
+        from_fee_amt,
+      </if>
+      <if test="toCoinCode != null">
+        to_coin_code,
+      </if>
+      <if test="toFeeAmt != null">
+        to_fee_amt,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="detail != null">
+        detail,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="feeRate != null">
+        fee_rate,
+      </if>
+      <if test="serialId != null">
+        serial_id,
+      </if>
+      <if test="mqParams != null">
+        mq_params,
+      </if>
+      <if test="mqResult != null">
+        mq_result,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="system != null">
+        #{system,jdbcType=VARCHAR},
+      </if>
+      <if test="feeType != null">
+        #{feeType,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCoinCode != null">
+        #{fromCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromFeeAmt != null">
+        #{fromFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="toCoinCode != null">
+        #{toCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="toFeeAmt != null">
+        #{toFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="detail != null">
+        #{detail,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        #{feeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="serialId != null">
+        #{serialId,jdbcType=VARCHAR},
+      </if>
+      <if test="mqParams != null">
+        #{mqParams,jdbcType=VARCHAR},
+      </if>
+      <if test="mqResult != null">
+        #{mqResult,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.orderFeeInfo.OrderFeeInfoPO">
+    update order_fee_info
+    <set>
+      <if test="system != null">
+        system = #{system,jdbcType=VARCHAR},
+      </if>
+      <if test="feeType != null">
+        fee_type = #{feeType,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCoinCode != null">
+        from_coin_code = #{fromCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromFeeAmt != null">
+        from_fee_amt = #{fromFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="toCoinCode != null">
+        to_coin_code = #{toCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="toFeeAmt != null">
+        to_fee_amt = #{toFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="detail != null">
+        detail = #{detail,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        fee_rate = #{feeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="serialId != null">
+        serial_id = #{serialId,jdbcType=VARCHAR},
+      </if>
+      <if test="mqParams != null">
+        mq_params = #{mqParams,jdbcType=VARCHAR},
+      </if>
+      <if test="mqResult != null">
+        mq_result = #{mqResult,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.orderFeeInfo.OrderFeeInfoPO">
+    update order_fee_info
+    set system = #{system,jdbcType=VARCHAR},
+      fee_type = #{feeType,jdbcType=VARCHAR},
+      order_id = #{orderId,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      from_coin_code = #{fromCoinCode,jdbcType=VARCHAR},
+      from_fee_amt = #{fromFeeAmt,jdbcType=VARCHAR},
+      to_coin_code = #{toCoinCode,jdbcType=VARCHAR},
+      to_fee_amt = #{toFeeAmt,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      detail = #{detail,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      fee_rate = #{feeRate,jdbcType=VARCHAR},
+      serial_id = #{serialId,jdbcType=VARCHAR},
+      mq_params = #{mqParams,jdbcType=VARCHAR},
+      mq_result = #{mqResult,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

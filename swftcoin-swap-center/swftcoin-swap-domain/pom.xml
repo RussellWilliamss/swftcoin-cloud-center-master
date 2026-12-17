@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>swftcoin-swap-center</artifactId>
+        <groupId>com.swftcoin.swap.center</groupId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>swftcoin-swap-domain</artifactId>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <swftcoin-swap-api.version>1.0.0-SNAPSHOT</swftcoin-swap-api.version>
+        <swftcoin-swap-common.version>1.0.0-SNAPSHOT</swftcoin-swap-common.version>
+        <swftcoin-swap-infrastructure.version>1.0.0-SNAPSHOT</swftcoin-swap-infrastructure.version>
+        <swftcoin-infrastructure-center.version>1.0-SNAPSHOT</swftcoin-infrastructure-center.version>
+
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.swftcoin.swap.center</groupId>
+            <artifactId>swftcoin-swap-api</artifactId>
+            <version>${swftcoin-swap-api.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.swftcoin.swap.center</groupId>
+            <artifactId>swftcoin-swap-common</artifactId>
+            <version>${swftcoin-swap-common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.swftcoin.infrastructure.center</groupId>
+            <artifactId>swftcoin-infrastructure-center</artifactId>
+            <version>${swftcoin-infrastructure-center.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.swftcoin.swap.center</groupId>
+            <artifactId>swftcoin-swap-infrastructure</artifactId>
+            <version>${swftcoin-swap-infrastructure.version}</version>
+        </dependency>
+    </dependencies>
+
+</project>

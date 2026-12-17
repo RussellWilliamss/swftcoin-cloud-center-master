@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.scatterOrder.ScatterOrderMapper">
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+    <insert id="insertBatch" parameterType="java.util.ArrayList">
+        insert into scatter_order (id, order_id, deposit_coin_amt,
+                                   deposit_coin_code, receive_coin_amt, receive_coin_code,
+                                   fee, create_time,
+                                   update_time, deal_finish_time, equipment_no,
+                                   source_type, user_no, ip,
+                                   port, remark, order_state,
+                                   batch_no, fee_rate)
+        values
+        <foreach collection="list" item="item" separator="," close=";">
+            (#{item.id,jdbcType=BIGINT}, #{item.orderId,jdbcType=VARCHAR}, #{item.depositCoinAmt,jdbcType=VARCHAR},
+            #{item.depositCoinCode,jdbcType=VARCHAR}, #{item.receiveCoinAmt,jdbcType=VARCHAR}, #{item.receiveCoinCode,jdbcType=VARCHAR},
+            #{item.fee,jdbcType=VARCHAR}, #{item.createTime,jdbcType=TIMESTAMP},
+            #{item.updateTime,jdbcType=TIMESTAMP}, #{item.dealFinishTime,jdbcType=TIMESTAMP}, #{item.equipmentNo,jdbcType=VARCHAR},
+            #{item.sourceType,jdbcType=VARCHAR}, #{item.userNo,jdbcType=VARCHAR}, #{item.ip,jdbcType=VARCHAR},
+            #{item.port,jdbcType=VARCHAR}, #{item.remark,jdbcType=VARCHAR}, #{item.orderState,jdbcType=VARCHAR},
+            #{item.batchNo,jdbcType=VARCHAR},  #{item.feeRate,jdbcType=VARCHAR} )
+        </foreach>
+    </insert>
+
+    <select id="selectByParamsPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from scatter_order
+        <where>
+            <if test="userNo != null and userNo != ''">
+                and user_no = #{userNo}
+            </if>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="equipmentNo != null and equipmentNo != ''">
+                and equipment_no = #{equipmentNo}
+            </if>
+            <if test="batchNo != null and batchNo != ''">
+                and batch_no = #{batchNo}
+            </if>
+           <if test="endDate !=null and endDate != '' and nowDate !=null and nowDate != ''">
+               and create_time &lt; #{nowDate} and deal_finish_time &gt; #{endDate}
+           </if>
+        </where>
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByParams" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from scatter_order
+        <where>
+            <if test="userNo != null and userNo != ''">
+                and user_no = #{userNo}
+            </if>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="equipmentNo != null and equipmentNo != ''">
+                and equipment_no = #{equipmentNo}
+            </if>
+            <if test="batchNo != null and batchNo != ''">
+                and batch_no = #{batchNo}
+            </if>
+            <if test="createTimeGt != null">
+                and create_time <![CDATA[ > ]]> #{createTimeGt}
+            </if>
+        </where>
+    </select>
+</mapper>

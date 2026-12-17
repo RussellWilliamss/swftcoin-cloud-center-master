@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.userAssetsInfo.UserAssetsInfoMapper">
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+    <select id="selectByUserNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from user_assets_info
+        where user_no = #{userNo}
+    </select>
+
+    <select id="selectByUserNoAndCoin" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from user_assets_info
+      where user_no = #{userNo} and currency_type = #{currencyType}
+    </select>
+    <select id="selectByAddress"  resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from user_assets_info
+        where currency_address = #{currencyAddress} and flag = '0'
+    </select>
+    <select id="selectByParamsUnique" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from user_assets_info
+        <where>
+            <if test="userNo != null and userNo != ''">
+                and user_no = #{userNo}
+            </if>
+            <if test="currencyType != null and currencyType != ''">
+                and currency_type = #{currencyType}
+            </if>
+            <if test="currencyAddress != null and currencyAddress != ''">
+                and currency_address = #{currencyAddress}
+            </if>
+        </where>
+    </select>
+
+    <insert id="insertBatch" parameterType="java.util.ArrayList">
+        insert into user_assets_info (id, user_no, currency_type,
+                                      wallet_type, wallet_account, currency_address,
+                                      total_amount, available_amount, freeze_amount,
+                                      label, create_time, flag,
+                                      update_time)
+        values
+        <foreach collection="list" item="item" separator="," close=";">
+            (#{item.id,jdbcType=BIGINT}, #{item.userNo,jdbcType=VARCHAR}, #{item.currencyType,jdbcType=VARCHAR},
+            #{item.walletType,jdbcType=VARCHAR}, #{item.walletAccount,jdbcType=VARCHAR}, #{item.currencyAddress,jdbcType=VARCHAR},
+            #{item.totalAmount,jdbcType=VARCHAR}, #{item.availableAmount,jdbcType=VARCHAR}, #{item.freezeAmount,jdbcType=VARCHAR},
+            #{item.label,jdbcType=VARCHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.flag,jdbcType=INTEGER},
+            #{item.updateTime,jdbcType=TIMESTAMP})
+        </foreach>
+    </insert>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from user_assets_info
+        <where>
+            <if test="userNo != null and userNo != ''">
+                and `user_no` = #{userNo}
+            </if>
+            <if test="currencyType != null and currencyType != ''">
+                and currency_type = #{currencyType}
+            </if>
+            <if test="currencyAddress != null and currencyAddress != ''">
+                and currency_address = #{currencyAddress}
+            </if>
+            <if test="minAvailableAmount != null and minAvailableAmount != ''">
+                and available_amount <![CDATA[ > ]]> #{minAvailableAmount} + 0
+            </if>
+            <if test="maxAvailableAmount != null and maxAvailableAmount != ''">
+                and available_amount <![CDATA[ < ]]> #{maxAvailableAmount} + 0
+            </if>
+            <if test="minTotalAmount != null and minTotalAmount != ''">
+                and total_amount <![CDATA[ > ]]> #{minTotalAmount} + 0
+            </if>
+            <if test="maxTotalAmount != null and maxTotalAmount != ''">
+                and total_amount <![CDATA[ < ]]> #{maxTotalAmount} + 0
+            </if>
+
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from user_assets_info
+        <where>
+            <if test="userNo != null and userNo != ''">
+                and `user_no` = #{userNo}
+            </if>
+            <if test="currencyType != null and currencyType != ''">
+                and currency_type = #{currencyType}
+            </if>
+            <if test="currencyAddress != null and currencyAddress != ''">
+                and currency_address = #{currencyAddress}
+            </if>
+            <if test="minAvailableAmount != null and minAvailableAmount != ''">
+                and available_amount <![CDATA[ > ]]> #{minAvailableAmount} + 0
+            </if>
+            <if test="maxAvailableAmount != null and maxAvailableAmount != ''">
+                and available_amount <![CDATA[ < ]]> #{maxAvailableAmount} + 0
+            </if>
+            <if test="minTotalAmount != null and minTotalAmount != ''">
+                and total_amount <![CDATA[ > ]]> #{minTotalAmount} + 0
+            </if>
+            <if test="maxTotalAmount != null and maxTotalAmount != ''">
+                and total_amount <![CDATA[ < ]]> #{maxTotalAmount} + 0
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+    <select id="selectAmtByCode" resultType="java.lang.String">
+        select sum(total_amount) from user_assets_info where currency_type = #{currencyType}
+    </select>
+</mapper>

@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.userAccount.UserAccountMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.userAccount.UserAccountPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="user_password" jdbcType="VARCHAR" property="userPassword" />
+    <result column="regist_time" jdbcType="TIMESTAMP" property="registTime" />
+    <result column="referrer" jdbcType="VARCHAR" property="referrer" />
+    <result column="source" jdbcType="VARCHAR" property="source" />
+    <result column="telephone" jdbcType="VARCHAR" property="telephone" />
+    <result column="email" jdbcType="VARCHAR" property="email" />
+    <result column="secure_pass" jdbcType="VARCHAR" property="securePass" />
+    <result column="flag" jdbcType="VARCHAR" property="flag" />
+    <result column="source_flag" jdbcType="VARCHAR" property="sourceFlag" />
+    <result column="forget_pwd_time" jdbcType="INTEGER" property="forgetPwdTime" />
+    <result column="login_fail_time" jdbcType="INTEGER" property="loginFailTime" />
+    <result column="is_avail" jdbcType="VARCHAR" property="isAvail" />
+    <result column="auth_code" jdbcType="VARCHAR" property="authCode" />
+    <result column="is_auth_avail" jdbcType="VARCHAR" property="isAuthAvail" />
+    <result column="is_finger_avail" jdbcType="VARCHAR" property="isFingerAvail" />
+    <result column="finger_code" jdbcType="VARCHAR" property="fingerCode" />
+    <result column="invite_flag" jdbcType="VARCHAR" property="inviteFlag" />
+    <result column="ga_config" jdbcType="VARCHAR" property="gaConfig" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="register_flag" jdbcType="VARCHAR" property="registerFlag" />
+    <result column="forbid_reason" jdbcType="VARCHAR" property="forbidReason" />
+    <result column="kyc_state" jdbcType="VARCHAR" property="kycState" />
+    <result column="fail_reason" jdbcType="VARCHAR" property="failReason" />
+    <result column="trade_password" jdbcType="VARCHAR" property="tradePassword" />
+    <result column="is_promisor" jdbcType="VARCHAR" property="isPromisor" />
+    <result column="is_admin" jdbcType="VARCHAR" property="isAdmin" />
+    <result column="is_cancel" jdbcType="VARCHAR" property="isCancel" />
+    <result column="new_auth_code" jdbcType="VARCHAR" property="newAuthCode" />
+    <result column="update_ga_time" jdbcType="TIMESTAMP" property="updateGaTime" />
+    <result column="last_login_ip" jdbcType="VARCHAR" property="lastLoginIp" />
+    <result column="last_login_equipmentNo" jdbcType="VARCHAR" property="lastLoginEquipmentNo" />
+    <result column="last_login_time" jdbcType="TIMESTAMP" property="lastLoginTime" />
+    <result column="last_update_password_ip" jdbcType="VARCHAR" property="lastUpdatePasswordIp" />
+    <result column="last_update_password_time" jdbcType="TIMESTAMP" property="LastUpdatePasswordTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, user_password, regist_time, referrer, source, telephone, email, secure_pass,
+    flag, source_flag, forget_pwd_time, login_fail_time, is_avail, auth_code, is_auth_avail,
+    is_finger_avail, finger_code, invite_flag, ga_config, ip, register_flag, forbid_reason,
+    kyc_state, fail_reason, trade_password, is_promisor, is_admin, is_cancel, new_auth_code,
+    update_ga_time,last_login_equipmentNo, last_login_ip, last_login_time, last_update_password_ip, last_update_password_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_account
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByUserNo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_account
+    where user_no = #{userNo}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from user_account
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.userAccount.UserAccountPO">
+    insert into user_account (id, user_no, user_password,
+      regist_time, referrer, source,
+      telephone, email, secure_pass,
+      flag, source_flag, forget_pwd_time,
+      login_fail_time, is_avail, auth_code,
+      is_auth_avail, is_finger_avail, finger_code,
+      invite_flag, ga_config, ip,
+      register_flag, forbid_reason, kyc_state,
+      fail_reason, trade_password, is_promisor,
+      is_admin, is_cancel, new_auth_code, update_ga_time,
+      last_login_ip,last_login_equipmentNo, last_login_time, last_update_password_ip, last_update_password_time)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{userPassword,jdbcType=VARCHAR},
+      #{registTime,jdbcType=TIMESTAMP}, #{referrer,jdbcType=VARCHAR}, #{source,jdbcType=VARCHAR},
+      #{telephone,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR}, #{securePass,jdbcType=VARCHAR},
+      #{flag,jdbcType=VARCHAR}, #{sourceFlag,jdbcType=VARCHAR}, #{forgetPwdTime,jdbcType=INTEGER},
+      #{loginFailTime,jdbcType=INTEGER}, #{isAvail,jdbcType=VARCHAR}, #{authCode,jdbcType=VARCHAR},
+      #{isAuthAvail,jdbcType=VARCHAR}, #{isFingerAvail,jdbcType=VARCHAR}, #{fingerCode,jdbcType=VARCHAR},
+      #{inviteFlag,jdbcType=VARCHAR}, #{gaConfig,jdbcType=VARCHAR}, #{ip,jdbcType=VARCHAR},
+      #{registerFlag,jdbcType=VARCHAR}, #{forbidReason,jdbcType=VARCHAR}, #{kycState,jdbcType=VARCHAR},
+      #{failReason,jdbcType=VARCHAR}, #{tradePassword,jdbcType=VARCHAR}, #{isPromisor,jdbcType=VARCHAR},
+      #{isAdmin,jdbcType=VARCHAR}, #{isCancel,jdbcType=VARCHAR}, #{newAuthCode,jdbcType=VARCHAR},
+      #{updateGaTime,jdbcType=TIMESTAMP}, #{lastLoginIp,jdbcType=VARCHAR}, #{lastLoginEquipmentNo,jdbcType=VARCHAR},
+      #{lastLoginTime,jdbcType=TIMESTAMP}, #{lastUpdatePasswordIp,jdbcType=VARCHAR},
+      #{LastUpdatePasswordTime,jdbcType=TIMESTAMP})
+  </insert>
+  <select id="findByBalckList" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_account
+    where is_avail = 'N'
+  </select>
+  <select id="selectByEmail" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_account
+    where email = #{email}
+  </select>
+  <select id="selectByTelephone" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_account
+    where telephone = #{telephone}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_account
+    <where>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+      <if test="referrer != null and referrer != ''">
+        and referrer = #{referrer}
+      </if>
+      <if test="inviteFlag != null and inviteFlag != ''">
+        and invite_flag = #{inviteFlag}
+      </if>
+    </where>
+  </select>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.userAccount.UserAccountPO">
+    insert into user_account
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="userPassword != null">
+        user_password,
+      </if>
+      <if test="registTime != null">
+        regist_time,
+      </if>
+      <if test="referrer != null">
+        referrer,
+      </if>
+      <if test="source != null">
+        source,
+      </if>
+      <if test="telephone != null">
+        telephone,
+      </if>
+      <if test="email != null">
+        email,
+      </if>
+      <if test="securePass != null">
+        secure_pass,
+      </if>
+      <if test="flag != null">
+        flag,
+      </if>
+      <if test="sourceFlag != null">
+        source_flag,
+      </if>
+      <if test="forgetPwdTime != null">
+        forget_pwd_time,
+      </if>
+      <if test="loginFailTime != null">
+        login_fail_time,
+      </if>
+      <if test="isAvail != null">
+        is_avail,
+      </if>
+      <if test="authCode != null">
+        auth_code,
+      </if>
+      <if test="isAuthAvail != null">
+        is_auth_avail,
+      </if>
+      <if test="isFingerAvail != null">
+        is_finger_avail,
+      </if>
+      <if test="fingerCode != null">
+        finger_code,
+      </if>
+      <if test="inviteFlag != null">
+        invite_flag,
+      </if>
+      <if test="gaConfig != null">
+        ga_config,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="registerFlag != null">
+        register_flag,
+      </if>
+      <if test="forbidReason != null">
+        forbid_reason,
+      </if>
+      <if test="kycState != null">
+        kyc_state,
+      </if>
+      <if test="failReason != null">
+        fail_reason,
+      </if>
+      <if test="tradePassword != null">
+        trade_password,
+      </if>
+      <if test="isPromisor != null">
+        is_promisor,
+      </if>
+      <if test="isAdmin != null">
+        is_admin,
+      </if>
+      <if test="isCancel != null">
+        is_cancel,
+      </if>
+      <if test="newAuthCode != null">
+        new_auth_code,
+      </if>
+      <if test="updateGaTime != null">
+        update_ga_time,
+      </if>
+      <if test="lastLoginIp != null">
+        last_login_ip,
+      </if>
+      <if test="lastLoginEquipmentNo != null">
+        last_login_equipmentNo,
+      </if>
+      <if test="lastLoginTime != null">
+        last_login_time,
+      </if>
+      <if test="lastUpdatePasswordIp != null">
+        last_update_password_ip,
+      </if>
+      <if test="LastUpdatePasswordTime != null">
+        last_update_password_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="userPassword != null">
+        #{userPassword,jdbcType=VARCHAR},
+      </if>
+      <if test="registTime != null">
+        #{registTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="referrer != null">
+        #{referrer,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="telephone != null">
+        #{telephone,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="securePass != null">
+        #{securePass,jdbcType=VARCHAR},
+      </if>
+      <if test="flag != null">
+        #{flag,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceFlag != null">
+        #{sourceFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="forgetPwdTime != null">
+        #{forgetPwdTime,jdbcType=INTEGER},
+      </if>
+      <if test="loginFailTime != null">
+        #{loginFailTime,jdbcType=INTEGER},
+      </if>
+      <if test="isAvail != null">
+        #{isAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="authCode != null">
+        #{authCode,jdbcType=VARCHAR},
+      </if>
+      <if test="isAuthAvail != null">
+        #{isAuthAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="isFingerAvail != null">
+        #{isFingerAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="fingerCode != null">
+        #{fingerCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inviteFlag != null">
+        #{inviteFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="gaConfig != null">
+        #{gaConfig,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="registerFlag != null">
+        #{registerFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="forbidReason != null">
+        #{forbidReason,jdbcType=VARCHAR},
+      </if>
+      <if test="kycState != null">
+        #{kycState,jdbcType=VARCHAR},
+      </if>
+      <if test="failReason != null">
+        #{failReason,jdbcType=VARCHAR},
+      </if>
+      <if test="tradePassword != null">
+        #{tradePassword,jdbcType=VARCHAR},
+      </if>
+      <if test="isPromisor != null">
+        #{isPromisor,jdbcType=VARCHAR},
+      </if>
+      <if test="isAdmin != null">
+        #{isAdmin,jdbcType=VARCHAR},
+      </if>
+      <if test="isCancel != null">
+        #{isCancel,jdbcType=VARCHAR},
+      </if>
+      <if test="newAuthCode != null">
+        #{newAuthCode,jdbcType=VARCHAR},
+      </if>
+      <if test="updateGaTime != null">
+        #{updateGaTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastLoginIp != null">
+        #{lastLoginIp,jdbcType=VARCHAR},
+      </if>
+      <if test="lastLoginEquipmentNo != null">
+        #{lastLoginEquipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lastLoginTime != null">
+        #{lastLoginTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatePasswordIp != null">
+        #{lastUpdatePasswordIp,jdbcType=VARCHAR},
+      </if>
+      <if test="LastUpdatePasswordTime != null">
+        #{LastUpdatePasswordTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.userAccount.UserAccountPO">
+    update user_account
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="userPassword != null">
+        user_password = #{userPassword,jdbcType=VARCHAR},
+      </if>
+      <if test="registTime != null">
+        regist_time = #{registTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="referrer != null">
+        referrer = #{referrer,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        source = #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="telephone != null">
+        telephone = #{telephone,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        email = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="securePass != null">
+        secure_pass = #{securePass,jdbcType=VARCHAR},
+      </if>
+      <if test="flag != null">
+        flag = #{flag,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceFlag != null">
+        source_flag = #{sourceFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="forgetPwdTime != null">
+        forget_pwd_time = #{forgetPwdTime,jdbcType=INTEGER},
+      </if>
+      <if test="loginFailTime != null">
+        login_fail_time = #{loginFailTime,jdbcType=INTEGER},
+      </if>
+      <if test="isAvail != null">
+        is_avail = #{isAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="authCode != null">
+        auth_code = #{authCode,jdbcType=VARCHAR},
+      </if>
+      <if test="isAuthAvail != null">
+        is_auth_avail = #{isAuthAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="isFingerAvail != null">
+        is_finger_avail = #{isFingerAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="fingerCode != null">
+        finger_code = #{fingerCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inviteFlag != null">
+        invite_flag = #{inviteFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="gaConfig != null">
+        ga_config = #{gaConfig,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="registerFlag != null">
+        register_flag = #{registerFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="forbidReason != null">
+        forbid_reason = #{forbidReason,jdbcType=VARCHAR},
+      </if>
+      <if test="kycState != null">
+        kyc_state = #{kycState,jdbcType=VARCHAR},
+      </if>
+      <if test="failReason != null">
+        fail_reason = #{failReason,jdbcType=VARCHAR},
+      </if>
+      <if test="tradePassword != null">
+        trade_password = #{tradePassword,jdbcType=VARCHAR},
+      </if>
+      <if test="isPromisor != null">
+        is_promisor = #{isPromisor,jdbcType=VARCHAR},
+      </if>
+      <if test="isAdmin != null">
+        is_admin = #{isAdmin,jdbcType=VARCHAR},
+      </if>
+      <if test="isCancel != null">
+        is_cancel = #{isCancel,jdbcType=VARCHAR},
+      </if>
+      <if test="newAuthCode != null">
+        new_auth_code = #{newAuthCode,jdbcType=VARCHAR},
+      </if>
+      <if test="updateGaTime != null">
+        update_ga_time = #{updateGaTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastLoginIp != null">
+        last_login_ip = #{lastLoginIp,jdbcType=VARCHAR},
+      </if>
+      <if test="lastLoginEquipmentNo != null">
+        last_login_equipmentNo = #{lastLoginEquipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lastLoginTime != null">
+        last_login_time = #{lastLoginTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatePasswordIp != null">
+        last_update_password_ip = #{lastUpdatePasswordIp,jdbcType=VARCHAR},
+      </if>
+      <if test="LastUpdatePasswordTime != null">
+        last_update_password_time = #{LastUpdatePasswordTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.userAccount.UserAccountPO">
+    update user_account
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      user_password = #{userPassword,jdbcType=VARCHAR},
+      regist_time = #{registTime,jdbcType=TIMESTAMP},
+      referrer = #{referrer,jdbcType=VARCHAR},
+      source = #{source,jdbcType=VARCHAR},
+      telephone = #{telephone,jdbcType=VARCHAR},
+      email = #{email,jdbcType=VARCHAR},
+      secure_pass = #{securePass,jdbcType=VARCHAR},
+      flag = #{flag,jdbcType=VARCHAR},
+      source_flag = #{sourceFlag,jdbcType=VARCHAR},
+      forget_pwd_time = #{forgetPwdTime,jdbcType=INTEGER},
+      login_fail_time = #{loginFailTime,jdbcType=INTEGER},
+      is_avail = #{isAvail,jdbcType=VARCHAR},
+      auth_code = #{authCode,jdbcType=VARCHAR},
+      is_auth_avail = #{isAuthAvail,jdbcType=VARCHAR},
+      is_finger_avail = #{isFingerAvail,jdbcType=VARCHAR},
+      finger_code = #{fingerCode,jdbcType=VARCHAR},
+      invite_flag = #{inviteFlag,jdbcType=VARCHAR},
+      ga_config = #{gaConfig,jdbcType=VARCHAR},
+      ip = #{ip,jdbcType=VARCHAR},
+      register_flag = #{registerFlag,jdbcType=VARCHAR},
+      forbid_reason = #{forbidReason,jdbcType=VARCHAR},
+      kyc_state = #{kycState,jdbcType=VARCHAR},
+      fail_reason = #{failReason,jdbcType=VARCHAR},
+      trade_password = #{tradePassword,jdbcType=VARCHAR},
+      is_promisor = #{isPromisor,jdbcType=VARCHAR},
+      is_admin = #{isAdmin,jdbcType=VARCHAR},
+      is_cancel = #{isCancel,jdbcType=VARCHAR},
+      new_auth_code = #{newAuthCode,jdbcType=VARCHAR},
+      update_ga_time = #{updateGaTime,jdbcType=TIMESTAMP},
+      last_login_equipmentNo = #{lastLoginEquipmentNo,jdbcType=VARCHAR},
+      last_login_ip = #{lastLoginIp,jdbcType=VARCHAR},
+      last_login_time = #{lastLoginTime,jdbcType=TIMESTAMP},
+      last_update_password_ip = #{lastUpdatePasswordIp,jdbcType=VARCHAR},
+      last_update_password_time = #{LastUpdatePasswordTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

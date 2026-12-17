@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.tokenActivity.TokenActivityMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.tokenActivity.TokenActivityPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="token_address" jdbcType="VARCHAR" property="tokenAddress" />
+    <result column="market_cap" jdbcType="VARCHAR" property="marketCap" />
+    <result column="volume" jdbcType="VARCHAR" property="volume" />
+    <result column="query_timestamp" jdbcType="VARCHAR" property="queryTimestamp" />
+    <result column="score" jdbcType="VARCHAR" property="score" />
+    <result column="forecast_bonus" jdbcType="VARCHAR" property="forecastBonus" />
+    <result column="is_available" jdbcType="VARCHAR" property="isAvailable" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <resultMap id="ExtResultMap" type="com.swftcoin.db.dao.tokenActivity.TokenActivityExtPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="token_address" jdbcType="VARCHAR" property="tokenAddress" />
+    <result column="market_cap" jdbcType="VARCHAR" property="marketCap" />
+    <result column="volume" jdbcType="VARCHAR" property="volume" />
+    <result column="query_timestamp" jdbcType="VARCHAR" property="queryTimestamp" />
+    <result column="score" jdbcType="VARCHAR" property="score" />
+    <result column="forecast_bonus" jdbcType="VARCHAR" property="forecastBonus" />
+    <result column="token_symbol" jdbcType="VARCHAR" property="tokenSymbol" />
+    <result column="token_name" jdbcType="VARCHAR" property="tokenName" />
+    <result column="image_url" jdbcType="VARCHAR" property="imageUrl" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, token_address, market_cap, volume, query_timestamp, score, forecast_bonus, is_available, create_time,
+    update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from token_activity
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from token_activity
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.tokenActivity.TokenActivityPO">
+    insert into token_activity (id, token_address, market_cap, 
+      volume, query_timestamp, score, 
+      forecast_bonus, create_time, update_time
+      )
+    values (#{id,jdbcType=BIGINT}, #{tokenAddress,jdbcType=VARCHAR}, #{marketCap,jdbcType=VARCHAR}, 
+      #{volume,jdbcType=VARCHAR}, #{queryTimestamp,jdbcType=VARCHAR}, #{score,jdbcType=VARCHAR}, 
+      #{forecastBonus,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.tokenActivity.TokenActivityPO">
+    insert into token_activity
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="tokenAddress != null">
+        token_address,
+      </if>
+      <if test="marketCap != null">
+        market_cap,
+      </if>
+      <if test="volume != null">
+        volume,
+      </if>
+      <if test="queryTimestamp != null">
+        query_timestamp,
+      </if>
+      <if test="score != null">
+        score,
+      </if>
+      <if test="forecastBonus != null">
+        forecast_bonus,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="tokenAddress != null">
+        #{tokenAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCap != null">
+        #{marketCap,jdbcType=VARCHAR},
+      </if>
+      <if test="volume != null">
+        #{volume,jdbcType=VARCHAR},
+      </if>
+      <if test="queryTimestamp != null">
+        #{queryTimestamp,jdbcType=VARCHAR},
+      </if>
+      <if test="score != null">
+        #{score,jdbcType=VARCHAR},
+      </if>
+      <if test="forecastBonus != null">
+        #{forecastBonus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.tokenActivity.TokenActivityPO">
+    update token_activity
+    <set>
+      <if test="tokenAddress != null">
+        token_address = #{tokenAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCap != null">
+        market_cap = #{marketCap,jdbcType=VARCHAR},
+      </if>
+      <if test="volume != null">
+        volume = #{volume,jdbcType=VARCHAR},
+      </if>
+      <if test="queryTimestamp != null">
+        query_timestamp = #{queryTimestamp,jdbcType=VARCHAR},
+      </if>
+      <if test="score != null">
+        score = #{score,jdbcType=VARCHAR},
+      </if>
+      <if test="forecastBonus != null">
+        forecast_bonus = #{forecastBonus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.tokenActivity.TokenActivityPO">
+    update token_activity
+    set token_address = #{tokenAddress,jdbcType=VARCHAR},
+      market_cap = #{marketCap,jdbcType=VARCHAR},
+      volume = #{volume,jdbcType=VARCHAR},
+      query_timestamp = #{queryTimestamp,jdbcType=VARCHAR},
+      score = #{score,jdbcType=VARCHAR},
+      forecast_bonus = #{forecastBonus,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectByTokenAddress" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_activity where token_address = #{tokenAddress}
+  </select>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByParamsPage" resultMap="ExtResultMap">
+    select
+    a.token_address,a.market_cap,a.volume,a.query_timestamp,a.score,
+    a.forecast_bonus,i.token_name,i.token_symbol,i.image_url
+    from token_activity a
+    left join token_info i on a.token_address = i.token_address
+    where
+      a.id is not null
+      <if test="isAvailable != null and isAvailable != ''">
+        and a.is_available = #{isAvailable}
+      </if>
+      <if test="statusListIn != null and statusListIn.size != 0">
+        and i.status in
+        <foreach collection="statusListIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+    <include refid="orderBy" />
+  </select>
+</mapper>

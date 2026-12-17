@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.interfaceMonitoring.InterfaceMonitoringMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.interfaceMonitoring.InterfaceMonitoringPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="source_flag" jdbcType="VARCHAR" property="sourceFlag" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="method" jdbcType="VARCHAR" property="method" />
+    <result column="params" jdbcType="VARCHAR" property="params" />
+    <result column="response" jdbcType="VARCHAR" property="response" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="consume_time" jdbcType="VARCHAR" property="consumeTime" />
+    <result column="interface_type" jdbcType="VARCHAR" property="interfaceType" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, source_flag, status, create_time, method, params, response, ip, consume_time, interface_type
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from interface_monitoring
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from interface_monitoring
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.interfaceMonitoring.InterfaceMonitoringPO">
+    insert into interface_monitoring (id, source_flag, status, 
+      create_time, method, params, 
+      response, ip, consume_time, interface_type)
+    values (#{id,jdbcType=BIGINT}, #{sourceFlag,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{method,jdbcType=VARCHAR}, #{params},
+      #{response}, #{ip,jdbcType=VARCHAR}, #{consumeTime,jdbcType=VARCHAR}, #{interfaceType,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.interfaceMonitoring.InterfaceMonitoringPO">
+    insert into interface_monitoring
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="sourceFlag != null">
+        source_flag,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="method != null">
+        method,
+      </if>
+      <if test="params != null">
+        params,
+      </if>
+      <if test="response != null">
+        response,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="consumeTime != null">
+        consume_time,
+      </if>
+      <if test="interfaceType != null">
+        interface_type,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="sourceFlag != null">
+        #{sourceFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="method != null">
+        #{method,jdbcType=VARCHAR},
+      </if>
+      <if test="params != null">
+        #{params},
+      </if>
+      <if test="response != null">
+        #{response},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="consumeTime != null">
+        #{consumeTime,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceType != null">
+        #{interfaceType,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.interfaceMonitoring.InterfaceMonitoringPO">
+    update interface_monitoring
+    <set>
+      <if test="sourceFlag != null">
+        source_flag = #{sourceFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="method != null">
+        method = #{method,jdbcType=VARCHAR},
+      </if>
+      <if test="params != null">
+        params = #{params},
+      </if>
+      <if test="response != null">
+        response = #{response},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="consumeTime != null">
+        consume_time = #{consumeTime,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceType != null">
+        interface_type = #{interfaceType,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.interfaceMonitoring.InterfaceMonitoringPO">
+    update interface_monitoring
+    set source_flag = #{sourceFlag,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      method = #{method,jdbcType=VARCHAR},
+      params = #{params},
+      response = #{response},
+      ip = #{ip,jdbcType=VARCHAR},
+      consume_time = #{consumeTime,jdbcType=VARCHAR},
+      interface_type = #{interfaceType,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.platformNonreusableAddress.PlatformNonreusableAddressMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.platformNonreusableAddress.PlatformNonreusableAddressPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="ex_name" jdbcType="VARCHAR" property="exName" />
+    <result column="swap_type" jdbcType="VARCHAR" property="swapType" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="uid" jdbcType="VARCHAR" property="uid" />
+    <result column="balance" jdbcType="VARCHAR" property="balance" />
+    <result column="swap_quota_btc" jdbcType="VARCHAR" property="swapQuotaBtc" />
+    <result column="is_avail" jdbcType="VARCHAR" property="isAvail" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, ex_name, swap_type, coin_code, address, uid, balance, swap_quota_btc, is_avail, 
+    create_time, update_time
+  </sql>
+  <sql id="limit">
+    <if test="limit != '' and limit != null ">
+      limit  #{limit}
+    </if>
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from platform_nonreusable_address
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from platform_nonreusable_address
+    <where>
+      <if test="exName != '' and exName != null ">
+        and ex_name = #{exName}
+      </if>
+      <if test="isAvail != '' and isAvail != null ">
+        and is_avail = #{isAvail}
+      </if>
+      <if test="coinCode != '' and coinCode != null ">
+        and coin_code = #{coinCode}
+      </if>
+      <if test="address != '' and address != null ">
+        and address = #{address}
+      </if>
+      <if test="minUpdateTime != null and minUpdateTime != ''">
+        and update_time <![CDATA[ >= ]]> #{minCreateTime}
+      </if>
+      <if test="maxUpdateTime != null and maxUpdateTime != ''">
+        and update_time <![CDATA[ <= ]]> #{maxUpdateTime}
+      </if>
+      <if test="coinCodeNullOrEmpty != '' and coinCodeNullOrEmpty != null ">
+        and (coin_code is null or coin_code= '')
+      </if>
+      <if test="addressNullOrEmpty != '' and addressNullOrEmpty != null ">
+        and (address is null or address= '')
+      </if>
+    </where>
+    <include refid="limit" />
+  </select>
+  <select id="selectAvailableList" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from platform_nonreusable_address
+    where ex_name = #{exName} and is_avail = #{isAvail} and coin_code = #{coinCode} and balance = #{balance} limit #{limit}
+  </select>
+  <select id="selectReleaseAddress" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from platform_nonreusable_address
+    where ex_name = #{exName} and is_avail = #{isAvail}
+    order by update_time asc
+    <include refid="limit" />
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from platform_nonreusable_address
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.platformNonreusableAddress.PlatformNonreusableAddressPO">
+    insert into platform_nonreusable_address (id, ex_name, swap_type, 
+      coin_code, address, uid, 
+      balance, swap_quota_btc, is_avail, 
+      create_time, update_time)
+    values (#{id,jdbcType=BIGINT}, #{exName,jdbcType=VARCHAR}, #{swapType,jdbcType=VARCHAR}, 
+      #{coinCode,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, #{uid,jdbcType=VARCHAR}, 
+      #{balance,jdbcType=VARCHAR}, #{swapQuotaBtc,jdbcType=VARCHAR}, #{isAvail,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.platformNonreusableAddress.PlatformNonreusableAddressPO">
+    insert into platform_nonreusable_address
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="exName != null">
+        ex_name,
+      </if>
+      <if test="swapType != null">
+        swap_type,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="address != null">
+        address,
+      </if>
+      <if test="uid != null">
+        uid,
+      </if>
+      <if test="balance != null">
+        balance,
+      </if>
+      <if test="swapQuotaBtc != null">
+        swap_quota_btc,
+      </if>
+      <if test="isAvail != null">
+        is_avail,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="exName != null">
+        #{exName,jdbcType=VARCHAR},
+      </if>
+      <if test="swapType != null">
+        #{swapType,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null">
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="balance != null">
+        #{balance,jdbcType=VARCHAR},
+      </if>
+      <if test="swapQuotaBtc != null">
+        #{swapQuotaBtc,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvail != null">
+        #{isAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.platformNonreusableAddress.PlatformNonreusableAddressPO">
+    update platform_nonreusable_address
+    <set>
+      <if test="exName != null">
+        ex_name = #{exName,jdbcType=VARCHAR},
+      </if>
+      <if test="swapType != null">
+        swap_type = #{swapType,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        address = #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null">
+        uid = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="balance != null">
+        balance = #{balance,jdbcType=VARCHAR},
+      </if>
+      <if test="swapQuotaBtc != null">
+        swap_quota_btc = #{swapQuotaBtc,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvail != null">
+        is_avail = #{isAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.platformNonreusableAddress.PlatformNonreusableAddressPO">
+    update platform_nonreusable_address
+    set ex_name = #{exName,jdbcType=VARCHAR},
+      swap_type = #{swapType,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      address = #{address,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR},
+      balance = #{balance,jdbcType=VARCHAR},
+      swap_quota_btc = #{swapQuotaBtc,jdbcType=VARCHAR},
+      is_avail = #{isAvail,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <update id="updateBatchBySwapType" parameterType="com.swftcoin.db.dao.platformNonreusableAddress.PlatformNonreusableAddressExtPO">
+    update platform_nonreusable_address
+    set is_avail = #{isAvail,jdbcType=VARCHAR}
+    where is_avail = 'N' and ex_name = #{exName,jdbcType=VARCHAR}
+    <if test="swapTypeListIn != null and swapTypeListIn.size != 0">
+      and `swap_type` in
+      <foreach collection="swapTypeListIn" index="index" item="item" open="(" separator="," close=")">
+        #{item}
+      </foreach>
+    </if>
+  </update>
+</mapper>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.transferNotice.TransferNoticeMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.transferNotice.TransferNoticePO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="flag" jdbcType="VARCHAR" property="flag" />
+    <result column="type" jdbcType="VARCHAR" property="type" />
+    <result column="amount" jdbcType="VARCHAR" property="amount" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="gas" jdbcType="VARCHAR" property="gas" />
+    <result column="gas_limit" jdbcType="VARCHAR" property="gasLimit" />
+    <result column="gas_price" jdbcType="DECIMAL" property="gasPrice" />
+    <result column="receive_address" jdbcType="VARCHAR" property="receiveAddress" />
+    <result column="send_address" jdbcType="VARCHAR" property="sendAddress" />
+    <result column="receive_user_no" jdbcType="VARCHAR" property="receiveUserNo" />
+    <result column="tx_id" jdbcType="VARCHAR" property="txId" />
+    <result column="block_number" jdbcType="BIGINT" property="blockNumber" />
+    <result column="memo" jdbcType="VARCHAR" property="memo" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="is_read" jdbcType="VARCHAR" property="isRead" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, flag, type, amount, coin_code, gas, gas_limit, gas_price, receive_address, 
+    send_address, receive_user_no, tx_id, block_number, memo, create_time, is_read
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from transfer_notice
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParamsPage" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from transfer_notice
+    <where>
+      <if test="coinCode != null and coinCode != ''">
+        and coin_code = #{coinCode}
+      </if>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+      <if test="type != null and type != ''">
+        and type = #{type}
+      </if>
+    </where>
+    order by create_time desc
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from transfer_notice
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.transferNotice.TransferNoticePO">
+    insert into transfer_notice (id, user_no, flag, 
+      type, amount, coin_code, 
+      gas, gas_limit, gas_price, 
+      receive_address, send_address, receive_user_no, 
+      tx_id, block_number, memo, 
+      create_time, is_read)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{flag,jdbcType=VARCHAR}, 
+      #{type,jdbcType=VARCHAR}, #{amount,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{gas,jdbcType=VARCHAR}, #{gasLimit,jdbcType=VARCHAR}, #{gasPrice,jdbcType=DECIMAL}, 
+      #{receiveAddress,jdbcType=VARCHAR}, #{sendAddress,jdbcType=VARCHAR}, #{receiveUserNo,jdbcType=VARCHAR}, 
+      #{txId,jdbcType=VARCHAR}, #{blockNumber,jdbcType=BIGINT}, #{memo,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{isRead,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.transferNotice.TransferNoticePO">
+    insert into transfer_notice
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="flag != null">
+        flag,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="amount != null">
+        amount,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="gas != null">
+        gas,
+      </if>
+      <if test="gasLimit != null">
+        gas_limit,
+      </if>
+      <if test="gasPrice != null">
+        gas_price,
+      </if>
+      <if test="receiveAddress != null">
+        receive_address,
+      </if>
+      <if test="sendAddress != null">
+        send_address,
+      </if>
+      <if test="receiveUserNo != null">
+        receive_user_no,
+      </if>
+      <if test="txId != null">
+        tx_id,
+      </if>
+      <if test="blockNumber != null">
+        block_number,
+      </if>
+      <if test="memo != null">
+        memo,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="isRead != null">
+        is_read,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="flag != null">
+        #{flag,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="gas != null">
+        #{gas,jdbcType=VARCHAR},
+      </if>
+      <if test="gasLimit != null">
+        #{gasLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="gasPrice != null">
+        #{gasPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="receiveAddress != null">
+        #{receiveAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="sendAddress != null">
+        #{sendAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveUserNo != null">
+        #{receiveUserNo,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="blockNumber != null">
+        #{blockNumber,jdbcType=BIGINT},
+      </if>
+      <if test="memo != null">
+        #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isRead != null">
+        #{isRead,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.transferNotice.TransferNoticePO">
+    update transfer_notice
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="flag != null">
+        flag = #{flag,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        type = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        amount = #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="gas != null">
+        gas = #{gas,jdbcType=VARCHAR},
+      </if>
+      <if test="gasLimit != null">
+        gas_limit = #{gasLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="gasPrice != null">
+        gas_price = #{gasPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="receiveAddress != null">
+        receive_address = #{receiveAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="sendAddress != null">
+        send_address = #{sendAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveUserNo != null">
+        receive_user_no = #{receiveUserNo,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        tx_id = #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="blockNumber != null">
+        block_number = #{blockNumber,jdbcType=BIGINT},
+      </if>
+      <if test="memo != null">
+        memo = #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isRead != null">
+        is_read = #{isRead,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.transferNotice.TransferNoticePO">
+    update transfer_notice
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      flag = #{flag,jdbcType=VARCHAR},
+      type = #{type,jdbcType=VARCHAR},
+      amount = #{amount,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      gas = #{gas,jdbcType=VARCHAR},
+      gas_limit = #{gasLimit,jdbcType=VARCHAR},
+      gas_price = #{gasPrice,jdbcType=DECIMAL},
+      receive_address = #{receiveAddress,jdbcType=VARCHAR},
+      send_address = #{sendAddress,jdbcType=VARCHAR},
+      receive_user_no = #{receiveUserNo,jdbcType=VARCHAR},
+      tx_id = #{txId,jdbcType=VARCHAR},
+      block_number = #{blockNumber,jdbcType=BIGINT},
+      memo = #{memo,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      is_read = #{isRead,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="readAll">
+    update transfer_notice
+    set is_read='Y'
+    where user_no = #{userNo,jdbcType=VARCHAR} and is_read='N'
+  </update>
+</mapper>

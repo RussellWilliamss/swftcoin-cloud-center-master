@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.redPacketStatus.RedPacketStatusMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.redPacketStatus.RedPacketStatusPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="packet_id" jdbcType="VARCHAR" property="packetId" />
+    <result column="packet_type" jdbcType="VARCHAR" property="packetType" />
+    <result column="total_amt" jdbcType="VARCHAR" property="totalAmt" />
+    <result column="total_num" jdbcType="VARCHAR" property="totalNum" />
+    <result column="left_amt" jdbcType="VARCHAR" property="leftAmt" />
+    <result column="left_num" jdbcType="VARCHAR" property="leftNum" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="title_cn" jdbcType="VARCHAR" property="titleCn" />
+    <result column="title_en" jdbcType="VARCHAR" property="titleEn" />
+    <result column="owner_name" jdbcType="VARCHAR" property="ownerName" />
+    <result column="is_share" jdbcType="VARCHAR" property="isShare" />
+    <result column="packet_method" jdbcType="VARCHAR" property="packetMethod" />
+    <result column="total_chain_fee" jdbcType="VARCHAR" property="totalChainFee" />
+  </resultMap>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <sql id="Base_Column_List">
+    id, user_no, coin_code, packet_id, packet_type, total_amt, total_num, left_amt, left_num, 
+    remark, status, create_time, update_time, title_cn, title_en, owner_name, is_share, 
+    packet_method, total_chain_fee
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from red_packet_status
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByPacketId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from red_packet_status
+    where packet_id = #{packetId}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from red_packet_status
+    <where>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+  <select id="selectShareList" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from red_packet_status
+    where
+        is_share = 'Y' and  (status = 'valid' or status = 'complete') ORDER BY status DESC
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from red_packet_status
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.redPacketStatus.RedPacketStatusPO">
+    insert into red_packet_status (id, user_no, coin_code, 
+      packet_id, packet_type, total_amt, 
+      total_num, left_amt, left_num, 
+      remark, status, create_time, 
+      update_time, title_cn, title_en, 
+      owner_name, is_share, packet_method, 
+      total_chain_fee)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{packetId,jdbcType=VARCHAR}, #{packetType,jdbcType=VARCHAR}, #{totalAmt,jdbcType=VARCHAR}, 
+      #{totalNum,jdbcType=VARCHAR}, #{leftAmt,jdbcType=VARCHAR}, #{leftNum,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{titleCn,jdbcType=VARCHAR}, #{titleEn,jdbcType=VARCHAR}, 
+      #{ownerName,jdbcType=VARCHAR}, #{isShare,jdbcType=VARCHAR}, #{packetMethod,jdbcType=VARCHAR}, 
+      #{totalChainFee,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.redPacketStatus.RedPacketStatusPO">
+    insert into red_packet_status
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="packetId != null">
+        packet_id,
+      </if>
+      <if test="packetType != null">
+        packet_type,
+      </if>
+      <if test="totalAmt != null">
+        total_amt,
+      </if>
+      <if test="totalNum != null">
+        total_num,
+      </if>
+      <if test="leftAmt != null">
+        left_amt,
+      </if>
+      <if test="leftNum != null">
+        left_num,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="titleCn != null">
+        title_cn,
+      </if>
+      <if test="titleEn != null">
+        title_en,
+      </if>
+      <if test="ownerName != null">
+        owner_name,
+      </if>
+      <if test="isShare != null">
+        is_share,
+      </if>
+      <if test="packetMethod != null">
+        packet_method,
+      </if>
+      <if test="totalChainFee != null">
+        total_chain_fee,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="packetId != null">
+        #{packetId,jdbcType=VARCHAR},
+      </if>
+      <if test="packetType != null">
+        #{packetType,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmt != null">
+        #{totalAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="totalNum != null">
+        #{totalNum,jdbcType=VARCHAR},
+      </if>
+      <if test="leftAmt != null">
+        #{leftAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="leftNum != null">
+        #{leftNum,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="titleCn != null">
+        #{titleCn,jdbcType=VARCHAR},
+      </if>
+      <if test="titleEn != null">
+        #{titleEn,jdbcType=VARCHAR},
+      </if>
+      <if test="ownerName != null">
+        #{ownerName,jdbcType=VARCHAR},
+      </if>
+      <if test="isShare != null">
+        #{isShare,jdbcType=VARCHAR},
+      </if>
+      <if test="packetMethod != null">
+        #{packetMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="totalChainFee != null">
+        #{totalChainFee,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.redPacketStatus.RedPacketStatusPO">
+    update red_packet_status
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="packetId != null">
+        packet_id = #{packetId,jdbcType=VARCHAR},
+      </if>
+      <if test="packetType != null">
+        packet_type = #{packetType,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmt != null">
+        total_amt = #{totalAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="totalNum != null">
+        total_num = #{totalNum,jdbcType=VARCHAR},
+      </if>
+      <if test="leftAmt != null">
+        left_amt = #{leftAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="leftNum != null">
+        left_num = #{leftNum,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="titleCn != null">
+        title_cn = #{titleCn,jdbcType=VARCHAR},
+      </if>
+      <if test="titleEn != null">
+        title_en = #{titleEn,jdbcType=VARCHAR},
+      </if>
+      <if test="ownerName != null">
+        owner_name = #{ownerName,jdbcType=VARCHAR},
+      </if>
+      <if test="isShare != null">
+        is_share = #{isShare,jdbcType=VARCHAR},
+      </if>
+      <if test="packetMethod != null">
+        packet_method = #{packetMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="totalChainFee != null">
+        total_chain_fee = #{totalChainFee,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.redPacketStatus.RedPacketStatusPO">
+    update red_packet_status
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      packet_id = #{packetId,jdbcType=VARCHAR},
+      packet_type = #{packetType,jdbcType=VARCHAR},
+      total_amt = #{totalAmt,jdbcType=VARCHAR},
+      total_num = #{totalNum,jdbcType=VARCHAR},
+      left_amt = #{leftAmt,jdbcType=VARCHAR},
+      left_num = #{leftNum,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      title_cn = #{titleCn,jdbcType=VARCHAR},
+      title_en = #{titleEn,jdbcType=VARCHAR},
+      owner_name = #{ownerName,jdbcType=VARCHAR},
+      is_share = #{isShare,jdbcType=VARCHAR},
+      packet_method = #{packetMethod,jdbcType=VARCHAR},
+      total_chain_fee = #{totalChainFee,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

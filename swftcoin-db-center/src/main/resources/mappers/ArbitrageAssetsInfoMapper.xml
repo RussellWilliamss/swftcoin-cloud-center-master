@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.arbitrageAssetsInfo.ArbitrageAssetsInfoMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.arbitrageAssetsInfo.ArbitrageAssetsInfoPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="trade_coin" jdbcType="VARCHAR" property="tradeCoin" />
+    <result column="coin_code_avail" jdbcType="VARCHAR" property="coinCodeAvail" />
+    <result column="trade_coin_avail" jdbcType="VARCHAR" property="tradeCoinAvail" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, coin_code, trade_coin, coin_code_avail, trade_coin_avail, remark, create_time, 
+    update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from arbitrage_assets_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParamsUnique" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from arbitrage_assets_info
+    <where>
+      <if test="coinCode != null and coinCode != ''">
+        and coin_code = #{coinCode}
+      </if>
+      <if test="tradeCoin != null and tradeCoin != ''">
+        and trade_coin = #{tradeCoin}
+      </if>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+    </where>
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from arbitrage_assets_info
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.arbitrageAssetsInfo.ArbitrageAssetsInfoPO">
+    insert into arbitrage_assets_info (id, user_no, coin_code, 
+      trade_coin, coin_code_avail, trade_coin_avail, 
+      remark, create_time, update_time
+      )
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{tradeCoin,jdbcType=VARCHAR}, #{coinCodeAvail,jdbcType=VARCHAR}, #{tradeCoinAvail,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.arbitrageAssetsInfo.ArbitrageAssetsInfoPO">
+    insert into arbitrage_assets_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="tradeCoin != null">
+        trade_coin,
+      </if>
+      <if test="coinCodeAvail != null">
+        coin_code_avail,
+      </if>
+      <if test="tradeCoinAvail != null">
+        trade_coin_avail,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCoin != null">
+        #{tradeCoin,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCodeAvail != null">
+        #{coinCodeAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCoinAvail != null">
+        #{tradeCoinAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.arbitrageAssetsInfo.ArbitrageAssetsInfoPO">
+    update arbitrage_assets_info
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCoin != null">
+        trade_coin = #{tradeCoin,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCodeAvail != null">
+        coin_code_avail = #{coinCodeAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCoinAvail != null">
+        trade_coin_avail = #{tradeCoinAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.arbitrageAssetsInfo.ArbitrageAssetsInfoPO">
+    update arbitrage_assets_info
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      trade_coin = #{tradeCoin,jdbcType=VARCHAR},
+      coin_code_avail = #{coinCodeAvail,jdbcType=VARCHAR},
+      trade_coin_avail = #{tradeCoinAvail,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

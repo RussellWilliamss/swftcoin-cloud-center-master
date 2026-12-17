@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.eosDepositRecord.EosDepositRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.eosDepositRecord.EosDepositRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="from_account" jdbcType="VARCHAR" property="fromAccount" />
+    <result column="to_account" jdbcType="VARCHAR" property="toAccount" />
+    <result column="amount" jdbcType="VARCHAR" property="amount" />
+    <result column="tx_id" jdbcType="VARCHAR" property="txId" />
+    <result column="memo" jdbcType="VARCHAR" property="memo" />
+    <result column="deposit_time" jdbcType="TIMESTAMP" property="depositTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_code, from_account, to_account, amount, tx_id, memo, deposit_time, create_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from eos_deposit_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from eos_deposit_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.eosDepositRecord.EosDepositRecordPO">
+    insert into eos_deposit_record (id, coin_code, from_account, 
+      to_account, amount, tx_id, 
+      memo, deposit_time, create_time
+      )
+    values (#{id,jdbcType=BIGINT}, #{coinCode,jdbcType=VARCHAR}, #{fromAccount,jdbcType=VARCHAR}, 
+      #{toAccount,jdbcType=VARCHAR}, #{amount,jdbcType=VARCHAR}, #{txId,jdbcType=VARCHAR}, 
+      #{memo,jdbcType=VARCHAR}, #{depositTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.eosDepositRecord.EosDepositRecordPO">
+    insert into eos_deposit_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="fromAccount != null">
+        from_account,
+      </if>
+      <if test="toAccount != null">
+        to_account,
+      </if>
+      <if test="amount != null">
+        amount,
+      </if>
+      <if test="txId != null">
+        tx_id,
+      </if>
+      <if test="memo != null">
+        memo,
+      </if>
+      <if test="depositTime != null">
+        deposit_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAccount != null">
+        #{fromAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="toAccount != null">
+        #{toAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="depositTime != null">
+        #{depositTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.eosDepositRecord.EosDepositRecordPO">
+    update eos_deposit_record
+    <set>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAccount != null">
+        from_account = #{fromAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="toAccount != null">
+        to_account = #{toAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        amount = #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        tx_id = #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        memo = #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="depositTime != null">
+        deposit_time = #{depositTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.eosDepositRecord.EosDepositRecordPO">
+    update eos_deposit_record
+    set coin_code = #{coinCode,jdbcType=VARCHAR},
+      from_account = #{fromAccount,jdbcType=VARCHAR},
+      to_account = #{toAccount,jdbcType=VARCHAR},
+      amount = #{amount,jdbcType=VARCHAR},
+      tx_id = #{txId,jdbcType=VARCHAR},
+      memo = #{memo,jdbcType=VARCHAR},
+      deposit_time = #{depositTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

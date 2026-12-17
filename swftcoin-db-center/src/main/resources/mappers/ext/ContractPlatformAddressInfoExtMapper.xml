@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.contractPlatformAddressInfo.ContractPlatformAddressInfoMapper">
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from contract_platform_address_info
+        <where>
+            <if test="coinCode != null and coinCode != ''">
+                and `coin_code` = #{coinCode}
+            </if>
+            <if test="address != null and address != ''">
+                and address = #{address}
+            </if>
+            <if test="balance != null and balance != ''">
+                and balance = #{balance}
+            </if>
+            <if test="minBalance != null and minBalance != ''">
+                and `balance` <![CDATA[ > ]]> #{minBalance} + 0
+            </if>
+            <if test="maxBalance != null and maxBalance != ''">
+                and `balance` <![CDATA[ < ]]> #{maxBalance} + 0
+            </if>
+        </where>
+        <include refid="orderBy" />
+    </select>
+
+</mapper>

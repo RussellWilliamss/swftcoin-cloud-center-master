@@ -1,0 +1,753 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.limitCoinOrder.LimitCoinOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.limitCoinOrder.LimitCoinOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="deposit_coin_code" jdbcType="VARCHAR" property="depositCoinCode" />
+    <result column="receive_coin_code" jdbcType="VARCHAR" property="receiveCoinCode" />
+    <result column="change_type" jdbcType="VARCHAR" property="changeType" />
+    <result column="deposit_coin_amt" jdbcType="VARCHAR" property="depositCoinAmt" />
+    <result column="receive_coin_amt" jdbcType="VARCHAR" property="receiveCoinAmt" />
+    <result column="original_receive_coin_amt" jdbcType="VARCHAR" property="originalReceiveCoinAmt" />
+    <result column="receive_swft_amt" jdbcType="VARCHAR" property="receiveSwftAmt" />
+    <result column="instant_rate" jdbcType="VARCHAR" property="instantRate" />
+    <result column="has_round_trip" jdbcType="VARCHAR" property="hasRoundTrip" />
+    <result column="associated_id" jdbcType="VARCHAR" property="associatedId" />
+    <result column="limit_receive_coin_amt" jdbcType="VARCHAR" property="limitReceiveCoinAmt" />
+    <result column="limit_instant_rate" jdbcType="VARCHAR" property="limitInstantRate" />
+    <result column="deposit_min" jdbcType="VARCHAR" property="depositMin" />
+    <result column="deposit_max" jdbcType="VARCHAR" property="depositMax" />
+    <result column="miner_fee" jdbcType="VARCHAR" property="minerFee" />
+    <result column="order_state" jdbcType="VARCHAR" property="orderState" />
+    <result column="transaction_id" jdbcType="VARCHAR" property="transactionId" />
+    <result column="refund_deposit_txid" jdbcType="VARCHAR" property="refundDepositTxid" />
+    <result column="refund_fee_txid" jdbcType="VARCHAR" property="refundFeeTxid" />
+    <result column="begin_deposits_time" jdbcType="TIMESTAMP" property="beginDepositsTime" />
+    <result column="begin_exchange_time" jdbcType="TIMESTAMP" property="beginExchangeTime" />
+    <result column="deal_receive_coin_amt" jdbcType="VARCHAR" property="dealReceiveCoinAmt" />
+    <result column="deal_instant_rate" jdbcType="VARCHAR" property="dealInstantRate" />
+    <result column="deal_result" jdbcType="VARCHAR" property="dealResult" />
+    <result column="back_deposit_coin_amt" jdbcType="VARCHAR" property="backDepositCoinAmt" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="choise_fee_type" jdbcType="VARCHAR" property="choiseFeeType" />
+    <result column="deposit_coin_state" jdbcType="VARCHAR" property="depositCoinState" />
+    <result column="deposit_coin_fee_rate" jdbcType="VARCHAR" property="depositCoinFeeRate" />
+    <result column="deposit_coin_fee_amt" jdbcType="VARCHAR" property="depositCoinFeeAmt" />
+    <result column="swft_coin_fee_rate" jdbcType="VARCHAR" property="swftCoinFeeRate" />
+    <result column="swft_coin_state" jdbcType="VARCHAR" property="swftCoinState" />
+    <result column="deal_deposit_coin_amt" jdbcType="VARCHAR" property="dealDepositCoinAmt" />
+    <result column="refund_coin_amt" jdbcType="VARCHAR" property="refundCoinAmt" />
+    <result column="refund_swft_amt" jdbcType="VARCHAR" property="refundSwftAmt" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="source_type" jdbcType="VARCHAR" property="sourceType" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="detail_state" jdbcType="VARCHAR" property="detailState" />
+    <result column="fail_times" jdbcType="VARCHAR" property="failTimes" />
+    <result column="failed_reason" jdbcType="VARCHAR" property="failedReason" />
+    <result column="last_fail_time" jdbcType="TIMESTAMP" property="lastFailTime" />
+    <result column="deal_finish_time" jdbcType="TIMESTAMP" property="dealFinishTime" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="ip_address" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="port" jdbcType="VARCHAR" property="port" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="ip_country" jdbcType="VARCHAR" property="ipCountry" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, order_id, deposit_coin_code, receive_coin_code, change_type, deposit_coin_amt, 
+    receive_coin_amt, original_receive_coin_amt, receive_swft_amt, instant_rate, has_round_trip, 
+    associated_id, limit_receive_coin_amt, limit_instant_rate, deposit_min, deposit_max, 
+    miner_fee, order_state, transaction_id, refund_deposit_txid, refund_fee_txid, begin_deposits_time, 
+    begin_exchange_time, deal_receive_coin_amt, deal_instant_rate, deal_result, back_deposit_coin_amt, 
+    create_time, update_time, choise_fee_type, deposit_coin_state, deposit_coin_fee_rate, 
+    deposit_coin_fee_amt, swft_coin_fee_rate, swft_coin_state, deal_deposit_coin_amt, 
+    refund_coin_amt, refund_swft_amt, equipment_no, source_type, user_no, detail_state, 
+    fail_times, failed_reason, last_fail_time, deal_finish_time, ip, ip_address, port, remark, ip_country
+  </sql>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from limit_coin_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from limit_coin_order
+    <where>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+      <if test="associatedId != null and associatedId != ''">
+        and associated_id = #{associatedId}
+      </if>
+      <if test="orderId != null and orderId != ''">
+        and order_id = #{orderId}
+      </if>
+      <if test="orderStateListIn != null and orderStateListIn.size != 0">
+        and `order_state` in
+        <foreach collection="orderStateListIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+    </where>
+    <include refid="orderBy" />
+
+  </select>
+  <select id="selectByOrderId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from limit_coin_order
+    where order_id = #{orderId,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParamsPage" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from limit_coin_order
+    <where>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+      <if test="associatedId != null and associatedId != ''">
+        and associated_id = #{associatedId}
+      </if>
+      <if test="orderId != null and orderId != ''">
+        and order_id = #{orderId}
+      </if>
+      <if test="orderStateListIn != null and orderStateListIn.size != 0">
+        and `order_state` not in
+        <foreach collection="orderStateListIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+    </where>
+    <include refid="orderBy" />
+
+  </select>
+  <select id="selectLimitedTradeV3" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from limit_coin_order
+    <where>
+      <if test="userNo != null and userNo != ''">
+        and user_no = #{userNo}
+      </if>
+      <choose>
+        <when test="flag = '0'">
+          <if test="receiveCoinCode != null and receiveCoinCode != ''">
+            and receive_coin_code = #{receiveCoinCode}
+          </if>
+          <if test="depositCoinCode != null and depositCoinCode != ''">
+            and deposit_coin_code = #{depositCoinCode}
+          </if>
+        </when>
+        <when test="flag = '1'">
+          <if test="receiveCoinCode != null and receiveCoinCode != ''">
+            and deposit_coin_code = #{receiveCoinCode}
+          </if>
+          <if test="depositCoinCode != null and depositCoinCode != ''">
+            and receive_coin_code = #{depositCoinCode}
+          </if>
+        </when>
+        <when test="flag = '2'">
+          <if test="depositCoinCode != null and depositCoinCode != '' and receiveCoinCode != null and receiveCoinCode != ''">
+            and (
+            (receive_coin_code = #{receiveCoinCode} or deposit_coin_code = #{receiveCoinCode}) and
+            (receive_coin_code = #{depositCoinCode} or deposit_coin_code = #{depositCoinCode})
+            )
+          </if>
+          <if test="receiveCoinCode != null and receiveCoinCode != ''">
+            and (receive_coin_code = #{receiveCoinCode} or deposit_coin_code = #{receiveCoinCode})
+          </if>
+          <if test="depositCoinCode != null and depositCoinCode != ''">
+            and (receive_coin_code = #{depositCoinCode} or deposit_coin_code = #{depositCoinCode})
+          </if>
+        </when>
+        <otherwise></otherwise>
+      </choose>
+      <if test="minCreateTime != null and minCreateTime != ''">
+        and create_time <![CDATA[ >= ]]> #{minCreateTime}
+      </if>
+      <if test="maxCreateTime != null and maxCreateTime != ''">
+        and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+      </if>
+
+      <if test="activeFlag != null and activeFlag != '' and activeFlag = '1'">
+        <if test="orderStateListIn != null and orderStateListIn.size != 0 and detailStateListIn != null and detailStateListIn.size != 0" >
+          and
+          (
+          `order_state` in
+          <foreach collection="orderStateListIn" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+          </foreach>
+          or
+          `detail_state` in
+          <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+          </foreach>
+          )
+        </if>
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from limit_coin_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.limitCoinOrder.LimitCoinOrderPO">
+    insert into limit_coin_order (id, order_id, deposit_coin_code, 
+      receive_coin_code, change_type, deposit_coin_amt, 
+      receive_coin_amt, original_receive_coin_amt, 
+      receive_swft_amt, instant_rate, has_round_trip, 
+      associated_id, limit_receive_coin_amt, limit_instant_rate, 
+      deposit_min, deposit_max, miner_fee, 
+      order_state, transaction_id, refund_deposit_txid, 
+      refund_fee_txid, begin_deposits_time, begin_exchange_time, 
+      deal_receive_coin_amt, deal_instant_rate, deal_result, 
+      back_deposit_coin_amt, create_time, update_time, 
+      choise_fee_type, deposit_coin_state, deposit_coin_fee_rate, 
+      deposit_coin_fee_amt, swft_coin_fee_rate, swft_coin_state, 
+      deal_deposit_coin_amt, refund_coin_amt, refund_swft_amt, 
+      equipment_no, source_type, user_no, 
+      detail_state, fail_times, failed_reason, 
+      last_fail_time, deal_finish_time, ip, 
+      ip_address, port, ip_country)
+    values (#{id,jdbcType=BIGINT}, #{orderId,jdbcType=VARCHAR}, #{depositCoinCode,jdbcType=VARCHAR}, 
+      #{receiveCoinCode,jdbcType=VARCHAR}, #{changeType,jdbcType=VARCHAR}, #{depositCoinAmt,jdbcType=VARCHAR}, 
+      #{receiveCoinAmt,jdbcType=VARCHAR}, #{originalReceiveCoinAmt,jdbcType=VARCHAR}, 
+      #{receiveSwftAmt,jdbcType=VARCHAR}, #{instantRate,jdbcType=VARCHAR}, #{hasRoundTrip,jdbcType=VARCHAR}, 
+      #{associatedId,jdbcType=VARCHAR}, #{limitReceiveCoinAmt,jdbcType=VARCHAR}, #{limitInstantRate,jdbcType=VARCHAR}, 
+      #{depositMin,jdbcType=VARCHAR}, #{depositMax,jdbcType=VARCHAR}, #{minerFee,jdbcType=VARCHAR}, 
+      #{orderState,jdbcType=VARCHAR}, #{transactionId,jdbcType=VARCHAR}, #{refundDepositTxid,jdbcType=VARCHAR}, 
+      #{refundFeeTxid,jdbcType=VARCHAR}, #{beginDepositsTime,jdbcType=TIMESTAMP}, #{beginExchangeTime,jdbcType=TIMESTAMP}, 
+      #{dealReceiveCoinAmt,jdbcType=VARCHAR}, #{dealInstantRate,jdbcType=VARCHAR}, #{dealResult,jdbcType=VARCHAR}, 
+      #{backDepositCoinAmt,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{choiseFeeType,jdbcType=VARCHAR}, #{depositCoinState,jdbcType=VARCHAR}, #{depositCoinFeeRate,jdbcType=VARCHAR}, 
+      #{depositCoinFeeAmt,jdbcType=VARCHAR}, #{swftCoinFeeRate,jdbcType=VARCHAR}, #{swftCoinState,jdbcType=VARCHAR}, 
+      #{dealDepositCoinAmt,jdbcType=VARCHAR}, #{refundCoinAmt,jdbcType=VARCHAR}, #{refundSwftAmt,jdbcType=VARCHAR}, 
+      #{equipmentNo,jdbcType=VARCHAR}, #{sourceType,jdbcType=VARCHAR}, #{userNo,jdbcType=VARCHAR}, 
+      #{detailState,jdbcType=VARCHAR}, #{failTimes,jdbcType=VARCHAR}, #{failedReason,jdbcType=VARCHAR}, 
+      #{lastFailTime,jdbcType=TIMESTAMP}, #{dealFinishTime,jdbcType=TIMESTAMP}, #{ip,jdbcType=VARCHAR}, 
+      #{ipAddress,jdbcType=VARCHAR}, #{port,jdbcType=VARCHAR}, #{ipCountry,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.limitCoinOrder.LimitCoinOrderPO">
+    insert into limit_coin_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="depositCoinCode != null">
+        deposit_coin_code,
+      </if>
+      <if test="receiveCoinCode != null">
+        receive_coin_code,
+      </if>
+      <if test="changeType != null">
+        change_type,
+      </if>
+      <if test="depositCoinAmt != null">
+        deposit_coin_amt,
+      </if>
+      <if test="receiveCoinAmt != null">
+        receive_coin_amt,
+      </if>
+      <if test="originalReceiveCoinAmt != null">
+        original_receive_coin_amt,
+      </if>
+      <if test="receiveSwftAmt != null">
+        receive_swft_amt,
+      </if>
+      <if test="instantRate != null">
+        instant_rate,
+      </if>
+      <if test="hasRoundTrip != null">
+        has_round_trip,
+      </if>
+      <if test="associatedId != null">
+        associated_id,
+      </if>
+      <if test="limitReceiveCoinAmt != null">
+        limit_receive_coin_amt,
+      </if>
+      <if test="limitInstantRate != null">
+        limit_instant_rate,
+      </if>
+      <if test="depositMin != null">
+        deposit_min,
+      </if>
+      <if test="depositMax != null">
+        deposit_max,
+      </if>
+      <if test="minerFee != null">
+        miner_fee,
+      </if>
+      <if test="orderState != null">
+        order_state,
+      </if>
+      <if test="transactionId != null">
+        transaction_id,
+      </if>
+      <if test="refundDepositTxid != null">
+        refund_deposit_txid,
+      </if>
+      <if test="refundFeeTxid != null">
+        refund_fee_txid,
+      </if>
+      <if test="beginDepositsTime != null">
+        begin_deposits_time,
+      </if>
+      <if test="beginExchangeTime != null">
+        begin_exchange_time,
+      </if>
+      <if test="dealReceiveCoinAmt != null">
+        deal_receive_coin_amt,
+      </if>
+      <if test="dealInstantRate != null">
+        deal_instant_rate,
+      </if>
+      <if test="dealResult != null">
+        deal_result,
+      </if>
+      <if test="backDepositCoinAmt != null">
+        back_deposit_coin_amt,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="choiseFeeType != null">
+        choise_fee_type,
+      </if>
+      <if test="depositCoinState != null">
+        deposit_coin_state,
+      </if>
+      <if test="depositCoinFeeRate != null">
+        deposit_coin_fee_rate,
+      </if>
+      <if test="depositCoinFeeAmt != null">
+        deposit_coin_fee_amt,
+      </if>
+      <if test="swftCoinFeeRate != null">
+        swft_coin_fee_rate,
+      </if>
+      <if test="swftCoinState != null">
+        swft_coin_state,
+      </if>
+      <if test="dealDepositCoinAmt != null">
+        deal_deposit_coin_amt,
+      </if>
+      <if test="refundCoinAmt != null">
+        refund_coin_amt,
+      </if>
+      <if test="refundSwftAmt != null">
+        refund_swft_amt,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="sourceType != null">
+        source_type,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="detailState != null">
+        detail_state,
+      </if>
+      <if test="failTimes != null">
+        fail_times,
+      </if>
+      <if test="failedReason != null">
+        failed_reason,
+      </if>
+      <if test="lastFailTime != null">
+        last_fail_time,
+      </if>
+      <if test="dealFinishTime != null">
+        deal_finish_time,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="ipAddress != null">
+        ip_address,
+      </if>
+      <if test="port != null">
+        port,
+      </if>
+      <if test="ipCountry != null">
+        ip_country,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinCode != null">
+        #{depositCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinCode != null">
+        #{receiveCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="changeType != null">
+        #{changeType,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinAmt != null">
+        #{depositCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinAmt != null">
+        #{receiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="originalReceiveCoinAmt != null">
+        #{originalReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveSwftAmt != null">
+        #{receiveSwftAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="instantRate != null">
+        #{instantRate,jdbcType=VARCHAR},
+      </if>
+      <if test="hasRoundTrip != null">
+        #{hasRoundTrip,jdbcType=VARCHAR},
+      </if>
+      <if test="associatedId != null">
+        #{associatedId,jdbcType=VARCHAR},
+      </if>
+      <if test="limitReceiveCoinAmt != null">
+        #{limitReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="limitInstantRate != null">
+        #{limitInstantRate,jdbcType=VARCHAR},
+      </if>
+      <if test="depositMin != null">
+        #{depositMin,jdbcType=VARCHAR},
+      </if>
+      <if test="depositMax != null">
+        #{depositMax,jdbcType=VARCHAR},
+      </if>
+      <if test="minerFee != null">
+        #{minerFee,jdbcType=VARCHAR},
+      </if>
+      <if test="orderState != null">
+        #{orderState,jdbcType=VARCHAR},
+      </if>
+      <if test="transactionId != null">
+        #{transactionId,jdbcType=VARCHAR},
+      </if>
+      <if test="refundDepositTxid != null">
+        #{refundDepositTxid,jdbcType=VARCHAR},
+      </if>
+      <if test="refundFeeTxid != null">
+        #{refundFeeTxid,jdbcType=VARCHAR},
+      </if>
+      <if test="beginDepositsTime != null">
+        #{beginDepositsTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="beginExchangeTime != null">
+        #{beginExchangeTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dealReceiveCoinAmt != null">
+        #{dealReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="dealInstantRate != null">
+        #{dealInstantRate,jdbcType=VARCHAR},
+      </if>
+      <if test="dealResult != null">
+        #{dealResult,jdbcType=VARCHAR},
+      </if>
+      <if test="backDepositCoinAmt != null">
+        #{backDepositCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="choiseFeeType != null">
+        #{choiseFeeType,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinState != null">
+        #{depositCoinState,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinFeeRate != null">
+        #{depositCoinFeeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinFeeAmt != null">
+        #{depositCoinFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="swftCoinFeeRate != null">
+        #{swftCoinFeeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="swftCoinState != null">
+        #{swftCoinState,jdbcType=VARCHAR},
+      </if>
+      <if test="dealDepositCoinAmt != null">
+        #{dealDepositCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="refundCoinAmt != null">
+        #{refundCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="refundSwftAmt != null">
+        #{refundSwftAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceType != null">
+        #{sourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="detailState != null">
+        #{detailState,jdbcType=VARCHAR},
+      </if>
+      <if test="failTimes != null">
+        #{failTimes,jdbcType=VARCHAR},
+      </if>
+      <if test="failedReason != null">
+        #{failedReason,jdbcType=VARCHAR},
+      </if>
+      <if test="lastFailTime != null">
+        #{lastFailTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dealFinishTime != null">
+        #{dealFinishTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="ipCountry != null">
+        #{ipCountry,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.limitCoinOrder.LimitCoinOrderPO">
+    update limit_coin_order
+    <set>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinCode != null">
+        deposit_coin_code = #{depositCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinCode != null">
+        receive_coin_code = #{receiveCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="changeType != null">
+        change_type = #{changeType,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinAmt != null">
+        deposit_coin_amt = #{depositCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinAmt != null">
+        receive_coin_amt = #{receiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="originalReceiveCoinAmt != null">
+        original_receive_coin_amt = #{originalReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveSwftAmt != null">
+        receive_swft_amt = #{receiveSwftAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="instantRate != null">
+        instant_rate = #{instantRate,jdbcType=VARCHAR},
+      </if>
+      <if test="hasRoundTrip != null">
+        has_round_trip = #{hasRoundTrip,jdbcType=VARCHAR},
+      </if>
+      <if test="associatedId != null">
+        associated_id = #{associatedId,jdbcType=VARCHAR},
+      </if>
+      <if test="limitReceiveCoinAmt != null">
+        limit_receive_coin_amt = #{limitReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="limitInstantRate != null">
+        limit_instant_rate = #{limitInstantRate,jdbcType=VARCHAR},
+      </if>
+      <if test="depositMin != null">
+        deposit_min = #{depositMin,jdbcType=VARCHAR},
+      </if>
+      <if test="depositMax != null">
+        deposit_max = #{depositMax,jdbcType=VARCHAR},
+      </if>
+      <if test="minerFee != null">
+        miner_fee = #{minerFee,jdbcType=VARCHAR},
+      </if>
+      <if test="orderState != null">
+        order_state = #{orderState,jdbcType=VARCHAR},
+      </if>
+      <if test="transactionId != null">
+        transaction_id = #{transactionId,jdbcType=VARCHAR},
+      </if>
+      <if test="refundDepositTxid != null">
+        refund_deposit_txid = #{refundDepositTxid,jdbcType=VARCHAR},
+      </if>
+      <if test="refundFeeTxid != null">
+        refund_fee_txid = #{refundFeeTxid,jdbcType=VARCHAR},
+      </if>
+      <if test="beginDepositsTime != null">
+        begin_deposits_time = #{beginDepositsTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="beginExchangeTime != null">
+        begin_exchange_time = #{beginExchangeTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dealReceiveCoinAmt != null">
+        deal_receive_coin_amt = #{dealReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="dealInstantRate != null">
+        deal_instant_rate = #{dealInstantRate,jdbcType=VARCHAR},
+      </if>
+      <if test="dealResult != null">
+        deal_result = #{dealResult,jdbcType=VARCHAR},
+      </if>
+      <if test="backDepositCoinAmt != null">
+        back_deposit_coin_amt = #{backDepositCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="choiseFeeType != null">
+        choise_fee_type = #{choiseFeeType,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinState != null">
+        deposit_coin_state = #{depositCoinState,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinFeeRate != null">
+        deposit_coin_fee_rate = #{depositCoinFeeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="depositCoinFeeAmt != null">
+        deposit_coin_fee_amt = #{depositCoinFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="swftCoinFeeRate != null">
+        swft_coin_fee_rate = #{swftCoinFeeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="swftCoinState != null">
+        swft_coin_state = #{swftCoinState,jdbcType=VARCHAR},
+      </if>
+      <if test="dealDepositCoinAmt != null">
+        deal_deposit_coin_amt = #{dealDepositCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="refundCoinAmt != null">
+        refund_coin_amt = #{refundCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="refundSwftAmt != null">
+        refund_swft_amt = #{refundSwftAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceType != null">
+        source_type = #{sourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="detailState != null">
+        detail_state = #{detailState,jdbcType=VARCHAR},
+      </if>
+      <if test="failTimes != null">
+        fail_times = #{failTimes,jdbcType=VARCHAR},
+      </if>
+      <if test="failedReason != null">
+        failed_reason = #{failedReason,jdbcType=VARCHAR},
+      </if>
+      <if test="lastFailTime != null">
+        last_fail_time = #{lastFailTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dealFinishTime != null">
+        deal_finish_time = #{dealFinishTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        ip_address = #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        port = #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="ipCountry != null">
+        ip_country = #{ipCountry,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.limitCoinOrder.LimitCoinOrderPO">
+    update limit_coin_order
+    set order_id = #{orderId,jdbcType=VARCHAR},
+      deposit_coin_code = #{depositCoinCode,jdbcType=VARCHAR},
+      receive_coin_code = #{receiveCoinCode,jdbcType=VARCHAR},
+      change_type = #{changeType,jdbcType=VARCHAR},
+      deposit_coin_amt = #{depositCoinAmt,jdbcType=VARCHAR},
+      receive_coin_amt = #{receiveCoinAmt,jdbcType=VARCHAR},
+      original_receive_coin_amt = #{originalReceiveCoinAmt,jdbcType=VARCHAR},
+      receive_swft_amt = #{receiveSwftAmt,jdbcType=VARCHAR},
+      instant_rate = #{instantRate,jdbcType=VARCHAR},
+      has_round_trip = #{hasRoundTrip,jdbcType=VARCHAR},
+      associated_id = #{associatedId,jdbcType=VARCHAR},
+      limit_receive_coin_amt = #{limitReceiveCoinAmt,jdbcType=VARCHAR},
+      limit_instant_rate = #{limitInstantRate,jdbcType=VARCHAR},
+      deposit_min = #{depositMin,jdbcType=VARCHAR},
+      deposit_max = #{depositMax,jdbcType=VARCHAR},
+      miner_fee = #{minerFee,jdbcType=VARCHAR},
+      order_state = #{orderState,jdbcType=VARCHAR},
+      transaction_id = #{transactionId,jdbcType=VARCHAR},
+      refund_deposit_txid = #{refundDepositTxid,jdbcType=VARCHAR},
+      refund_fee_txid = #{refundFeeTxid,jdbcType=VARCHAR},
+      begin_deposits_time = #{beginDepositsTime,jdbcType=TIMESTAMP},
+      begin_exchange_time = #{beginExchangeTime,jdbcType=TIMESTAMP},
+      deal_receive_coin_amt = #{dealReceiveCoinAmt,jdbcType=VARCHAR},
+      deal_instant_rate = #{dealInstantRate,jdbcType=VARCHAR},
+      deal_result = #{dealResult,jdbcType=VARCHAR},
+      back_deposit_coin_amt = #{backDepositCoinAmt,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      choise_fee_type = #{choiseFeeType,jdbcType=VARCHAR},
+      deposit_coin_state = #{depositCoinState,jdbcType=VARCHAR},
+      deposit_coin_fee_rate = #{depositCoinFeeRate,jdbcType=VARCHAR},
+      deposit_coin_fee_amt = #{depositCoinFeeAmt,jdbcType=VARCHAR},
+      swft_coin_fee_rate = #{swftCoinFeeRate,jdbcType=VARCHAR},
+      swft_coin_state = #{swftCoinState,jdbcType=VARCHAR},
+      deal_deposit_coin_amt = #{dealDepositCoinAmt,jdbcType=VARCHAR},
+      refund_coin_amt = #{refundCoinAmt,jdbcType=VARCHAR},
+      refund_swft_amt = #{refundSwftAmt,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      source_type = #{sourceType,jdbcType=VARCHAR},
+      user_no = #{userNo,jdbcType=VARCHAR},
+      detail_state = #{detailState,jdbcType=VARCHAR},
+      fail_times = #{failTimes,jdbcType=VARCHAR},
+      failed_reason = #{failedReason,jdbcType=VARCHAR},
+      last_fail_time = #{lastFailTime,jdbcType=TIMESTAMP},
+      deal_finish_time = #{dealFinishTime,jdbcType=TIMESTAMP},
+      ip = #{ip,jdbcType=VARCHAR},
+      ip_address = #{ipAddress,jdbcType=VARCHAR},
+      port = #{port,jdbcType=VARCHAR}
+      ip_country = #{ipCountry,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

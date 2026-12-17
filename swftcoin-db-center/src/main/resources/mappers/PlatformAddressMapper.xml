@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.platformAddress.PlatformAddressMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.platformAddress.PlatformAddressPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="label" jdbcType="VARCHAR" property="label" />
+    <result column="account_id" jdbcType="VARCHAR" property="accountId" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="balance" jdbcType="VARCHAR" property="balance" />
+    <result column="is_avail" jdbcType="VARCHAR" property="isAvail" />
+    <result column="is_used" jdbcType="VARCHAR" property="isUsed" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_code, label, account_id, address, balance, is_avail, create_time, update_time, is_used
+  </sql>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from platform_address
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from platform_address
+    <where>
+      <if test="isAvail != '' and isAvail != null ">
+        and is_avail = #{isAvail}
+      </if>
+      <if test="coinCode != '' and coinCode != null ">
+        and coin_code = #{coinCode}
+      </if>
+      <if test="address != '' and address != null ">
+        and address = #{address}
+      </if>
+      <if test="isUsed != '' and isUsed != null ">
+        and is_used = #{isUsed}
+      </if>
+    </where>
+    <include refid="orderBy" />
+
+  </select>
+  <select id="selectAvailableList" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from platform_address
+    where coin_code = #{coinCode} and is_avail = #{isAvail} and is_used = #{isUsed} order by update_time ASC limit #{limit};
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from platform_address
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.platformAddress.PlatformAddressPO">
+    insert into platform_address (id, coin_code, label, 
+      account_id, address, balance, 
+      is_avail, create_time, update_time, is_used
+      )
+    values (#{id,jdbcType=BIGINT}, #{coinCode,jdbcType=VARCHAR}, #{label,jdbcType=VARCHAR}, 
+      #{accountId,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, #{balance,jdbcType=VARCHAR}, 
+      #{isAvail,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP},
+      #{isUsed,jdbcType=VARCHAR}
+       )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.platformAddress.PlatformAddressPO">
+    insert into platform_address
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="label != null">
+        label,
+      </if>
+      <if test="accountId != null">
+        account_id,
+      </if>
+      <if test="address != null">
+        address,
+      </if>
+      <if test="balance != null">
+        balance,
+      </if>
+      <if test="isAvail != null">
+        is_avail,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="isUsed != null">
+        is_used,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="label != null">
+        #{label,jdbcType=VARCHAR},
+      </if>
+      <if test="accountId != null">
+        #{accountId,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="balance != null">
+        #{balance,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvail != null">
+        #{isAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isUsed != null">
+        #{isUsed,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.platformAddress.PlatformAddressPO">
+    update platform_address
+    <set>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="label != null">
+        label = #{label,jdbcType=VARCHAR},
+      </if>
+      <if test="accountId != null">
+        account_id = #{accountId,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        address = #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="balance != null">
+        balance = #{balance,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvail != null">
+        is_avail = #{isAvail,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isUsed != null">
+        is_used = #{isUsed,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.platformAddress.PlatformAddressPO">
+    update platform_address
+    set coin_code = #{coinCode,jdbcType=VARCHAR},
+      label = #{label,jdbcType=VARCHAR},
+      account_id = #{accountId,jdbcType=VARCHAR},
+      address = #{address,jdbcType=VARCHAR},
+      balance = #{balance,jdbcType=VARCHAR},
+      is_avail = #{isAvail,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      is_used = #{isUsed,jdbcType=VARCHAR}
+
+        where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <insert id="insertBatch" parameterType="list">
+    insert into platform_address
+        (
+          id, coin_code, label,
+          account_id, address, balance,
+          is_avail, create_time, update_time, is_used
+        )
+    values
+    <foreach collection="list" item="po" separator=",">
+      (
+        #{po.id},
+        #{po.coinCode},
+        #{po.label},
+        #{po.accountId},
+        #{po.address},
+        #{po.balance},
+        #{po.isAvail},
+        #{po.createTime},
+        #{po.updateTime},
+        #{po.isUsed}
+      )
+    </foreach>
+  </insert>
+</mapper>

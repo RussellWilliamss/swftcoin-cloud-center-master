@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.financeRecord.FinanceRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.financeRecord.FinanceRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="tx_id" jdbcType="VARCHAR" property="txId" />
+    <result column="finance_type" jdbcType="VARCHAR" property="financeType" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="balance" jdbcType="VARCHAR" property="balance" />
+    <result column="finance_cycle" jdbcType="VARCHAR" property="financeCycle" />
+    <result column="left_cycle" jdbcType="VARCHAR" property="leftCycle" />
+    <result column="referrer" jdbcType="VARCHAR" property="referrer" />
+    <result column="last_profit" jdbcType="VARCHAR" property="lastProfit" />
+    <result column="current_total_profit" jdbcType="VARCHAR" property="currentTotalProfit" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="detail_status" jdbcType="VARCHAR" property="detailStatus" />
+    <result column="staking_address" jdbcType="VARCHAR" property="stakingAddress" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, tx_id, finance_type, coin_code, balance, finance_cycle, left_cycle, 
+    referrer, last_profit, current_total_profit, status, create_time, update_time, ip, 
+    equipment_no, remark, detail_status, staking_address
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from finance_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from finance_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.financeRecord.FinanceRecordPO">
+    insert into finance_record (id, user_no, tx_id, 
+      finance_type, coin_code, balance, 
+      finance_cycle, left_cycle, referrer, 
+      last_profit, current_total_profit, status, 
+      create_time, update_time, ip, 
+      equipment_no, remark, staking_address)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{txId,jdbcType=VARCHAR}, 
+      #{financeType,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, #{balance,jdbcType=VARCHAR}, 
+      #{financeCycle,jdbcType=VARCHAR}, #{leftCycle,jdbcType=VARCHAR}, #{referrer,jdbcType=VARCHAR}, 
+      #{lastProfit,jdbcType=VARCHAR}, #{currentTotalProfit,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{ip,jdbcType=VARCHAR}, 
+      #{equipmentNo,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{stakingAddress,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.financeRecord.FinanceRecordPO">
+    insert into finance_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="txId != null">
+        tx_id,
+      </if>
+      <if test="financeType != null">
+        finance_type,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="balance != null">
+        balance,
+      </if>
+      <if test="financeCycle != null">
+        finance_cycle,
+      </if>
+      <if test="leftCycle != null">
+        left_cycle,
+      </if>
+      <if test="referrer != null">
+        referrer,
+      </if>
+      <if test="lastProfit != null">
+        last_profit,
+      </if>
+      <if test="currentTotalProfit != null">
+        current_total_profit,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="detailStatus != null">
+        detail_status,
+      </if>
+      <if test="stakingAddress != null">
+        staking_address,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="financeType != null">
+        #{financeType,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="balance != null">
+        #{balance,jdbcType=VARCHAR},
+      </if>
+      <if test="financeCycle != null">
+        #{financeCycle,jdbcType=VARCHAR},
+      </if>
+      <if test="leftCycle != null">
+        #{leftCycle,jdbcType=VARCHAR},
+      </if>
+      <if test="referrer != null">
+        #{referrer,jdbcType=VARCHAR},
+      </if>
+      <if test="lastProfit != null">
+        #{lastProfit,jdbcType=VARCHAR},
+      </if>
+      <if test="currentTotalProfit != null">
+        #{currentTotalProfit,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="detailStatus != null">
+        #{detailStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="stakingAddress != null">
+        #{stakingAddress,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.financeRecord.FinanceRecordPO">
+    update finance_record
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        tx_id = #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="financeType != null">
+        finance_type = #{financeType,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="balance != null">
+        balance = #{balance,jdbcType=VARCHAR},
+      </if>
+      <if test="financeCycle != null">
+        finance_cycle = #{financeCycle,jdbcType=VARCHAR},
+      </if>
+      <if test="leftCycle != null">
+        left_cycle = #{leftCycle,jdbcType=VARCHAR},
+      </if>
+      <if test="referrer != null">
+        referrer = #{referrer,jdbcType=VARCHAR},
+      </if>
+      <if test="lastProfit != null">
+        last_profit = #{lastProfit,jdbcType=VARCHAR},
+      </if>
+      <if test="currentTotalProfit != null">
+        current_total_profit = #{currentTotalProfit,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.financeRecord.FinanceRecordPO">
+    update finance_record
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      tx_id = #{txId,jdbcType=VARCHAR},
+      finance_type = #{financeType,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      balance = #{balance,jdbcType=VARCHAR},
+      finance_cycle = #{financeCycle,jdbcType=VARCHAR},
+      left_cycle = #{leftCycle,jdbcType=VARCHAR},
+      referrer = #{referrer,jdbcType=VARCHAR},
+      last_profit = #{lastProfit,jdbcType=VARCHAR},
+      current_total_profit = #{currentTotalProfit,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      ip = #{ip,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectUnfreezeByCoin" parameterType="com.swftcoin.db.dao.financeRecord.FinanceRecordPO" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from finance_record
+    where coin_code = #{coinCode,jdbcType=VARCHAR}
+      and (finance_cycle - finance_cycle) <![CDATA[ < ]]> #{leftCycle,jdbcType=VARCHAR}
+      and status = "valid"
+  </select>
+</mapper>

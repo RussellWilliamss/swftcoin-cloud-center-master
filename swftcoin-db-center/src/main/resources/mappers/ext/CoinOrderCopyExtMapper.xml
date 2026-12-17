@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coinOrderCopy.CoinOrderCopyMapper">
+
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+    <select id="queryOrderDetails" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM coin_order_copy20211229
+        WHERE
+        create_time > DATE_SUB(NOW(), ${queryTime}) and(
+        destination_addr = #{destinationAddr}
+        or refund_addr = #{refundAddr}
+        or deposit_txid = #{depositTxid}
+        or transaction_id = #{transactionId}
+        or refund_deposit_txid = #{refundDepositTxid})
+        <if test="detailStateListIn != null and detailStateListIn.size != 0">
+            and `detail_state` in
+            <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <include refid="orderBy" />
+    </select>
+
+
+
+</mapper>

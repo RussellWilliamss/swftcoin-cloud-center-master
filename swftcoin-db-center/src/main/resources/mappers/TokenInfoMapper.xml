@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.tokenInfo.TokenInfoMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.tokenInfo.TokenInfoPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="token_address" jdbcType="VARCHAR" property="tokenAddress" />
+    <result column="token_name" jdbcType="VARCHAR" property="tokenName" />
+    <result column="token_symbol" jdbcType="VARCHAR" property="tokenSymbol" />
+    <result column="token_desc" jdbcType="VARCHAR" property="tokenDesc" />
+    <result column="website" jdbcType="VARCHAR" property="website" />
+    <result column="telegram" jdbcType="VARCHAR" property="telegram" />
+    <result column="twitter" jdbcType="VARCHAR" property="twitter" />
+    <result column="init_buy" jdbcType="VARCHAR" property="initBuy" />
+    <result column="price" jdbcType="VARCHAR" property="price" />
+    <result column="market_cap" jdbcType="VARCHAR" property="marketCap" />
+    <result column="liquidity" jdbcType="VARCHAR" property="liquidity" />
+    <result column="vol_24" jdbcType="VARCHAR" property="vol24" />
+    <result column="image_url" jdbcType="VARCHAR" property="imageUrl" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="create_user" jdbcType="VARCHAR" property="createUser" />
+    <result column="hash" jdbcType="VARCHAR" property="hash" />
+    <result column="sale_amount" jdbcType="VARCHAR" property="saleAmount" />
+    <result column="gainers_24" jdbcType="VARCHAR" property="gainers24" />
+    <result column="launch_pool" jdbcType="VARCHAR" property="launchPool" />
+    <result column="holder_count" jdbcType="VARCHAR" property="holderCount" />
+    <result column="platform" jdbcType="VARCHAR" property="platform" />
+    <result column="launch_time" jdbcType="TIMESTAMP" property="launchTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, token_address, token_name, token_symbol, token_desc, website, telegram, twitter, 
+    init_buy, price, market_cap, liquidity, vol_24, image_url, status, create_user,hash,sale_amount,gainers_24,launch_pool,holder_count,platform, launch_time, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from token_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from token_info
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.tokenInfo.TokenInfoPO">
+    insert into token_info (id, token_address, token_name, 
+      token_symbol, token_desc, website, 
+      telegram, twitter, init_buy, 
+      price, market_cap, liquidity, 
+      vol_24, image_url, status, create_user,hash,sale_amount,gainers_24,launch_pool,holder_count,platform, launch_time, create_time, update_time
+      )
+    values (#{id,jdbcType=BIGINT}, #{tokenAddress,jdbcType=VARCHAR}, #{tokenName,jdbcType=VARCHAR}, 
+      #{tokenSymbol,jdbcType=VARCHAR}, #{tokenDesc,jdbcType=VARCHAR}, #{website,jdbcType=VARCHAR}, 
+      #{telegram,jdbcType=VARCHAR}, #{twitter,jdbcType=VARCHAR}, #{initBuy,jdbcType=VARCHAR}, 
+      #{price,jdbcType=VARCHAR}, #{marketCap,jdbcType=VARCHAR}, #{liquidity,jdbcType=VARCHAR}, 
+      #{vol24,jdbcType=VARCHAR},#{imageUrl,jdbcType=VARCHAR},#{status,jdbcType=VARCHAR},#{createUser,jdbcType=VARCHAR},#{hash,jdbcType=VARCHAR},#{saleAmount,jdbcType=VARCHAR},#{gainers24,jdbcType=VARCHAR},#{launchPool,jdbcType=VARCHAR},#{holderCount,jdbcType=VARCHAR},#{platform,jdbcType=VARCHAR},#{launchTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.tokenInfo.TokenInfoPO">
+    insert into token_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="tokenAddress != null">
+        token_address,
+      </if>
+      <if test="tokenName != null">
+        token_name,
+      </if>
+      <if test="tokenSymbol != null">
+        token_symbol,
+      </if>
+      <if test="tokenDesc != null">
+        token_desc,
+      </if>
+      <if test="website != null">
+        website,
+      </if>
+      <if test="telegram != null">
+        telegram,
+      </if>
+      <if test="twitter != null">
+        twitter,
+      </if>
+      <if test="initBuy != null">
+        init_buy,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="marketCap != null">
+        market_cap,
+      </if>
+      <if test="liquidity != null">
+        liquidity,
+      </if>
+      <if test="vol24 != null">
+        vol_24,
+      </if>
+      <if test="imageUrl != null">
+        image_url,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="createUser != null">
+        create_user,
+      </if>
+      <if test="hash != null">
+        hash,
+      </if>
+      <if test="saleAmount != null">
+        sale_amount,
+      </if>
+      <if test="gainers24 != null">
+        gainers_24,
+      </if>
+      <if test="launchPool != null">
+        launch_pool,
+      </if>
+      <if test="holderCount != null">
+        holder_count,
+      </if>
+      <if test="platform != null">
+        platform,
+      </if>
+      <if test="launchTime != null">
+        launch_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="tokenAddress != null">
+        #{tokenAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenName != null">
+        #{tokenName,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenSymbol != null">
+        #{tokenSymbol,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenDesc != null">
+        #{tokenDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="website != null">
+        #{website,jdbcType=VARCHAR},
+      </if>
+      <if test="telegram != null">
+        #{telegram,jdbcType=VARCHAR},
+      </if>
+      <if test="twitter != null">
+        #{twitter,jdbcType=VARCHAR},
+      </if>
+      <if test="initBuy != null">
+        #{initBuy,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCap != null">
+        #{marketCap,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidity != null">
+        #{liquidity,jdbcType=VARCHAR},
+      </if>
+      <if test="vol24 != null">
+        #{vol24,jdbcType=VARCHAR},
+      </if>
+      <if test="imageUrl != null">
+        #{imageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="hash != null">
+        #{hash,jdbcType=VARCHAR},
+      </if>
+      <if test="saleAmount != null">
+        #{saleAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="gainers24 != null">
+        #{gainers24,jdbcType=VARCHAR},
+      </if>
+      <if test="launchPool != null">
+        #{launchPool,jdbcType=VARCHAR},
+      </if>
+      <if test="holderCount != null">
+        #{holderCount,jdbcType=VARCHAR},
+      </if>
+      <if test="platform != null">
+        #{platform,jdbcType=VARCHAR},
+      </if>
+      <if test="launchTime != null">
+        #{launchTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.tokenInfo.TokenInfoPO">
+    update token_info
+    <set>
+      <if test="tokenAddress != null">
+        token_address = #{tokenAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenName != null">
+        token_name = #{tokenName,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenSymbol != null">
+        token_symbol = #{tokenSymbol,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenDesc != null">
+        token_desc = #{tokenDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="website != null">
+        website = #{website,jdbcType=VARCHAR},
+      </if>
+      <if test="telegram != null">
+        telegram = #{telegram,jdbcType=VARCHAR},
+      </if>
+      <if test="twitter != null">
+        twitter = #{twitter,jdbcType=VARCHAR},
+      </if>
+      <if test="initBuy != null">
+        init_buy = #{initBuy,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCap != null">
+        market_cap = #{marketCap,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidity != null">
+        liquidity = #{liquidity,jdbcType=VARCHAR},
+      </if>
+      <if test="vol24 != null">
+        vol_24 = #{vol24,jdbcType=VARCHAR},
+      </if>
+      <if test="imageUrl != null">
+        image_url = #{imageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        create_user = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="hash != null">
+        hash = #{hash,jdbcType=VARCHAR},
+      </if>
+      <if test="saleAmount != null">
+        sale_amount = #{saleAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="gainers24 != null">
+        gainers_24 = #{gainers24,jdbcType=VARCHAR},
+      </if>
+      <if test="launchPool != null">
+        launch_pool = #{launchPool,jdbcType=VARCHAR},
+      </if>
+      <if test="holderCount != null">
+        holder_count = #{holderCount,jdbcType=VARCHAR},
+      </if>
+      <if test="platform != null">
+        platform = #{platform,jdbcType=VARCHAR},
+      </if>
+      <if test="launchTime != null">
+        launch_time = #{launchTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.tokenInfo.TokenInfoPO">
+    update token_info
+    set token_address = #{tokenAddress,jdbcType=VARCHAR},
+      token_name = #{tokenName,jdbcType=VARCHAR},
+      token_symbol = #{tokenSymbol,jdbcType=VARCHAR},
+      token_desc = #{tokenDesc,jdbcType=VARCHAR},
+      website = #{website,jdbcType=VARCHAR},
+      telegram = #{telegram,jdbcType=VARCHAR},
+      twitter = #{twitter,jdbcType=VARCHAR},
+      init_buy = #{initBuy,jdbcType=VARCHAR},
+      price = #{price,jdbcType=VARCHAR},
+      market_cap = #{marketCap,jdbcType=VARCHAR},
+      liquidity = #{liquidity,jdbcType=VARCHAR},
+      vol_24 = #{vol24,jdbcType=VARCHAR},
+      image_url = #{imageUrl,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      create_user = #{createUser,jdbcType=VARCHAR},
+      hash = #{hash,jdbcType=VARCHAR},
+        sale_amount = #{saleAmount,jdbcType=VARCHAR},
+        gainers_24 = #{gainers24,jdbcType=VARCHAR},
+        launch_pool = #{launchPool,jdbcType=VARCHAR},
+        holder_count = #{holderCount,jdbcType=VARCHAR},
+        platform = #{platform,jdbcType=VARCHAR},
+      launch_time = #{launchTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_info
+    <where>
+      <if test="tokenAddress != null and tokenAddress != ''">
+        and token_address = #{tokenAddress}
+      </if>
+      <if test="tokenSymbol != null and tokenSymbol != ''">
+        and token_symbol = #{tokenSymbol}
+      </if>
+      <if test="hash != null and hash != ''">
+        and hash = #{hash}
+      </if>
+      <if test="createUser != null and createUser != ''">
+        and create_user = #{createUser}
+      </if>
+      <if test="status != null and status != ''">
+        and status = #{status}
+      </if>
+      <if test="platform != null and platform != ''">
+        and platform = #{platform}
+      </if>
+      <if test="statusListIn != null and statusListIn.size != 0">
+        and status in
+        <foreach collection="statusListIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+      <if test="tokenAddressListIn != null and tokenAddressListIn.size != 0">
+        and token_address in
+        <foreach collection="tokenAddressListIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+      <if test="createTimeStart != null and createTimeStart != ''">
+        and create_time <![CDATA[ >= ]]> #{createTimeStart}
+      </if>
+    </where>
+  </select>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByParamsPage" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_info
+    <where>
+      <if test="tokenAddress != null and tokenAddress != ''">
+        and token_address = #{tokenAddress}
+      </if>
+      <if test="tokenSymbol != null and tokenSymbol != ''">
+        and token_symbol = #{tokenSymbol}
+      </if>
+      <if test="createTime != null and createTime != ''">
+        and create_time = #{createTime}
+      </if>
+      <if test="marketCap != null and marketCap != ''">
+        and market_cap = #{marketCap}
+      </if>
+      <if test="gainers24 != null and gainers24 != ''">
+        and gainers_24 = #{gainers24}
+      </if>
+      <if test="liquidity != null and liquidity != ''">
+        and liquidity = #{liquidity}
+      </if>
+      <if test="createUser != null and createUser != ''">
+        and create_user = #{createUser}
+      </if>
+      <if test="status != null and status != ''">
+        and status = #{status}
+      </if>
+      <if test="platform != null and platform != ''">
+        and platform = #{platform}
+      </if>
+      <if test="id != null">
+        and id = #{id}
+      </if>
+      <if test="statusListIn != null and statusListIn.size != 0">
+        and status in
+        <foreach collection="statusListIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+      <if test="keywords != null and keywords != ''">
+        and (token_symbol like concat('%',#{keywords},'%')
+        or token_name like concat('%',#{keywords},'%')
+        or token_address = #{keywords})
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+  <select id="selectByParamsPage2" resultMap="BaseResultMap">
+    select
+    i.id, i.token_address, i.token_name, i.token_symbol, i.token_desc, i.website, i.telegram, i.twitter,
+    i.init_buy, i.price, i.market_cap, i.liquidity, i.vol_24, i.image_url, i.status, i.create_user,i.hash,i.sale_amount,i.gainers_24,i.launch_pool,i.holder_count,i.platform, i.launch_time, i.create_time
+    from token_info i
+    right join token_holder h on h.token_address = i.token_address
+    <where>
+      <if test="userAddress != null and userAddress != ''">
+        and h.holder_address = #{userAddress}
+      </if>
+      <if test="tokenAddress != null and tokenAddress != ''">
+        and i.token_address = #{tokenAddress}
+      </if>
+      <if test="statusListIn != null and statusListIn.size != 0">
+        and i.status in
+        <foreach collection="statusListIn" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+        </foreach>
+      </if>
+      <if test="platform != null and platform != ''">
+        and i.platform = #{platform}
+      </if>
+      <if test="keywords != null and keywords != ''">
+        and (i.token_symbol like concat('%',#{keywords},'%')
+        or i.token_name like concat('%',#{keywords},'%')
+        or i.token_address = #{keywords})
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+  <select id="selectByTokenAddress" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_info where token_address = #{tokenAddress}
+  </select>
+  <update id="updateByTokenAddress" parameterType="com.swftcoin.db.dao.tokenInfo.TokenInfoPO">
+    update token_info
+    <set>
+      <if test="imageUrl != null">
+        image_url = #{imageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where token_address = #{tokenAddress,jdbcType=VARCHAR}
+  </update>
+  <select id="selectByHash" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_info where hash = #{hash}
+  </select>
+</mapper>

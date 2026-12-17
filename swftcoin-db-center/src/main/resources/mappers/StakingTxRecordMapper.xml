@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.stakingTxRecord.StakingTxRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.stakingTxRecord.StakingTxRecordPo">
+        <result column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="uuid" jdbcType="VARCHAR" property="uuid" />
+        <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+        <result column="address" jdbcType="VARCHAR" property="address"/>
+        <result column="coin_code" jdbcType="VARCHAR" property="coinCode"/>
+        <result column="operation_type" jdbcType="VARCHAR" property="operationType"/>
+        <result column="change_balance" jdbcType="VARCHAR" property="changeBalance"/>
+        <result column="change_before" jdbcType="VARCHAR" property="changeBefore"/>
+        <result column="change_after" jdbcType="VARCHAR" property="changeAfter"/>
+        <result column="flow_type" jdbcType="VARCHAR" property="flowType"/>
+        <result column="status" jdbcType="VARCHAR" property="status"/>
+        <result column="hash" jdbcType="VARCHAR" property="hash"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, uuid, order_id, address, coin_code, operation_type, change_balance, change_before, change_after, flow_type, status, hash, create_time, update_time
+    </sql>
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+    <select id="selectByParams" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from staking_tx_record
+        <where>
+            <if test="uuid != null and uuid != ''">
+                and uuid = #{uuid}
+            </if>
+            <if test="orderId != null and uuid != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="address != null and address != ''">
+                and address = #{address}
+            </if>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="operationType != null and operationType != ''">
+                and operation_type = #{operationType}
+            </if>
+            <if test="changeBalance != null and changeBalance != ''">
+                and change_balance = #{changeBalance}
+            </if>
+            <if test="changeBefore != null and changeBefore != ''">
+                and change_before = #{changeBefore}
+            </if>
+            <if test="changeAfter != null and changeAfter != ''">
+                and change_after = #{changeAfter}
+            </if>
+            <if test="flowType != null and flowType != ''">
+                and flow_type = #{flowType}
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+            <if test="hash != null and hash != ''">
+                and hash = #{hash}
+            </if>
+        </where>
+    </select>
+    <select id="selectByParamsPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from staking_tx_record
+        <where>
+            <if test="uuid != null and uuid != ''">
+                and uuid = #{uuid}
+            </if>
+            <if test="orderId != null and uuid != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="address != null and address != ''">
+                and address = #{address}
+            </if>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="operationType != null and operationType != ''">
+                and operation_type = #{operationType}
+            </if>
+            <if test="changeBalance != null and changeBalance != ''">
+                and change_balance = #{changeBalance}
+            </if>
+            <if test="changeBefore != null and changeBefore != ''">
+                and change_before = #{changeBefore}
+            </if>
+            <if test="changeAfter != null and changeAfter != ''">
+                and change_after = #{changeAfter}
+            </if>
+            <if test="flowType != null and flowType != ''">
+                and flow_type = #{flowType}
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+            <if test="hash != null and hash != ''">
+                and hash = #{hash}
+            </if>
+        </where>
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from staking_tx_record
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from staking_tx_record
+        where id = #{id,jdbcType=BIGINT}
+    </delete>
+    <insert id="insert" parameterType="com.swftcoin.db.dao.stakingTxRecord.StakingTxRecordPo">
+        insert into staking_tx_record (id, uuid, order_id, address,
+                                   coin_code, operation_type, change_balance, change_before,
+                                       change_after, flow_type, status,
+                                       hash, create_time, update_time
+        )
+        values (#{id,jdbcType=BIGINT}, #{uuid,jdbcType=VARCHAR}, #{orderId,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR},
+                #{coinCode,jdbcType=VARCHAR}, #{operationType,jdbcType=VARCHAR}, #{changeBalance,jdbcType=VARCHAR},
+                #{changeBefore,jdbcType=VARCHAR},#{changeAfter,jdbcType=VARCHAR}, #{flowType,jdbcType=VARCHAR},
+                #{status,jdbcType=TIMESTAMP},#{hash,jdbcType=VARCHAR},
+                #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+               )
+    </insert>
+    <insert id="insertSelective" parameterType="com.swftcoin.db.dao.stakingTxRecord.StakingTxRecordPo">
+        insert into staking_tx_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="uuid != null">
+                uuid,
+            </if>
+            <if test="orderId != null">
+                order_id,
+            </if>
+            <if test="address != null">
+                address,
+            </if>
+            <if test="coinCode != null">
+                coin_code,
+            </if>
+            <if test="operationType != null">
+                operation_type,
+            </if>
+            <if test="changeBalance != null">
+                change_balance,
+            </if>
+            <if test="changeBefore != null">
+                change_before,
+            </if>
+            <if test="changeAfter != null">
+                change_after,
+            </if>
+            <if test="flowType != null">
+                flow_type,
+            </if>
+            <if test="status != null">
+                status,
+            </if>
+            <if test="hash != null">
+                hash,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="updateTime != null">
+                update_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=BIGINT},
+            </if>
+            <if test="uuid != null">
+                #{uuid,jdbcType=VARCHAR},
+            </if>
+            <if test="orderId != null">
+                #{orderId,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="coinCode != null">
+                #{coinCode,jdbcType=VARCHAR},
+            </if>
+            <if test="operationType != null">
+                #{operationType,jdbcType=VARCHAR},
+            </if>
+            <if test="changeBalance != null">
+                #{changeBalance,jdbcType=VARCHAR},
+            </if>
+            <if test="changeBefore != null">
+                #{changeBefore,jdbcType=VARCHAR},
+            </if>
+            <if test="changeAfter != null">
+                #{changeAfter,jdbcType=VARCHAR},
+            </if>
+            <if test="flowType != null">
+                #{flowType,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=VARCHAR},
+            </if>
+            <if test="hash != null">
+                #{hash,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.stakingTxRecord.StakingTxRecordPo">
+        update staking_tx_record
+        <set>
+            <if test="uuid != null">
+                uuid = #{uuid,jdbcType=VARCHAR},
+            </if>
+            <if test="orderId != null">
+                order_id = #{orderId,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                address = #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="coinCode != null">
+                coin_code = #{coinCode,jdbcType=VARCHAR},
+            </if>
+            <if test="operationType != null">
+                operation_type = #{operationType,jdbcType=VARCHAR},
+            </if>
+            <if test="changeBalance != null">
+                change_balance = #{changeBalance,jdbcType=VARCHAR},
+            </if>
+            <if test="changeBefore != null">
+                change_before = #{changeBefore,jdbcType=VARCHAR},
+            </if>
+            <if test="changeAfter != null">
+                change_after = #{changeAfter,jdbcType=VARCHAR},
+            </if>
+            <if test="flowType != null">
+                flow_type = #{flowType,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                status = #{status,jdbcType=VARCHAR},
+            </if>
+            <if test="hash != null">
+                hash = #{hash,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.stakingTxRecord.StakingTxRecordPo">
+        update staking_tx_record
+        set uuid = #{uuid,jdbcType=VARCHAR},
+            order_id = #{orderId,jdbcType=VARCHAR},
+            address = #{address,jdbcType=VARCHAR},
+            coin_code = #{coinCode,jdbcType=VARCHAR},
+            operation_type = #{operationType,jdbcType=VARCHAR},
+            change_balance = #{changeBalance,jdbcType=VARCHAR},
+            change_before = #{changeBefore,jdbcType=TIMESTAMP},
+            change_after = #{changeAfter,jdbcType=VARCHAR},
+            flow_type = #{flowType,jdbcType=VARCHAR},
+            status = #{status,jdbcType=VARCHAR},
+            hash = #{hash,jdbcType=VARCHAR},
+            create_time = #{createTime,jdbcType=TIMESTAMP},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectByCreatTime" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from staking_tx_record
+        where order_id = #{orderId} order by create_time asc;
+    </select>
+
+    <select id="selectUserReward" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from staking_tx_record
+        where flow_type = "earnings_send" and create_time <![CDATA[ >= ]]> CURDATE() - INTERVAL 1 DAY AND create_time <![CDATA[ < ]]> CURDATE() ;
+    </select>
+
+    <select id="selectVoteReward" resultType="java.lang.String">
+        SELECT MAX(t.vote_reward_amt) - MIN(t.vote_reward_amt) AS diff
+        FROM (
+                 SELECT vote_reward_amt
+                 FROM staking_hourly_check
+                 ORDER BY id DESC
+                     LIMIT 2
+             ) t;
+    </select>
+</mapper>
+

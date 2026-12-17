@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.platformAddressSpare.PlatformAddressSpareMapper">
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from platform_address_spare
+        <where>
+            <if test="coinSeries != '' and coinSeries != null ">
+                and coin_series = #{coinSeries}
+            </if>
+            <if test="address != '' and address != null ">
+                and address = #{address}
+            </if>
+            <if test="isUsed != '' and isUsed != null ">
+                and is_used = #{isUsed}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from platform_address_spare
+        <where>
+            <if test="coinSeries != '' and coinSeries != null ">
+                and coin_series = #{coinSeries}
+            </if>
+            <if test="address != '' and address != null ">
+                and address = #{address}
+            </if>
+            <if test="isUsed != '' and isUsed != null ">
+                and is_used = #{isUsed}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+</mapper>

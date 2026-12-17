@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.arbitrageLiquid.ArbitrageLiquidMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.arbitrageLiquid.ArbitrageLiquidPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="coin_code_num" jdbcType="VARCHAR" property="coinCodeNum" />
+    <result column="trade_coin" jdbcType="VARCHAR" property="tradeCoin" />
+    <result column="trade_coin_num" jdbcType="VARCHAR" property="tradeCoinNum" />
+    <result column="liquid_type" jdbcType="VARCHAR" property="liquidType" />
+    <result column="liquid_status" jdbcType="VARCHAR" property="liquidStatus" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, coin_code, coin_code_num, trade_coin, trade_coin_num, liquid_type, liquid_status, 
+    remark, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from arbitrage_liquid
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from arbitrage_liquid
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.arbitrageLiquid.ArbitrageLiquidPO">
+    insert into arbitrage_liquid (id, user_no, coin_code, 
+      coin_code_num, trade_coin, trade_coin_num, 
+      liquid_type, liquid_status, remark, 
+      create_time, update_time)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{coinCodeNum,jdbcType=VARCHAR}, #{tradeCoin,jdbcType=VARCHAR}, #{tradeCoinNum,jdbcType=VARCHAR}, 
+      #{liquidType,jdbcType=VARCHAR}, #{liquidStatus,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.arbitrageLiquid.ArbitrageLiquidPO">
+    insert into arbitrage_liquid
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="coinCodeNum != null">
+        coin_code_num,
+      </if>
+      <if test="tradeCoin != null">
+        trade_coin,
+      </if>
+      <if test="tradeCoinNum != null">
+        trade_coin_num,
+      </if>
+      <if test="liquidType != null">
+        liquid_type,
+      </if>
+      <if test="liquidStatus != null">
+        liquid_status,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCodeNum != null">
+        #{coinCodeNum,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCoin != null">
+        #{tradeCoin,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCoinNum != null">
+        #{tradeCoinNum,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidType != null">
+        #{liquidType,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidStatus != null">
+        #{liquidStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.arbitrageLiquid.ArbitrageLiquidPO">
+    update arbitrage_liquid
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCodeNum != null">
+        coin_code_num = #{coinCodeNum,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCoin != null">
+        trade_coin = #{tradeCoin,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeCoinNum != null">
+        trade_coin_num = #{tradeCoinNum,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidType != null">
+        liquid_type = #{liquidType,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidStatus != null">
+        liquid_status = #{liquidStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.arbitrageLiquid.ArbitrageLiquidPO">
+    update arbitrage_liquid
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      coin_code_num = #{coinCodeNum,jdbcType=VARCHAR},
+      trade_coin = #{tradeCoin,jdbcType=VARCHAR},
+      trade_coin_num = #{tradeCoinNum,jdbcType=VARCHAR},
+      liquid_type = #{liquidType,jdbcType=VARCHAR},
+      liquid_status = #{liquidStatus,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

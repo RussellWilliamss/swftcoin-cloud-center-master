@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.swftNftOrder.SwftNftOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.swftNftOrder.SwftNftOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="deposit_coin_code" jdbcType="VARCHAR" property="depositCoinCode" />
+    <result column="receive_coin_code" jdbcType="VARCHAR" property="receiveCoinCode" />
+    <result column="order_side" jdbcType="VARCHAR" property="orderSide" />
+    <result column="deposit_amt" jdbcType="VARCHAR" property="depositAmt" />
+    <result column="receive_amt" jdbcType="VARCHAR" property="receiveAmt" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="base_coin_code" jdbcType="VARCHAR" property="baseCoinCode" />
+    <result column="platform_id" jdbcType="VARCHAR" property="platformId" />
+    <result column="platform_addr" jdbcType="VARCHAR" property="platformAddr" />
+    <result column="mainnet" jdbcType="VARCHAR" property="mainnet" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="token_id" jdbcType="VARCHAR" property="tokenId" />
+    <result column="order_status" jdbcType="VARCHAR" property="orderStatus" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="sourceType" jdbcType="VARCHAR" property="sourcetype" />
+    <result column="sourceFlag" jdbcType="VARCHAR" property="sourceflag" />
+    <result column="deposit_hash" jdbcType="VARCHAR" property="depositHash" />
+    <result column="transaction_hash" jdbcType="VARCHAR" property="transactionHash" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="relation_order_id" jdbcType="VARCHAR" property="relationOrderId" />
+    <result column="nft_id" jdbcType="VARCHAR" property="nftId" />
+    <result column="user_coin_code" jdbcType="VARCHAR" property="userCoinCode" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="port" jdbcType="VARCHAR" property="port" />
+    <result column="user_addr" jdbcType="VARCHAR" property="userAddr" />
+    <result column="base_coin_amt" jdbcType="VARCHAR" property="baseCoinAmt" />
+    <result column="exchange_hash" jdbcType="VARCHAR" property="exchangeHash" />
+    <result column="approve_hash" jdbcType="VARCHAR" property="approveHash" />
+    <result column="fee_rate" jdbcType="VARCHAR" property="feeRate" />
+    <result column="fee_amt" jdbcType="VARCHAR" property="feeAmt" />
+    <result column="chain_amt" jdbcType="VARCHAR" property="chainAmt" />
+    <result column="main_coin_code" jdbcType="VARCHAR" property="mainCoinCode" />
+    <result column="refund_amt" jdbcType="VARCHAR" property="refundAmt" />
+    <result column="nft_name" jdbcType="VARCHAR" property="nftName" />
+    <result column="nft_logo_url" jdbcType="VARCHAR" property="nftLogoUrl" />
+    <result column="refund_addr" jdbcType="VARCHAR" property="refundAddr" />
+    <result column="nft_index" jdbcType="VARCHAR" property="nftIndex" />
+    <result column="dex" jdbcType="VARCHAR" property="dex" />
+    <result column="to_fee_amt" jdbcType="VARCHAR" property="toFeeAmt" />
+    <result column="profit" jdbcType="VARCHAR" property="profit" />
+    <result column="nft_platform" jdbcType="VARCHAR" property="nftPlatform" />
+    <result column="support_any_v2" jdbcType="VARCHAR" property="supportAnyV2" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, deposit_coin_code, receive_coin_code, order_side, deposit_amt, receive_amt, create_time, 
+    update_time, base_coin_code, platform_id, platform_addr, mainnet, order_id, token_id, 
+    order_status, equipment_no, sourceType, sourceFlag, deposit_hash, transaction_hash, 
+    remark, relation_order_id, nft_id, user_coin_code, ip, port, user_addr, base_coin_amt,
+    exchange_hash, approve_hash, fee_rate, fee_amt, chain_amt, main_coin_code, refund_amt, nft_name,
+    nft_logo_url, refund_addr, nft_index, dex, to_fee_amt, profit, nft_platform, support_any_v2
+  </sql>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from swft_nft_order
+    <where>
+      <if test="orderId != null and orderId != ''">
+        and order_id = #{orderId}
+      </if>
+      <if test="depositCoinCode != null and depositCoinCode != ''">
+        and deposit_coin_code = #{depositCoinCode}
+      </if>
+      <if test="receiveCoinCode != null and receiveCoinCode != ''">
+        and receive_coin_code = #{receiveCoinCode}
+      </if>
+      <if test="equipmentNo != null and equipmentNo != ''">
+        and equipment_no = #{equipmentNo}
+      </if>
+      <if test="userAddr != null and userAddr != ''">
+        and user_addr = #{userAddr}
+      </if>
+      <if test="platformAddr != null and platformAddr != ''">
+        and platform_addr = #{platformAddr}
+      </if>
+      <if test="orderSide != null and orderSide != ''">
+        and order_side = #{orderSide}
+      </if>
+      <if test="orderStatus != null and orderStatus != ''">
+        and order_status = #{orderStatus}
+      </if>
+      <if test="depositCoinCode != null and depositCoinCode != ''">
+        and deposit_coin_code = #{depositCoinCode}
+      </if>
+      <if test="tokenId != null and tokenId != ''">
+        and token_id = #{tokenId}
+      </if>
+      <if test="mainnet != null and mainnet != ''">
+        and mainnet = #{mainnet}
+      </if>
+      <if test="platformId != null and platformId != ''">
+        and platform_id = #{platformId}
+      </if>
+      <if test="nftId != null and nftId != ''">
+        and nft_id = #{nftId}
+      </if>
+      <if test="dex != null and dex != ''">
+        and dex = #{dex}
+      </if>
+      <if test="depositHash != null and depositHash != ''">
+        and deposit_hash = #{depositHash}
+      </if>
+    </where>
+  </select>
+  <select id="selectByParamsPage" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from swft_nft_order
+    <where>
+      <if test="orderId != null and orderId != ''">
+        and order_id = #{orderId}
+      </if>
+      <if test="equipmentNo != null and equipmentNo != ''">
+        and equipment_no = #{equipmentNo}
+      </if>
+      <if test="userAddr != null and userAddr != ''">
+        and user_addr = #{userAddr}
+      </if>
+      <if test="platformAddr != null and platformAddr != ''">
+        and platform_addr = #{platformAddr}
+      </if>
+      <if test="orderSide != null and orderSide != ''">
+        and order_side = #{orderSide}
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from swft_nft_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from swft_nft_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.swftNftOrder.SwftNftOrderPO">
+    insert into swft_nft_order (id, deposit_coin_code, receive_coin_code, 
+      order_side, deposit_amt, receive_amt, 
+      create_time, update_time, base_coin_code, 
+      platform_id, platform_addr, mainnet, 
+      order_id, token_id, order_status, 
+      equipment_no, sourceType, sourceFlag, 
+      deposit_hash, transaction_hash, remark, 
+      relation_order_id, nft_id, user_coin_code, 
+      ip, port, user_addr, base_coin_amt, exchange_hash, approve_hash,
+      fee_rate, fee_amt, chain_amt, main_coin_code, refund_amt, nft_name, nft_logo_url, refund_addr,
+      nft_index, dex, to_fee_amt, profit, nft_platform, support_any_v2)
+    values (#{id,jdbcType=BIGINT}, #{depositCoinCode,jdbcType=VARCHAR}, #{receiveCoinCode,jdbcType=VARCHAR}, 
+      #{orderSide,jdbcType=VARCHAR}, #{depositAmt,jdbcType=VARCHAR}, #{receiveAmt,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{baseCoinCode,jdbcType=VARCHAR}, 
+      #{platformId,jdbcType=VARCHAR}, #{platformAddr,jdbcType=VARCHAR}, #{mainnet,jdbcType=VARCHAR}, 
+      #{orderId,jdbcType=VARCHAR}, #{tokenId,jdbcType=VARCHAR}, #{orderStatus,jdbcType=VARCHAR}, 
+      #{equipmentNo,jdbcType=VARCHAR}, #{sourcetype,jdbcType=VARCHAR}, #{sourceflag,jdbcType=VARCHAR}, 
+      #{depositHash,jdbcType=VARCHAR}, #{transactionHash,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{relationOrderId,jdbcType=VARCHAR}, #{nftId,jdbcType=VARCHAR}, #{userCoinCode,jdbcType=VARCHAR}, 
+      #{ip,jdbcType=VARCHAR}, #{port,jdbcType=VARCHAR}, #{userAddr,jdbcType=VARCHAR}), #{baseCoinAmt,jdbcType=VARCHAR}),
+      #{exchangeHash,jdbcType=VARCHAR}), #{approveHash,jdbcType=VARCHAR}), #{feeRate,jdbcType=VARCHAR}), #{feeAmt,jdbcType=VARCHAR}),
+      #{chainAmt,jdbcType=VARCHAR}), #{mainCoinCode,jdbcType=VARCHAR}, #{refundAmt,jdbcType=VARCHAR},
+      #{nftName,jdbcType=VARCHAR}, #{nftLogoUrl,jdbcType=VARCHAR}), #{refundAddr,jdbcType=VARCHAR}),
+      #{nftIndex,jdbcType=VARCHAR}), #{dex,jdbcType=VARCHAR}), #{toFeeAmt,jdbcType=VARCHAR}, #{profit,jdbcType=VARCHAR},
+      #{nftPlatform,jdbcType=VARCHAR}, #{supportAnyV2,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.swftNftOrder.SwftNftOrderPO">
+    insert into swft_nft_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="depositCoinCode != null">
+        deposit_coin_code,
+      </if>
+      <if test="receiveCoinCode != null">
+        receive_coin_code,
+      </if>
+      <if test="orderSide != null">
+        order_side,
+      </if>
+      <if test="depositAmt != null">
+        deposit_amt,
+      </if>
+      <if test="receiveAmt != null">
+        receive_amt,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="baseCoinCode != null">
+        base_coin_code,
+      </if>
+      <if test="platformId != null">
+        platform_id,
+      </if>
+      <if test="platformAddr != null">
+        platform_addr,
+      </if>
+      <if test="mainnet != null">
+        mainnet,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="tokenId != null">
+        token_id,
+      </if>
+      <if test="orderStatus != null">
+        order_status,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="sourcetype != null">
+        sourceType,
+      </if>
+      <if test="sourceflag != null">
+        sourceFlag,
+      </if>
+      <if test="depositHash != null">
+        deposit_hash,
+      </if>
+      <if test="transactionHash != null">
+        transaction_hash,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="relationOrderId != null">
+        relation_order_id,
+      </if>
+      <if test="nftId != null">
+        nft_id,
+      </if>
+      <if test="userCoinCode != null">
+        user_coin_code,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="port != null">
+        port,
+      </if>
+      <if test="userAddr != null">
+        user_addr,
+      </if>
+      <if test="baseCoinAmt != null">
+        base_coin_amt,
+      </if>
+      <if test="exchangeHash != null">
+        exchange_hash,
+      </if>
+      <if test="approveHash != null">
+        approve_hash,
+      </if>
+      <if test="feeRate != null">
+        fee_rate,
+      </if>
+      <if test="feeAmt != null">
+        fee_amt,
+      </if>
+      <if test="chainAmt != null">
+        chain_amt,
+      </if>
+      <if test="mainCoinCode != null">
+        main_coin_code,
+      </if>
+      <if test="refundAmt != null">
+        refund_amt,
+      </if>
+      <if test="nftName != null">
+        nft_name,
+      </if>
+      <if test="nftLogoUrl != null">
+        nft_logo_url,
+      </if>
+      <if test="refundAddr != null">
+        refund_addr,
+      </if>
+      <if test="nftIndex != null">
+        nft_index,
+      </if>
+      <if test="dex != null">
+        dex,
+      </if>
+      <if test="toFeeAmt != null">
+        to_fee_amt,
+      </if>
+      <if test="profit != null">
+        profit,
+      </if>
+      <if test="nftPlatform != null">
+        nft_platform,
+      </if>
+      <if test="supportAnyV2 != null">
+        support_any_v2,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="depositCoinCode != null">
+        #{depositCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinCode != null">
+        #{receiveCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="orderSide != null">
+        #{orderSide,jdbcType=VARCHAR},
+      </if>
+      <if test="depositAmt != null">
+        #{depositAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveAmt != null">
+        #{receiveAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="baseCoinCode != null">
+        #{baseCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="platformId != null">
+        #{platformId,jdbcType=VARCHAR},
+      </if>
+      <if test="platformAddr != null">
+        #{platformAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="mainnet != null">
+        #{mainnet,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenId != null">
+        #{tokenId,jdbcType=VARCHAR},
+      </if>
+      <if test="orderStatus != null">
+        #{orderStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sourcetype != null">
+        #{sourcetype,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceflag != null">
+        #{sourceflag,jdbcType=VARCHAR},
+      </if>
+      <if test="depositHash != null">
+        #{depositHash,jdbcType=VARCHAR},
+      </if>
+      <if test="transactionHash != null">
+        #{transactionHash,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="relationOrderId != null">
+        #{relationOrderId,jdbcType=VARCHAR},
+      </if>
+      <if test="nftId != null">
+        #{nftId,jdbcType=VARCHAR},
+      </if>
+      <if test="userCoinCode != null">
+        #{userCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="userAddr != null">
+        #{userAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="baseCoinAmt != null">
+        #{baseCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="exchangeHash != null">
+        #{exchangeHash,jdbcType=VARCHAR},
+      </if>
+      <if test="approveHash != null">
+        #{approveHash,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        #{feeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="feeAmt != null">
+        #{feeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="chainAmt != null">
+        #{chainAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="mainCoinCode != null">
+        #{mainCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="refundAmt != null">
+        #{refundAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="nftName != null">
+        #{nftName,jdbcType=VARCHAR},
+      </if>
+      <if test="nftLogoUrl != null">
+        #{nftLogoUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="refundAddr != null">
+        #{refundAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="nftIndex != null">
+        #{nftIndex,jdbcType=VARCHAR},
+      </if>
+      <if test="dex != null">
+        #{dex,jdbcType=VARCHAR},
+      </if>
+      <if test="toFeeAmt != null">
+        #{toFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="profit != null">
+        #{profit,jdbcType=VARCHAR},
+      </if>
+      <if test="nftPlatform != null">
+        #{nftPlatform,jdbcType=VARCHAR},
+      </if>
+      <if test="supportAnyV2 != null">
+        #{supportAnyV2,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.swftNftOrder.SwftNftOrderPO">
+    update swft_nft_order
+    <set>
+      <if test="depositCoinCode != null">
+        deposit_coin_code = #{depositCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveCoinCode != null">
+        receive_coin_code = #{receiveCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="orderSide != null">
+        order_side = #{orderSide,jdbcType=VARCHAR},
+      </if>
+      <if test="depositAmt != null">
+        deposit_amt = #{depositAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveAmt != null">
+        receive_amt = #{receiveAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="baseCoinCode != null">
+        base_coin_code = #{baseCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="platformId != null">
+        platform_id = #{platformId,jdbcType=VARCHAR},
+      </if>
+      <if test="platformAddr != null">
+        platform_addr = #{platformAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="mainnet != null">
+        mainnet = #{mainnet,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="tokenId != null">
+        token_id = #{tokenId,jdbcType=VARCHAR},
+      </if>
+      <if test="orderStatus != null">
+        order_status = #{orderStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sourcetype != null">
+        sourceType = #{sourcetype,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceflag != null">
+        sourceFlag = #{sourceflag,jdbcType=VARCHAR},
+      </if>
+      <if test="depositHash != null">
+        deposit_hash = #{depositHash,jdbcType=VARCHAR},
+      </if>
+      <if test="transactionHash != null">
+        transaction_hash = #{transactionHash,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="relationOrderId != null">
+        relation_order_id = #{relationOrderId,jdbcType=VARCHAR},
+      </if>
+      <if test="nftId != null">
+        nft_id = #{nftId,jdbcType=VARCHAR},
+      </if>
+      <if test="userCoinCode != null">
+        user_coin_code = #{userCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        port = #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="userAddr != null">
+        user_addr = #{userAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="baseCoinAmt != null">
+        base_coin_amt = #{baseCoinAmt,jdbcType=VARCHAR},
+      </if>
+
+      <if test="exchangeHash != null">
+        exchange_hash = #{exchangeHash,jdbcType=VARCHAR},
+      </if>
+      <if test="approveHash != null">
+        approve_hash = #{approveHash,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        fee_rate = #{feeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="feeAmt != null">
+        fee_amt = #{feeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="chainAmt != null">
+        chain_amt = #{chainAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="mainCoinCode != null">
+        main_coin_code = #{mainCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="refundAmt != null">
+        refund_amt = #{refundAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="nftName != null">
+        nft_name = #{nftName,jdbcType=VARCHAR},
+      </if>
+      <if test="nftLogoUrl != null">
+        nft_logo_url = #{nftLogoUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="refundAddr != null">
+        refund_addr = #{refundAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="nftIndex != null">
+        nft_index = #{nftIndex,jdbcType=VARCHAR},
+      </if>
+      <if test="dex != null">
+        dex = #{dex,jdbcType=VARCHAR},
+      </if>
+      <if test="toFeeAmt != null">
+        to_fee_amt = #{toFeeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="profit != null">
+        profit = #{profit,jdbcType=VARCHAR},
+      </if>
+      <if test="nftPlatform != null">
+        nft_platform = #{nftPlatform,jdbcType=VARCHAR},
+      </if>
+      <if test="supportAnyV2 != null">
+        support_any_v2 = #{supportAnyV2,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.swftNftOrder.SwftNftOrderPO">
+    update swft_nft_order
+    set deposit_coin_code = #{depositCoinCode,jdbcType=VARCHAR},
+      receive_coin_code = #{receiveCoinCode,jdbcType=VARCHAR},
+      order_side = #{orderSide,jdbcType=VARCHAR},
+      deposit_amt = #{depositAmt,jdbcType=VARCHAR},
+      receive_amt = #{receiveAmt,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      base_coin_code = #{baseCoinCode,jdbcType=VARCHAR},
+      platform_id = #{platformId,jdbcType=VARCHAR},
+      platform_addr = #{platformAddr,jdbcType=VARCHAR},
+      mainnet = #{mainnet,jdbcType=VARCHAR},
+      order_id = #{orderId,jdbcType=VARCHAR},
+      token_id = #{tokenId,jdbcType=VARCHAR},
+      order_status = #{orderStatus,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      sourceType = #{sourcetype,jdbcType=VARCHAR},
+      sourceFlag = #{sourceflag,jdbcType=VARCHAR},
+      deposit_hash = #{depositHash,jdbcType=VARCHAR},
+      transaction_hash = #{transactionHash,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      relation_order_id = #{relationOrderId,jdbcType=VARCHAR},
+      nft_id = #{nftId,jdbcType=VARCHAR},
+      user_coin_code = #{userCoinCode,jdbcType=VARCHAR},
+      ip = #{ip,jdbcType=VARCHAR},
+      port = #{port,jdbcType=VARCHAR},
+      user_addr = #{userAddr,jdbcType=VARCHAR},
+      base_coin_amt = #{baseCoinAmt,jdbcType=VARCHAR},
+      exchange_hash = #{exchangeHash,jdbcType=VARCHAR},
+      approve_hash = #{approveHash,jdbcType=VARCHAR},
+      fee_rate = #{feeRate,jdbcType=VARCHAR},
+      fee_amt = #{feeAmt,jdbcType=VARCHAR},
+      chain_amt = #{chainAmt,jdbcType=VARCHAR},
+      main_coin_code = #{mainCoinCode,jdbcType=VARCHAR},
+      refund_amt = #{refundAmt,jdbcType=VARCHAR},
+      nft_name = #{nftName,jdbcType=VARCHAR},
+      nft_logo_url = #{nftLogoUrl,jdbcType=VARCHAR},
+      refund_addr = #{refundAddr,jdbcType=VARCHAR},
+      nft_index = #{nftIndex,jdbcType=VARCHAR},
+      dex = #{dex,jdbcType=VARCHAR},
+      to_fee_amt = #{toFeeAmt,jdbcType=VARCHAR},
+      profit = #{profit,jdbcType=VARCHAR}
+      nft_platform = #{nftPlatform,jdbcType=VARCHAR}
+      support_any_v2 = #{supportAnyV2,jdbcType=VARCHAR}
+
+      where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateDepositTxid">
+    update swft_nft_order
+    set deposit_hash = #{modifyDepositHash, jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

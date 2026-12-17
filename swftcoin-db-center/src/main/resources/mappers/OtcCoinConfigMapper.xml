@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.otcCoinConfig.OtcCoinConfigMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.otcCoinConfig.OtcCoinConfigPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="type" jdbcType="VARCHAR" property="type" />
+    <result column="coin_precision" jdbcType="INTEGER" property="coinPrecision" />
+    <result column="sort" jdbcType="INTEGER" property="sort" />
+    <result column="is_enable" jdbcType="VARCHAR" property="isEnable" />
+    <result column="is_exchange" jdbcType="VARCHAR" property="isExchange" />
+    <result column="is_promise_coin" jdbcType="VARCHAR" property="isPromiseCoin" />
+    <result column="merchant_id" jdbcType="VARCHAR" property="merchantId" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_code, type, coin_precision, sort, is_enable, is_exchange, is_promise_coin, 
+    merchant_id, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from otc_coin_config
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from otc_coin_config
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.otcCoinConfig.OtcCoinConfigPO">
+    insert into otc_coin_config (id, coin_code, type, 
+      coin_precision, sort, is_enable, 
+      is_exchange, is_promise_coin, merchant_id, 
+      create_time, update_time)
+    values (#{id,jdbcType=BIGINT}, #{coinCode,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR}, 
+      #{coinPrecision,jdbcType=INTEGER}, #{sort,jdbcType=INTEGER}, #{isEnable,jdbcType=VARCHAR}, 
+      #{isExchange,jdbcType=VARCHAR}, #{isPromiseCoin,jdbcType=VARCHAR}, #{merchantId,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.otcCoinConfig.OtcCoinConfigPO">
+    insert into otc_coin_config
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="coinPrecision != null">
+        coin_precision,
+      </if>
+      <if test="sort != null">
+        sort,
+      </if>
+      <if test="isEnable != null">
+        is_enable,
+      </if>
+      <if test="isExchange != null">
+        is_exchange,
+      </if>
+      <if test="isPromiseCoin != null">
+        is_promise_coin,
+      </if>
+      <if test="merchantId != null">
+        merchant_id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="coinPrecision != null">
+        #{coinPrecision,jdbcType=INTEGER},
+      </if>
+      <if test="sort != null">
+        #{sort,jdbcType=INTEGER},
+      </if>
+      <if test="isEnable != null">
+        #{isEnable,jdbcType=VARCHAR},
+      </if>
+      <if test="isExchange != null">
+        #{isExchange,jdbcType=VARCHAR},
+      </if>
+      <if test="isPromiseCoin != null">
+        #{isPromiseCoin,jdbcType=VARCHAR},
+      </if>
+      <if test="merchantId != null">
+        #{merchantId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.otcCoinConfig.OtcCoinConfigPO">
+    update otc_coin_config
+    <set>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        type = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="coinPrecision != null">
+        coin_precision = #{coinPrecision,jdbcType=INTEGER},
+      </if>
+      <if test="sort != null">
+        sort = #{sort,jdbcType=INTEGER},
+      </if>
+      <if test="isEnable != null">
+        is_enable = #{isEnable,jdbcType=VARCHAR},
+      </if>
+      <if test="isExchange != null">
+        is_exchange = #{isExchange,jdbcType=VARCHAR},
+      </if>
+      <if test="isPromiseCoin != null">
+        is_promise_coin = #{isPromiseCoin,jdbcType=VARCHAR},
+      </if>
+      <if test="merchantId != null">
+        merchant_id = #{merchantId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.otcCoinConfig.OtcCoinConfigPO">
+    update otc_coin_config
+    set coin_code = #{coinCode,jdbcType=VARCHAR},
+      type = #{type,jdbcType=VARCHAR},
+      coin_precision = #{coinPrecision,jdbcType=INTEGER},
+      sort = #{sort,jdbcType=INTEGER},
+      is_enable = #{isEnable,jdbcType=VARCHAR},
+      is_exchange = #{isExchange,jdbcType=VARCHAR},
+      is_promise_coin = #{isPromiseCoin,jdbcType=VARCHAR},
+      merchant_id = #{merchantId,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

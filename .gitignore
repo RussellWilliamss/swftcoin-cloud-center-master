@@ -1,0 +1,13 @@
+/.idea/*
+/swftcoin-db-center/target/
+/.idea/
+/swftcoin-system-center/swftcoin-system-web/target/**
+/swftcoin-system-center/swftcoin-system-common/target/**
+/swftcoin-system-center/**/target/**
+/swft-schedule-center/swft-schedule-domain/target/**
+/swft-schedule-center/swft-schedule-config/target/**
+/swft-schedule-center/swft-schedule-infrastructure/target/**
+/swft-schedule-center/**/target/**
+/.idea/**
+/logs/**
+*.iml

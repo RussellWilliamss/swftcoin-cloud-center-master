@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.downloadFile.DownloadFileMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.downloadFile.DownloadFilePO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="file_type" jdbcType="VARCHAR" property="fileType" />
+    <result column="file_flag" jdbcType="VARCHAR" property="fileFlag" />
+    <result column="visit_type" jdbcType="VARCHAR" property="visitType" />
+    <result column="url" jdbcType="VARCHAR" property="url" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.swftcoin.db.dao.downloadFile.DownloadFilePO">
+    <result column="file_base64" jdbcType="LONGVARCHAR" property="fileBase64" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, file_type, file_flag, visit_type, url, create_time, update_time
+  </sql>
+  <sql id="Blob_Column_List">
+    file_base64
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from download_file
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByFileFlag" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from download_file
+    where file_flag = #{fileFlag}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from download_file
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.downloadFile.DownloadFilePO">
+    insert into download_file (id, file_type, file_flag, 
+      visit_type, url, create_time, 
+      update_time, file_base64)
+    values (#{id,jdbcType=BIGINT}, #{fileType,jdbcType=VARCHAR}, #{fileFlag,jdbcType=VARCHAR}, 
+      #{visitType,jdbcType=VARCHAR}, #{url,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{fileBase64,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.downloadFile.DownloadFilePO">
+    insert into download_file
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="fileType != null">
+        file_type,
+      </if>
+      <if test="fileFlag != null">
+        file_flag,
+      </if>
+      <if test="visitType != null">
+        visit_type,
+      </if>
+      <if test="url != null">
+        url,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="fileBase64 != null">
+        file_base64,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="fileType != null">
+        #{fileType,jdbcType=VARCHAR},
+      </if>
+      <if test="fileFlag != null">
+        #{fileFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="visitType != null">
+        #{visitType,jdbcType=VARCHAR},
+      </if>
+      <if test="url != null">
+        #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="fileBase64 != null">
+        #{fileBase64,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.downloadFile.DownloadFilePO">
+    update download_file
+    <set>
+      <if test="fileType != null">
+        file_type = #{fileType,jdbcType=VARCHAR},
+      </if>
+      <if test="fileFlag != null">
+        file_flag = #{fileFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="visitType != null">
+        visit_type = #{visitType,jdbcType=VARCHAR},
+      </if>
+      <if test="url != null">
+        url = #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="fileBase64 != null">
+        file_base64 = #{fileBase64,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.swftcoin.db.dao.downloadFile.DownloadFilePO">
+    update download_file
+    set file_type = #{fileType,jdbcType=VARCHAR},
+      file_flag = #{fileFlag,jdbcType=VARCHAR},
+      visit_type = #{visitType,jdbcType=VARCHAR},
+      url = #{url,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      file_base64 = #{fileBase64,jdbcType=LONGVARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.downloadFile.DownloadFilePO">
+    update download_file
+    set file_type = #{fileType,jdbcType=VARCHAR},
+      file_flag = #{fileFlag,jdbcType=VARCHAR},
+      visit_type = #{visitType,jdbcType=VARCHAR},
+      url = #{url,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

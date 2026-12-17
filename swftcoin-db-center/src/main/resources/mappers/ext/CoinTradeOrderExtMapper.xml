@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coinTradeOrder.CoinTradeOrderMapper">
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_trade_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="userNo != null and userNo != ''">
+                and user_no = #{userNo}
+            </if>
+            <if test="type != null and type != ''">
+                and `type` = #{type}
+            </if>
+            <if test="tradePair != null and tradePair != ''">
+                and trade_pair = #{tradePair}
+            </if>
+            <if test="status != null and status != ''">
+                and `status` = #{status}
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="statusList != null and statusList.size != 0">
+                and `status` in
+                <foreach collection="statusList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="statusListNotIn != null and statusListNotIn.size != 0">
+                and `status` not in
+                <foreach collection="statusListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from coin_trade_order
+        <where>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="userNo != null and userNo != ''">
+                and user_no = #{userNo}
+            </if>
+            <if test="type != null and type != ''">
+                and `type` = #{type}
+            </if>
+            <if test="tradePair != null and tradePair != ''">
+                and trade_pair = #{tradePair}
+            </if>
+            <if test="status != null and status != ''">
+                and `status` = #{status}
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+            <if test="statusList != null and statusList.size != 0">
+                and `status` in
+                <foreach collection="statusList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="statusListNotIn != null and statusListNotIn.size != 0">
+                and `status` not in
+                <foreach collection="statusListNotIn" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+
+</mapper>

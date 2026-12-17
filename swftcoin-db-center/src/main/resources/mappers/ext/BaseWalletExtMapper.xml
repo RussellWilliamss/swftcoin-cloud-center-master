@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.baseWallet.BaseWalletMapper">
+
+    <sql id="orderBy">
+        <if test="orderBy != '' and orderBy != null ">
+            order by ${orderBy}
+        </if>
+    </sql>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from base_wallet
+        <where>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="coinCodeLike != null and coinCodeLike != ''">
+                and `coin_code` like CONCAT('%',#{coinCodeLike},'%')
+            </if>
+            <if test="address != null and address != ''">
+                and `address` = #{address}
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from base_wallet
+        <where>
+            <if test="coinCode != null and coinCode != ''">
+                and coin_code = #{coinCode}
+            </if>
+            <if test="coinCodeLike != null and coinCodeLike != ''">
+                and (`coin_code` like CONCAT('%',#{coinCodeLike}, '-DEX','%') or `coin_code` like CONCAT('%',#{coinCodeLike}, '-OLD','%') or `coin_code` like CONCAT('%',#{coinCodeLike}, '2','%') or `coin_code` like CONCAT('%',#{coinCodeLike}, '-MINER','%') or `coin_code` like CONCAT('%',#{coinCodeLike}, '_MINER','%'))
+            </if>
+            <if test="address != null and address != ''">
+                and `address` = #{address}
+            </if>
+            <if test="bridgersAddress != null and bridgersAddress != ''">
+                and `bridgers_address` = #{bridgersAddress}
+            </if>
+            <if test="minCreateTime != null and minCreateTime != ''">
+                and create_time <![CDATA[ >= ]]> #{minCreateTime}
+            </if>
+            <if test="maxCreateTime != null and maxCreateTime != ''">
+                and create_time <![CDATA[ <= ]]> #{maxCreateTime}
+            </if>
+        </where>
+
+        <include refid="orderBy" />
+    </select>
+    <select id="selectByContact" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from base_wallet
+        where  bridgers_address = #{address} or aggregator_address = #{address} or address = #{address} or bridgers_address2 = #{address}
+    </select>
+
+</mapper>

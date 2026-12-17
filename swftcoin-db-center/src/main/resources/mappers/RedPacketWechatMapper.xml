@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.redPacketWechat.RedPacketWechatMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.redPacketWechat.RedPacketWechatPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="union_id" jdbcType="VARCHAR" property="unionId" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="amt" jdbcType="VARCHAR" property="amt" />
+    <result column="packet_id" jdbcType="VARCHAR" property="packetId" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="is_available" jdbcType="VARCHAR" property="isAvailable" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, union_id, coin_code, amt, packet_id, user_no, is_available, create_time, update_time, 
+    remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from red_packet_wechat
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from red_packet_wechat
+    <where>
+      <if test="packetId != null and packetId != ''">
+        and packet_id = #{packetId}
+      </if>
+    </where>
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from red_packet_wechat
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.redPacketWechat.RedPacketWechatPO">
+    insert into red_packet_wechat (id, union_id, coin_code, 
+      amt, packet_id, user_no, 
+      is_available, create_time, update_time, 
+      remark)
+    values (#{id,jdbcType=BIGINT}, #{unionId,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{amt,jdbcType=VARCHAR}, #{packetId,jdbcType=VARCHAR}, #{userNo,jdbcType=VARCHAR}, 
+      #{isAvailable,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.redPacketWechat.RedPacketWechatPO">
+    insert into red_packet_wechat
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="unionId != null">
+        union_id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="amt != null">
+        amt,
+      </if>
+      <if test="packetId != null">
+        packet_id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="isAvailable != null">
+        is_available,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="unionId != null">
+        #{unionId,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="amt != null">
+        #{amt,jdbcType=VARCHAR},
+      </if>
+      <if test="packetId != null">
+        #{packetId,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvailable != null">
+        #{isAvailable,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.redPacketWechat.RedPacketWechatPO">
+    update red_packet_wechat
+    <set>
+      <if test="unionId != null">
+        union_id = #{unionId,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="amt != null">
+        amt = #{amt,jdbcType=VARCHAR},
+      </if>
+      <if test="packetId != null">
+        packet_id = #{packetId,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="isAvailable != null">
+        is_available = #{isAvailable,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.redPacketWechat.RedPacketWechatPO">
+    update red_packet_wechat
+    set union_id = #{unionId,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      amt = #{amt,jdbcType=VARCHAR},
+      packet_id = #{packetId,jdbcType=VARCHAR},
+      user_no = #{userNo,jdbcType=VARCHAR},
+      is_available = #{isAvailable,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

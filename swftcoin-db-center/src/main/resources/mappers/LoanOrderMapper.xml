@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.loanOrder.LoanOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.loanOrder.LoanOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="loan_type" jdbcType="VARCHAR" property="loanType" />
+    <result column="loan_coin_code" jdbcType="VARCHAR" property="loanCoinCode" />
+    <result column="loan_amount" jdbcType="VARCHAR" property="loanAmount" />
+    <result column="collateral_coin_code" jdbcType="VARCHAR" property="collateralCoinCode" />
+    <result column="collateral_amount" jdbcType="VARCHAR" property="collateralAmount" />
+    <result column="pledge_rate" jdbcType="VARCHAR" property="pledgeRate" />
+    <result column="period" jdbcType="VARCHAR" property="period" />
+    <result column="daily_interest_rate" jdbcType="VARCHAR" property="dailyInterestRate" />
+    <result column="total_interest" jdbcType="VARCHAR" property="totalInterest" />
+    <result column="left_amount" jdbcType="VARCHAR" property="leftAmount" />
+    <result column="repayment_options" jdbcType="VARCHAR" property="repaymentOptions" />
+    <result column="due_date" jdbcType="VARCHAR" property="dueDate" />
+    <result column="overdue_fee" jdbcType="VARCHAR" property="overdueFee" />
+    <result column="order_status" jdbcType="VARCHAR" property="orderStatus" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="contact" jdbcType="VARCHAR" property="contact" />
+    <result column="clear_warehouse_amount" jdbcType="VARCHAR" property="clearWarehouseAmount" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="language" jdbcType="VARCHAR" property="language" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, order_id, loan_type, loan_coin_code, loan_amount, collateral_coin_code, 
+    collateral_amount, pledge_rate, period, daily_interest_rate, total_interest, left_amount, 
+    repayment_options, due_date, overdue_fee, order_status, create_time, update_time, 
+    contact, clear_warehouse_amount, ip, equipment_no, remark, language
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from loan_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from loan_order
+      where order_id = #{orderId,jdbcType=VARCHAR}
+    </select>
+    <select id="selectByParamsPage" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from loan_order
+      <where>
+        <if test="userNo != null and userNo != ''">
+          and user_no = #{userNo}
+        </if>
+        <if test="orderStatusNotEquals != null and orderStatusNotEquals != ''">
+          and order_status != #{orderStatusNotEquals}
+        </if>
+      </where>
+      <include refid="orderBy" />
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from loan_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.loanOrder.LoanOrderPO">
+    insert into loan_order (id, user_no, order_id, 
+      loan_type, loan_coin_code, loan_amount, 
+      collateral_coin_code, collateral_amount, pledge_rate, 
+      period, daily_interest_rate, total_interest, 
+      left_amount, repayment_options, due_date, 
+      overdue_fee, order_status, create_time, 
+      update_time, contact, clear_warehouse_amount, 
+      ip, equipment_no, remark, 
+      language)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{orderId,jdbcType=VARCHAR}, 
+      #{loanType,jdbcType=VARCHAR}, #{loanCoinCode,jdbcType=VARCHAR}, #{loanAmount,jdbcType=VARCHAR}, 
+      #{collateralCoinCode,jdbcType=VARCHAR}, #{collateralAmount,jdbcType=VARCHAR}, #{pledgeRate,jdbcType=VARCHAR}, 
+      #{period,jdbcType=VARCHAR}, #{dailyInterestRate,jdbcType=VARCHAR}, #{totalInterest,jdbcType=VARCHAR}, 
+      #{leftAmount,jdbcType=VARCHAR}, #{repaymentOptions,jdbcType=VARCHAR}, #{dueDate,jdbcType=VARCHAR}, 
+      #{overdueFee,jdbcType=VARCHAR}, #{orderStatus,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{contact,jdbcType=VARCHAR}, #{clearWarehouseAmount,jdbcType=VARCHAR}, 
+      #{ip,jdbcType=VARCHAR}, #{equipmentNo,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{language,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.loanOrder.LoanOrderPO">
+    insert into loan_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="loanType != null">
+        loan_type,
+      </if>
+      <if test="loanCoinCode != null">
+        loan_coin_code,
+      </if>
+      <if test="loanAmount != null">
+        loan_amount,
+      </if>
+      <if test="collateralCoinCode != null">
+        collateral_coin_code,
+      </if>
+      <if test="collateralAmount != null">
+        collateral_amount,
+      </if>
+      <if test="pledgeRate != null">
+        pledge_rate,
+      </if>
+      <if test="period != null">
+        period,
+      </if>
+      <if test="dailyInterestRate != null">
+        daily_interest_rate,
+      </if>
+      <if test="totalInterest != null">
+        total_interest,
+      </if>
+      <if test="leftAmount != null">
+        left_amount,
+      </if>
+      <if test="repaymentOptions != null">
+        repayment_options,
+      </if>
+      <if test="dueDate != null">
+        due_date,
+      </if>
+      <if test="overdueFee != null">
+        overdue_fee,
+      </if>
+      <if test="orderStatus != null">
+        order_status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="contact != null">
+        contact,
+      </if>
+      <if test="clearWarehouseAmount != null">
+        clear_warehouse_amount,
+      </if>
+      <if test="ip != null">
+        ip,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="language != null">
+        language,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="loanType != null">
+        #{loanType,jdbcType=VARCHAR},
+      </if>
+      <if test="loanCoinCode != null">
+        #{loanCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="loanAmount != null">
+        #{loanAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="collateralCoinCode != null">
+        #{collateralCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="collateralAmount != null">
+        #{collateralAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeRate != null">
+        #{pledgeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="period != null">
+        #{period,jdbcType=VARCHAR},
+      </if>
+      <if test="dailyInterestRate != null">
+        #{dailyInterestRate,jdbcType=VARCHAR},
+      </if>
+      <if test="totalInterest != null">
+        #{totalInterest,jdbcType=VARCHAR},
+      </if>
+      <if test="leftAmount != null">
+        #{leftAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="repaymentOptions != null">
+        #{repaymentOptions,jdbcType=VARCHAR},
+      </if>
+      <if test="dueDate != null">
+        #{dueDate,jdbcType=VARCHAR},
+      </if>
+      <if test="overdueFee != null">
+        #{overdueFee,jdbcType=VARCHAR},
+      </if>
+      <if test="orderStatus != null">
+        #{orderStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="contact != null">
+        #{contact,jdbcType=VARCHAR},
+      </if>
+      <if test="clearWarehouseAmount != null">
+        #{clearWarehouseAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="language != null">
+        #{language,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.loanOrder.LoanOrderPO">
+    update loan_order
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="loanType != null">
+        loan_type = #{loanType,jdbcType=VARCHAR},
+      </if>
+      <if test="loanCoinCode != null">
+        loan_coin_code = #{loanCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="loanAmount != null">
+        loan_amount = #{loanAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="collateralCoinCode != null">
+        collateral_coin_code = #{collateralCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="collateralAmount != null">
+        collateral_amount = #{collateralAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeRate != null">
+        pledge_rate = #{pledgeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="period != null">
+        period = #{period,jdbcType=VARCHAR},
+      </if>
+      <if test="dailyInterestRate != null">
+        daily_interest_rate = #{dailyInterestRate,jdbcType=VARCHAR},
+      </if>
+      <if test="totalInterest != null">
+        total_interest = #{totalInterest,jdbcType=VARCHAR},
+      </if>
+      <if test="leftAmount != null">
+        left_amount = #{leftAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="repaymentOptions != null">
+        repayment_options = #{repaymentOptions,jdbcType=VARCHAR},
+      </if>
+      <if test="dueDate != null">
+        due_date = #{dueDate,jdbcType=VARCHAR},
+      </if>
+      <if test="overdueFee != null">
+        overdue_fee = #{overdueFee,jdbcType=VARCHAR},
+      </if>
+      <if test="orderStatus != null">
+        order_status = #{orderStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="contact != null">
+        contact = #{contact,jdbcType=VARCHAR},
+      </if>
+      <if test="clearWarehouseAmount != null">
+        clear_warehouse_amount = #{clearWarehouseAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        ip = #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="language != null">
+        language = #{language,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.loanOrder.LoanOrderPO">
+    update loan_order
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      order_id = #{orderId,jdbcType=VARCHAR},
+      loan_type = #{loanType,jdbcType=VARCHAR},
+      loan_coin_code = #{loanCoinCode,jdbcType=VARCHAR},
+      loan_amount = #{loanAmount,jdbcType=VARCHAR},
+      collateral_coin_code = #{collateralCoinCode,jdbcType=VARCHAR},
+      collateral_amount = #{collateralAmount,jdbcType=VARCHAR},
+      pledge_rate = #{pledgeRate,jdbcType=VARCHAR},
+      period = #{period,jdbcType=VARCHAR},
+      daily_interest_rate = #{dailyInterestRate,jdbcType=VARCHAR},
+      total_interest = #{totalInterest,jdbcType=VARCHAR},
+      left_amount = #{leftAmount,jdbcType=VARCHAR},
+      repayment_options = #{repaymentOptions,jdbcType=VARCHAR},
+      due_date = #{dueDate,jdbcType=VARCHAR},
+      overdue_fee = #{overdueFee,jdbcType=VARCHAR},
+      order_status = #{orderStatus,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      contact = #{contact,jdbcType=VARCHAR},
+      clear_warehouse_amount = #{clearWarehouseAmount,jdbcType=VARCHAR},
+      ip = #{ip,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      language = #{language,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+</mapper>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.defiExchangeRecord.DefiExchangeRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.defiExchangeRecord.DefiExchangeRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="from_token_address" jdbcType="VARCHAR" property="fromTokenAddress" />
+    <result column="to_token_address" jdbcType="VARCHAR" property="toTokenAddress" />
+    <result column="from_token_amount" jdbcType="VARCHAR" property="fromTokenAmount" />
+    <result column="from_token_amount_ex" jdbcType="VARCHAR" property="fromTokenAmountEx" />
+    <result column="to_token_amount" jdbcType="VARCHAR" property="toTokenAmount" />
+    <result column="to_token_amount_wd" jdbcType="VARCHAR" property="toTokenAmountWd" />
+    <result column="from_address" jdbcType="VARCHAR" property="fromAddress" />
+    <result column="to_address" jdbcType="VARCHAR" property="toAddress" />
+    <result column="slippage" jdbcType="VARCHAR" property="slippage" />
+    <result column="from_chain" jdbcType="VARCHAR" property="fromChain" />
+    <result column="to_chain" jdbcType="VARCHAR" property="toChain" />
+    <result column="hash" jdbcType="VARCHAR" property="hash" />
+    <result column="dex_name" jdbcType="VARCHAR" property="dexName" />
+    <result column="crosschain_infos" jdbcType="LONGVARCHAR" property="crosschainInfos" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="token_id" jdbcType="VARCHAR" property="tokenId" />
+    <result column="is_nft" jdbcType="TINYINT" property="isNft" />
+    <result column="source" jdbcType="VARCHAR" property="source" />
+    <result column="order_type" jdbcType="VARCHAR" property="orderType" />
+    <result column="from_token_url" jdbcType="VARCHAR" property="fromTokenUrl" />
+    <result column="to_token_url" jdbcType="VARCHAR" property="toTokenUrl" />
+    <result column="from_token_symbol" jdbcType="VARCHAR" property="fromTokenSymbol" />
+    <result column="to_token_symbol" jdbcType="VARCHAR" property="toTokenSymbol" />
+    <result column="ip" jdbcType="VARCHAR" property="ip" />
+    <result column="port" jdbcType="VARCHAR" property="port" />
+    <result column="platform_source" jdbcType="VARCHAR" property="platformSource" />
+    <result column="swap_usdt_amt" jdbcType="VARCHAR" property="swapUsdtAmt" />
+    <result column="is_no_gas" jdbcType="VARCHAR" property="isNoGas" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, order_id, from_token_address, to_token_address, from_token_amount, from_token_amount_ex, to_token_amount,
+    to_token_amount_wd, from_address, to_address, slippage, from_chain, to_chain, hash,
+    dex_name, crosschain_infos, status,
+    create_time, update_time, token_id, is_nft, source,
+    order_type, from_token_url, to_token_url, from_token_symbol,
+    to_token_symbol, ip, port ,platform_source, swap_usdt_amt, is_no_gas
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from defi_exchange_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from defi_exchange_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.defiExchangeRecord.DefiExchangeRecordPO">
+    insert into defi_exchange_record (id, order_id, from_token_address, to_token_address,
+    from_token_amount, from_token_amount_ex, to_token_amount,
+    to_token_amount_wd, from_address, to_address, slippage, from_chain, to_chain, hash,
+    dex_name, crosschain_infos, status,
+    create_time, update_time, token_id, is_nft, source,
+    order_type, from_token_url, to_token_url, from_token_symbol,
+    to_token_symbol, ip, port ,platform_source, swap_usdt_amt, is_no_gas
+      )
+    values (#{id,jdbcType=BIGINT}, #{order_id,jdbcType=VARCHAR}, #{from_token_address,jdbcType=VARCHAR}, #{to_token_address,jdbcType=VARCHAR},
+      #{from_token_amount,jdbcType=VARCHAR}, #{from_token_amount_ex,jdbcType=VARCHAR}, #{to_token_amount,jdbcType=VARCHAR},
+      #{to_token_amount_wd,jdbcType=VARCHAR}, #{from_address,jdbcType=VARCHAR}, #{to_address,jdbcType=VARCHAR},
+      #{slippage,jdbcType=VARCHAR}, #{from_chain,jdbcType=VARCHAR}, #{to_chain,jdbcType=VARCHAR},
+      #{hash,jdbcType=VARCHAR}, #{dex_name,jdbcType=VARCHAR}, #{crosschain_infos,jdbcType=LONGVARCHAR},
+      #{status,jdbcType=VARCHAR},
+      #{create_time,jdbcType=TIMESTAMP}, #{update_time,jdbcType=TIMESTAMP},
+      #{token_id,jdbcType=VARCHAR}, #{is_nft,jdbcType=TINYINT}, #{source,jdbcType=VARCHAR},
+      #{order_type,jdbcType=VARCHAR}, #{from_token_url,jdbcType=VARCHAR}, #{to_token_url,jdbcType=VARCHAR},
+      #{from_token_symbol,jdbcType=VARCHAR}, #{to_token_symbol,jdbcType=VARCHAR},
+       #{ip,jdbcType=VARCHAR}, #{port,jdbcType=VARCHAR}, #{platform_source,jdbcType=VARCHAR}, #{swap_usdt_amt,jdbcType=VARCHAR}, #{is_no_gas,jdbcType=VARCHAR}
+      )
+  </insert>
+</mapper>

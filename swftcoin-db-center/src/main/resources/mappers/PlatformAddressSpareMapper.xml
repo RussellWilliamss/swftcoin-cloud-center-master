@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.platformAddressSpare.PlatformAddressSpareMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.platformAddressSpare.PlatformAddressSparePO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_series" jdbcType="VARCHAR" property="coinSeries" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="label" jdbcType="VARCHAR" property="label" />
+    <result column="is_used" jdbcType="VARCHAR" property="isUsed" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_series, address, label, is_used, create_time, update_time
+  </sql>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from platform_address_spare
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from platform_address_spare
+    <where>
+      <if test="coinSeries != '' and coinSeries != null ">
+        and coin_series = #{coinSeries}
+      </if>
+      <if test="address != '' and address != null ">
+        and address = #{address}
+      </if>
+      <if test="label != '' and label != null ">
+        and label = #{label}
+      </if>
+      <if test="isUsed != '' and isUsed != null ">
+        and is_used = #{isUsed}
+      </if>
+    </where>
+    <include refid="orderBy" />
+
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from platform_address_spare
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.platformAddressSpare.PlatformAddressSparePO">
+    insert into platform_address_spare (id, coin_series, address,
+      label, create_time, update_time, is_used
+      )
+    values (#{id,jdbcType=BIGINT}, #{coinSeries,jdbcType=VARCHAR},#{address,jdbcType=VARCHAR},
+      #{label,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP},
+      #{isUsed,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.platformAddressSpare.PlatformAddressSparePO">
+    insert into platform_address_spare
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinSeries != null">
+        coin_series,
+      </if>
+      <if test="address != null">
+        address,
+      </if>
+      <if test="label != null">
+        label,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="isUsed != null">
+        is_used,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinSeries != null">
+        #{coinSeries,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="label != null">
+        #{label,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isUsed != null">
+        #{isUsed,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.platformAddressSpare.PlatformAddressSparePO">
+    update platform_address_spare
+    <set>
+      <if test="coinSeries != null">
+        coin_series = #{coinSeries,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        address = #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="label != null">
+        label = #{label,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isUsed != null">
+        is_used = #{isUsed,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.platformAddressSpare.PlatformAddressSparePO">
+    update platform_address_spare
+    set coin_series = #{coinSeries,jdbcType=VARCHAR},
+      address = #{address,jdbcType=VARCHAR},
+      label = #{label,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      is_used = #{isUsed,jdbcType=VARCHAR}
+
+        where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

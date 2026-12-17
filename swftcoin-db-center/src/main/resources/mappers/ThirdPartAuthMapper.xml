@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.thirdPartAuth.ThirdPartAuthMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.thirdPartAuth.ThirdPartAuthPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="openid" jdbcType="VARCHAR" property="openid" />
+    <result column="user_No" jdbcType="VARCHAR" property="userNo" />
+    <result column="unionid" jdbcType="VARCHAR" property="unionid" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="city" jdbcType="VARCHAR" property="city" />
+    <result column="country" jdbcType="INTEGER" property="country" />
+    <result column="source" jdbcType="VARCHAR" property="source" />
+    <result column="headImageUrl" jdbcType="VARCHAR" property="headimageurl" />
+    <result column="language" jdbcType="VARCHAR" property="language" />
+    <result column="nickname" jdbcType="VARCHAR" property="nickname" />
+    <result column="province" jdbcType="VARCHAR" property="province" />
+    <result column="sex" jdbcType="INTEGER" property="sex" />
+    <result column="access_token" jdbcType="VARCHAR" property="accessToken" />
+    <result column="expires_in" jdbcType="BIGINT" property="expiresIn" />
+    <result column="refresh_token" jdbcType="VARCHAR" property="refreshToken" />
+    <result column="is_effective" jdbcType="VARCHAR" property="isEffective" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, openid, user_No, unionid, create_time, city, country, source, headImageUrl, language, 
+    nickname, province, sex, access_token, expires_in, refresh_token, is_effective
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from third_part_auth
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+    <select id="selectByUnionid" resultMap="BaseResultMap">
+      select
+      <include refid="Base_Column_List" />
+      from third_part_auth
+      where unionid = #{unionId}
+    </select>
+  <select id="selectByOpenidAndSource" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from third_part_auth
+    where openid = #{openid} and source = #{source} and is_effective = '1'
+  </select>
+  <select id="selectByUserNo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from third_part_auth
+    where user_No = #{userNo}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from third_part_auth
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.thirdPartAuth.ThirdPartAuthPO">
+    insert into third_part_auth (id, openid, user_No, 
+      unionid, create_time, city, 
+      country, source, headImageUrl, 
+      language, nickname, province, 
+      sex, access_token, expires_in, 
+      refresh_token, is_effective)
+    values (#{id,jdbcType=BIGINT}, #{openid,jdbcType=VARCHAR}, #{userNo,jdbcType=VARCHAR}, 
+      #{unionid,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{city,jdbcType=VARCHAR}, 
+      #{country,jdbcType=INTEGER}, #{source,jdbcType=VARCHAR}, #{headimageurl,jdbcType=VARCHAR}, 
+      #{language,jdbcType=VARCHAR}, #{nickname,jdbcType=VARCHAR}, #{province,jdbcType=VARCHAR}, 
+      #{sex,jdbcType=INTEGER}, #{accessToken,jdbcType=VARCHAR}, #{expiresIn,jdbcType=BIGINT}, 
+      #{refreshToken,jdbcType=VARCHAR}, #{isEffective,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.thirdPartAuth.ThirdPartAuthPO">
+    insert into third_part_auth
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="openid != null">
+        openid,
+      </if>
+      <if test="userNo != null">
+        user_No,
+      </if>
+      <if test="unionid != null">
+        unionid,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="city != null">
+        city,
+      </if>
+      <if test="country != null">
+        country,
+      </if>
+      <if test="source != null">
+        source,
+      </if>
+      <if test="headimageurl != null">
+        headImageUrl,
+      </if>
+      <if test="language != null">
+        language,
+      </if>
+      <if test="nickname != null">
+        nickname,
+      </if>
+      <if test="province != null">
+        province,
+      </if>
+      <if test="sex != null">
+        sex,
+      </if>
+      <if test="accessToken != null">
+        access_token,
+      </if>
+      <if test="expiresIn != null">
+        expires_in,
+      </if>
+      <if test="refreshToken != null">
+        refresh_token,
+      </if>
+      <if test="isEffective != null">
+        is_effective,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="openid != null">
+        #{openid,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="unionid != null">
+        #{unionid,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="city != null">
+        #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="country != null">
+        #{country,jdbcType=INTEGER},
+      </if>
+      <if test="source != null">
+        #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="headimageurl != null">
+        #{headimageurl,jdbcType=VARCHAR},
+      </if>
+      <if test="language != null">
+        #{language,jdbcType=VARCHAR},
+      </if>
+      <if test="nickname != null">
+        #{nickname,jdbcType=VARCHAR},
+      </if>
+      <if test="province != null">
+        #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null">
+        #{sex,jdbcType=INTEGER},
+      </if>
+      <if test="accessToken != null">
+        #{accessToken,jdbcType=VARCHAR},
+      </if>
+      <if test="expiresIn != null">
+        #{expiresIn,jdbcType=BIGINT},
+      </if>
+      <if test="refreshToken != null">
+        #{refreshToken,jdbcType=VARCHAR},
+      </if>
+      <if test="isEffective != null">
+        #{isEffective,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.thirdPartAuth.ThirdPartAuthPO">
+    update third_part_auth
+    <set>
+      <if test="openid != null">
+        openid = #{openid,jdbcType=VARCHAR},
+      </if>
+      <if test="userNo != null">
+        user_No = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="unionid != null">
+        unionid = #{unionid,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="city != null">
+        city = #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="country != null">
+        country = #{country,jdbcType=INTEGER},
+      </if>
+      <if test="source != null">
+        source = #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="headimageurl != null">
+        headImageUrl = #{headimageurl,jdbcType=VARCHAR},
+      </if>
+      <if test="language != null">
+        language = #{language,jdbcType=VARCHAR},
+      </if>
+      <if test="nickname != null">
+        nickname = #{nickname,jdbcType=VARCHAR},
+      </if>
+      <if test="province != null">
+        province = #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null">
+        sex = #{sex,jdbcType=INTEGER},
+      </if>
+      <if test="accessToken != null">
+        access_token = #{accessToken,jdbcType=VARCHAR},
+      </if>
+      <if test="expiresIn != null">
+        expires_in = #{expiresIn,jdbcType=BIGINT},
+      </if>
+      <if test="refreshToken != null">
+        refresh_token = #{refreshToken,jdbcType=VARCHAR},
+      </if>
+      <if test="isEffective != null">
+        is_effective = #{isEffective,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.thirdPartAuth.ThirdPartAuthPO">
+    update third_part_auth
+    set openid = #{openid,jdbcType=VARCHAR},
+      user_No = #{userNo,jdbcType=VARCHAR},
+      unionid = #{unionid,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      city = #{city,jdbcType=VARCHAR},
+      country = #{country,jdbcType=INTEGER},
+      source = #{source,jdbcType=VARCHAR},
+      headImageUrl = #{headimageurl,jdbcType=VARCHAR},
+      language = #{language,jdbcType=VARCHAR},
+      nickname = #{nickname,jdbcType=VARCHAR},
+      province = #{province,jdbcType=VARCHAR},
+      sex = #{sex,jdbcType=INTEGER},
+      access_token = #{accessToken,jdbcType=VARCHAR},
+      expires_in = #{expiresIn,jdbcType=BIGINT},
+      refresh_token = #{refreshToken,jdbcType=VARCHAR},
+      is_effective = #{isEffective,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

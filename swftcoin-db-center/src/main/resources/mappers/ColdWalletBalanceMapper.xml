@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coldWalletBalance.ColdWalletBalanceMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.coldWalletBalance.ColdWalletBalancePO">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="cold_wallet_type" jdbcType="VARCHAR" property="coldWalletType" />
+    <result column="cold_address" jdbcType="VARCHAR" property="coldAddress" />
+    <result column="cold_amt" jdbcType="VARCHAR" property="coldAmt" />
+    <result column="mome" jdbcType="VARCHAR" property="mome" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_code, cold_wallet_type, cold_address, cold_amt, mome, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from cold_wallet_balance
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from cold_wallet_balance
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.coldWalletBalance.ColdWalletBalancePO">
+    insert into cold_wallet_balance (id, coin_code, cold_wallet_type, 
+      cold_address, cold_amt, mome, 
+      create_time, update_time)
+    values (#{id,jdbcType=INTEGER}, #{coinCode,jdbcType=VARCHAR}, #{coldWalletType,jdbcType=VARCHAR}, 
+      #{coldAddress,jdbcType=VARCHAR}, #{coldAmt,jdbcType=VARCHAR}, #{mome,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.coldWalletBalance.ColdWalletBalancePO">
+    insert into cold_wallet_balance
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="coldWalletType != null">
+        cold_wallet_type,
+      </if>
+      <if test="coldAddress != null">
+        cold_address,
+      </if>
+      <if test="coldAmt != null">
+        cold_amt,
+      </if>
+      <if test="mome != null">
+        mome,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coldWalletType != null">
+        #{coldWalletType,jdbcType=VARCHAR},
+      </if>
+      <if test="coldAddress != null">
+        #{coldAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="coldAmt != null">
+        #{coldAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="mome != null">
+        #{mome,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.coldWalletBalance.ColdWalletBalancePO">
+    update cold_wallet_balance
+    <set>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coldWalletType != null">
+        cold_wallet_type = #{coldWalletType,jdbcType=VARCHAR},
+      </if>
+      <if test="coldAddress != null">
+        cold_address = #{coldAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="coldAmt != null">
+        cold_amt = #{coldAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="mome != null">
+        mome = #{mome,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.coldWalletBalance.ColdWalletBalancePO">
+    update cold_wallet_balance
+    set coin_code = #{coinCode,jdbcType=VARCHAR},
+      cold_wallet_type = #{coldWalletType,jdbcType=VARCHAR},
+      cold_address = #{coldAddress,jdbcType=VARCHAR},
+      cold_amt = #{coldAmt,jdbcType=VARCHAR},
+      mome = #{mome,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

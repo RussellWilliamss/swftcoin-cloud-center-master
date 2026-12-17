@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.pettyCoinOrder.PettyCoinOrderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.pettyCoinOrder.PettyCoinOrderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="from_amount" jdbcType="VARCHAR" property="fromAmount" />
+    <result column="from_coin_code" jdbcType="VARCHAR" property="fromCoinCode" />
+    <result column="to_amount" jdbcType="VARCHAR" property="toAmount" />
+    <result column="to_coin_code" jdbcType="VARCHAR" property="toCoinCode" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="source" jdbcType="VARCHAR" property="source" />
+    <result column="operator" jdbcType="VARCHAR" property="operator" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="from_hash" jdbcType="VARCHAR" property="fromHash" />
+    <result column="to_hash" jdbcType="LONGVARCHAR" property="toHash" />
+    <result column="from_address" jdbcType="VARCHAR" property="fromAddress" />
+    <result column="to_address" jdbcType="VARCHAR" property="toAddress" />
+    <result column="refund_address" jdbcType="VARCHAR" property="refundAddress" />
+    <result column="refund_coin_amt" jdbcType="VARCHAR" property="refundCoinAmt" />
+    <result column="refund_hash" jdbcType="LONGVARCHAR" property="refundHash" />
+    <result column="expect_receive_coin_amt" jdbcType="VARCHAR" property="expectReceiveCoinAmt" />
+    <result column="failed_reason" jdbcType="VARCHAR" property="failedReason" />
+    <result column="ip_address" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="port" jdbcType="VARCHAR" property="port" />
+    <result column="region" jdbcType="VARCHAR" property="region" />
+    <result column="chain_fee" jdbcType="VARCHAR" property="chainFee" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="refund_reason" jdbcType="VARCHAR" property="refundReason" />
+    <result column="c" jdbcType="VARCHAR" property="model" />
+    <result column="send_time" jdbcType="TIMESTAMP" property="sendTime" />
+    <result column="complete_time" jdbcType="TIMESTAMP" property="completeTime" />
+    <result column="instant_rate" jdbcType="VARCHAR" property="instantRate" />
+    <result column="bridge_fee" jdbcType="VARCHAR" property="bridgeFee" />
+    <result column="platform_source" jdbcType="VARCHAR" property="platformSource" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, order_id, from_amount, from_coin_code, to_amount, to_coin_code,
+     status, source, create_time, update_time, from_hash, to_hash,
+     from_address, to_address, refund_address, refund_coin_amt,
+     refund_hash, expect_receive_coin_amt, failed_reason, ip_address, port,
+     region, chain_fee, remark, refund_reason, model, send_time, complete_time, instant_rate, bridge_fee, platform_source
+  </sql>
+
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from petty_coin_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from petty_coin_order
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.pettyCoinOrder.PettyCoinOrderPO">
+    insert into petty_coin_order (id, order_id, from_amount, from_coin_code, to_amount, to_coin_code,
+     status, source, create_time, update_time, from_hash, to_hash,
+     from_address, to_address, refund_address, refund_coin_amt,
+     refund_hash, expect_receive_coin_amt,failed_reason,ip_address, port,
+     region, chain_fee, remark, refund_reason, model, send_time, complete_time,
+     instant_rate, bridge_fee, platform_source
+     )
+    values (#{id,jdbcType=BIGINT}, #{orderId,jdbcType=VARCHAR}, #{fromAmount,jdbcType=VARCHAR},
+      #{fromCoinCode,jdbcType=VARCHAR}, #{toAmount,jdbcType=VARCHAR}, #{toCoinCode,jdbcType=VARCHAR},
+      #{status,jdbcType=VARCHAR}, #{source,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP},
+      #{updateTime,jdbcType=TIMESTAMP}, #{fromHash,jdbcType=VARCHAR}, #{toHash,jdbcType=LONGVARCHAR},
+      #{fromAddress,jdbcType=VARCHAR}, #{toAddress,jdbcType=VARCHAR}, #{refundAddress,jdbcType=VARCHAR},
+      #{refundCoinAmt,jdbcType=VARCHAR},#{refundHash,jdbcType=LONGVARCHAR},#{expectReceiveCoinAmt,jdbcType=VARCHAR},
+      #{failedReason,jdbcType=VARCHAR},#{ipAddress,jdbcType=VARCHAR},#{port,jdbcType=VARCHAR},
+      #{region,jdbcType=VARCHAR}, #{chainFee,jdbcType=VARCHAR},
+      #{remark,jdbcType=VARCHAR}, #{refundReason,jdbcType=VARCHAR}, #{model,jdbcType=VARCHAR},
+      #{sendTime,jdbcType=TIMESTAMP},#{completeTime,jdbcType=TIMESTAMP},
+      #{instantRate,jdbcType=VARCHAR}, #{bridgeFee,jdbcType=VARCHAR}, #{platformSource,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.pettyCoinOrder.PettyCoinOrderPO">
+    insert into petty_coin_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="fromAmount != null">
+        from_amount,
+      </if>
+      <if test="fromCoinCode != null">
+        from_coin_code,
+      </if>
+      <if test="toAmount != null">
+        to_amount,
+      </if>
+      <if test="toCoinCode != null">
+        to_coin_code,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="source != null">
+        source,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="fromHash != null">
+        from_hash,
+      </if>
+      <if test="toHash != null">
+        to_hash,
+      </if>
+      <if test="fromAddress != null">
+        from_address,
+      </if>
+      <if test="toAddress != null">
+        to_address,
+      </if>
+      <if test="refundAddress != null">
+        refund_address,
+      </if>
+      <if test="refundCoinAmt != null">
+        refund_coin_amt,
+      </if>
+      <if test="refundHash != null">
+        refund_hash,
+      </if>
+      <if test="expectReceiveCoinAmt != null">
+        expect_receive_coin_amt,
+      </if>
+      <if test="failedReason != null">
+        failed_reason,
+      </if>
+      <if test="ipAddress != null">
+        ip_address,
+      </if>
+      <if test="port != null">
+        port,
+      </if>
+      <if test="region != null">
+        region,
+      </if>
+      <if test="chainFee != null">
+        chain_fee,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="refundReason != null">
+        refund_reason,
+      </if>
+      <if test="model != null">
+        model,
+      </if>
+      <if test="sendTime != null">
+        send_time,
+      </if>
+      <if test="completeTime != null">
+        complete_time,
+      </if>
+      <if test="instantRate != null">
+        instant_rate,
+      </if>
+      <if test="bridgeFee != null">
+        bridge_fee,
+      </if>
+      <if test="platformSource != null">
+        platform_source,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAmount != null">
+        #{fromAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCoinCode != null">
+        #{fromCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="toAmount != null">
+        #{toAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="toCoinCode != null">
+        #{toCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        #{source,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="fromHash != null">
+        #{fromHash,jdbcType=VARCHAR},
+      </if>
+      <if test="toHash != null">
+        #{toHash,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="fromAddress != null">
+        #{fromAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="toAddress != null">
+        #{toAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="refundAddress != null">
+        #{refundAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="refundCoinAmt != null">
+        #{refundCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="refundHash != null">
+        #{refundHash,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="expectReceiveCoinAmt != null">
+        #{expectReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="failedReason != null">
+        #{failedReason,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="region != null">
+        #{region,jdbcType=VARCHAR},
+      </if>
+      <if test="chainFee != null">
+        #{chainFee,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="refundReason != null">
+        #{refundReason,jdbcType=VARCHAR},
+      </if>
+      <if test="model != null">
+        #{model,jdbcType=VARCHAR},
+      </if>
+      <if test="instantRate != null">
+        #{instantRate,jdbcType=VARCHAR},
+      </if>
+      <if test="bridgeFee != null">
+        #{bridgeFee,jdbcType=VARCHAR},
+      </if>
+      <if test="platformSource != null">
+        #{platformSource,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+
+
+  <select id="selectByFromHash" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from petty_coin_order
+    WHERE from_hash = #{fromHash}
+  </select>
+
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.pettyCoinOrder.PettyCoinOrderPO">
+    update coin_order
+    <set>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCoinCode != null">
+        from_coin_code = #{fromCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAmount != null">
+        from_amount = #{fromAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="toCoinCode != null">
+        to_coin_code = #{toCoinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="toAmount != null">
+        to_amount = #{toAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        source = #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="fromHash != null">
+        from_hash = #{fromHash,jdbcType=VARCHAR},
+      </if>
+      <if test="toHash != null">
+        to_hash = #{toHash,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAddress != null">
+        from_address = #{fromAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="toAddress != null">
+        to_address = #{toAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="refundAddress != null">
+        refund_address = #{refundAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="refundCoinAmt != null">
+        refund_coin_amt = #{refundCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="refundHash != null">
+        refund_hash = #{refundHash,jdbcType=VARCHAR},
+      </if>
+      <if test="expectReceiveCoinAmt != null">
+        expect_receive_coin_amt = #{expectReceiveCoinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="failedReason != null">
+        failed_reason = #{failedReason,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        ip_address = #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        port = #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="region != null">
+        region = #{region,jdbcType=VARCHAR},
+      </if>
+      <if test="chainFee != null">
+        chain_fee = #{chainFee,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="sendTime != null">
+        send_time = #{sendTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="completeTime != null">
+        complete_time = #{completeTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="refundReason != null">
+        refund_reason = #{refundReason,jdbcType=VARCHAR},
+      </if>
+      <if test="model != null">
+        model = #{model,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+
+  <select id="selectByAddress" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from petty_coin_order
+    where (
+        from_address = #{fromAddress} or to_address = #{toAddress} or refund_address = #{refundAddress}
+      )
+      <if test="queryTime != null and queryTime != ''">
+        and create_time > DATE_SUB(NOW(), ${queryTime})
+      </if>
+    <include refid="orderBy" />
+  </select>
+
+  <select id="selectByOrderId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from petty_coin_order WHERE order_id = #{orderId}
+    <include refid="orderBy" />
+  </select>
+
+  <select id="queryOrderDetails" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM petty_coin_order
+    WHERE
+    (from_address = #{fromAddress}
+    or to_address = #{toAddress}
+    or from_hash = #{fromHash}
+    or to_hash = #{toHash}
+    or refund_hash = #{refundHash}
+    or refund_address = #{refundAddress})
+    <if test="detailStateListIn != null and detailStateListIn.size != 0">
+      and `status` in
+      <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+        #{item}
+      </foreach>
+    </if>
+  </select>
+
+  <select id="queryOrderDetails2" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM petty_coin_order
+    WHERE
+    create_time > DATE_SUB(NOW(), ${queryTime})
+    <if test="detailStateListIn != null and detailStateListIn.size != 0">
+      and `status` in
+      <foreach collection="detailStateListIn" index="index" item="item" open="(" separator="," close=")">
+        #{item}
+      </foreach>
+    </if>
+    <include refid="orderBy" />
+  </select>
+
+</mapper>

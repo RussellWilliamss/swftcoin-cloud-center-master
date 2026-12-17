@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.hourlyCheck.HourlyCheckMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.hourlyCheck.HourlyCheckPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="batch_no" jdbcType="VARCHAR" property="batchNo" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="chain_amt" jdbcType="VARCHAR" property="chainAmt" />
+    <result column="db_amt" jdbcType="VARCHAR" property="dbAmt" />
+    <result column="base_amt" jdbcType="VARCHAR" property="baseAmt" />
+    <result column="cold_amt" jdbcType="VARCHAR" property="coldAmt" />
+    <result column="own_base_amt" jdbcType="VARCHAR" property="ownBaseAmt" />
+    <result column="own_platform_amt" jdbcType="VARCHAR" property="ownPlatformAmt" />
+    <result column="ex_total_amt" jdbcType="VARCHAR" property="exTotalAmt" />
+    <result column="profit_amt" jdbcType="VARCHAR" property="profitAmt" />
+    <result column="hourly_profit_amt" jdbcType="VARCHAR" property="hourlyProfitAmt" />
+    <result column="total_profit_amt" jdbcType="VARCHAR" property="totalProfitAmt" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="memo" jdbcType="VARCHAR" property="memo" />
+    <result column="loan_deduct_amt" jdbcType="VARCHAR" property="loanDeductAmt" />
+    <result column="loan_send_amt" jdbcType="VARCHAR" property="loanSendAmt" />
+    <result column="total_assets" jdbcType="VARCHAR" property="totalAssets" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.swftcoin.db.dao.hourlyCheck.HourlyCheckPO">
+    <result column="ex_details_amt" jdbcType="LONGVARCHAR" property="exDetailsAmt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, batch_no, coin_code, chain_amt, db_amt, base_amt, cold_amt, own_base_amt, own_platform_amt, 
+    ex_total_amt, profit_amt, hourly_profit_amt, total_profit_amt, create_time, memo, 
+    loan_deduct_amt, loan_send_amt, total_assets
+  </sql>
+  <sql id="Blob_Column_List">
+    ex_details_amt
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from hourly_check
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from hourly_check
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.hourlyCheck.HourlyCheckPO">
+    insert into hourly_check (id, batch_no, coin_code, 
+      chain_amt, db_amt, base_amt, 
+      cold_amt, own_base_amt, own_platform_amt, 
+      ex_total_amt, profit_amt, hourly_profit_amt, 
+      total_profit_amt, create_time, memo, 
+      loan_deduct_amt, loan_send_amt, total_assets, 
+      ex_details_amt)
+    values (#{id,jdbcType=BIGINT}, #{batchNo,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{chainAmt,jdbcType=VARCHAR}, #{dbAmt,jdbcType=VARCHAR}, #{baseAmt,jdbcType=VARCHAR}, 
+      #{coldAmt,jdbcType=VARCHAR}, #{ownBaseAmt,jdbcType=VARCHAR}, #{ownPlatformAmt,jdbcType=VARCHAR}, 
+      #{exTotalAmt,jdbcType=VARCHAR}, #{profitAmt,jdbcType=VARCHAR}, #{hourlyProfitAmt,jdbcType=VARCHAR}, 
+      #{totalProfitAmt,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{memo,jdbcType=VARCHAR}, 
+      #{loanDeductAmt,jdbcType=VARCHAR}, #{loanSendAmt,jdbcType=VARCHAR}, #{totalAssets,jdbcType=VARCHAR}, 
+      #{exDetailsAmt,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.hourlyCheck.HourlyCheckPO">
+    insert into hourly_check
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="batchNo != null">
+        batch_no,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="chainAmt != null">
+        chain_amt,
+      </if>
+      <if test="dbAmt != null">
+        db_amt,
+      </if>
+      <if test="baseAmt != null">
+        base_amt,
+      </if>
+      <if test="coldAmt != null">
+        cold_amt,
+      </if>
+      <if test="ownBaseAmt != null">
+        own_base_amt,
+      </if>
+      <if test="ownPlatformAmt != null">
+        own_platform_amt,
+      </if>
+      <if test="exTotalAmt != null">
+        ex_total_amt,
+      </if>
+      <if test="profitAmt != null">
+        profit_amt,
+      </if>
+      <if test="hourlyProfitAmt != null">
+        hourly_profit_amt,
+      </if>
+      <if test="totalProfitAmt != null">
+        total_profit_amt,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="memo != null">
+        memo,
+      </if>
+      <if test="loanDeductAmt != null">
+        loan_deduct_amt,
+      </if>
+      <if test="loanSendAmt != null">
+        loan_send_amt,
+      </if>
+      <if test="totalAssets != null">
+        total_assets,
+      </if>
+      <if test="exDetailsAmt != null">
+        ex_details_amt,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="batchNo != null">
+        #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="chainAmt != null">
+        #{chainAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="dbAmt != null">
+        #{dbAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="baseAmt != null">
+        #{baseAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="coldAmt != null">
+        #{coldAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="ownBaseAmt != null">
+        #{ownBaseAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="ownPlatformAmt != null">
+        #{ownPlatformAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="exTotalAmt != null">
+        #{exTotalAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="profitAmt != null">
+        #{profitAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="hourlyProfitAmt != null">
+        #{hourlyProfitAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="totalProfitAmt != null">
+        #{totalProfitAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="memo != null">
+        #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="loanDeductAmt != null">
+        #{loanDeductAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="loanSendAmt != null">
+        #{loanSendAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAssets != null">
+        #{totalAssets,jdbcType=VARCHAR},
+      </if>
+      <if test="exDetailsAmt != null">
+        #{exDetailsAmt,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.hourlyCheck.HourlyCheckPO">
+    update hourly_check
+    <set>
+      <if test="batchNo != null">
+        batch_no = #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="chainAmt != null">
+        chain_amt = #{chainAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="dbAmt != null">
+        db_amt = #{dbAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="baseAmt != null">
+        base_amt = #{baseAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="coldAmt != null">
+        cold_amt = #{coldAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="ownBaseAmt != null">
+        own_base_amt = #{ownBaseAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="ownPlatformAmt != null">
+        own_platform_amt = #{ownPlatformAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="exTotalAmt != null">
+        ex_total_amt = #{exTotalAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="profitAmt != null">
+        profit_amt = #{profitAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="hourlyProfitAmt != null">
+        hourly_profit_amt = #{hourlyProfitAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="totalProfitAmt != null">
+        total_profit_amt = #{totalProfitAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="memo != null">
+        memo = #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="loanDeductAmt != null">
+        loan_deduct_amt = #{loanDeductAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="loanSendAmt != null">
+        loan_send_amt = #{loanSendAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAssets != null">
+        total_assets = #{totalAssets,jdbcType=VARCHAR},
+      </if>
+      <if test="exDetailsAmt != null">
+        ex_details_amt = #{exDetailsAmt,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.swftcoin.db.dao.hourlyCheck.HourlyCheckPO">
+    update hourly_check
+    set batch_no = #{batchNo,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      chain_amt = #{chainAmt,jdbcType=VARCHAR},
+      db_amt = #{dbAmt,jdbcType=VARCHAR},
+      base_amt = #{baseAmt,jdbcType=VARCHAR},
+      cold_amt = #{coldAmt,jdbcType=VARCHAR},
+      own_base_amt = #{ownBaseAmt,jdbcType=VARCHAR},
+      own_platform_amt = #{ownPlatformAmt,jdbcType=VARCHAR},
+      ex_total_amt = #{exTotalAmt,jdbcType=VARCHAR},
+      profit_amt = #{profitAmt,jdbcType=VARCHAR},
+      hourly_profit_amt = #{hourlyProfitAmt,jdbcType=VARCHAR},
+      total_profit_amt = #{totalProfitAmt,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      memo = #{memo,jdbcType=VARCHAR},
+      loan_deduct_amt = #{loanDeductAmt,jdbcType=VARCHAR},
+      loan_send_amt = #{loanSendAmt,jdbcType=VARCHAR},
+      total_assets = #{totalAssets,jdbcType=VARCHAR},
+      ex_details_amt = #{exDetailsAmt,jdbcType=LONGVARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.hourlyCheck.HourlyCheckPO">
+    update hourly_check
+    set batch_no = #{batchNo,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      chain_amt = #{chainAmt,jdbcType=VARCHAR},
+      db_amt = #{dbAmt,jdbcType=VARCHAR},
+      base_amt = #{baseAmt,jdbcType=VARCHAR},
+      cold_amt = #{coldAmt,jdbcType=VARCHAR},
+      own_base_amt = #{ownBaseAmt,jdbcType=VARCHAR},
+      own_platform_amt = #{ownPlatformAmt,jdbcType=VARCHAR},
+      ex_total_amt = #{exTotalAmt,jdbcType=VARCHAR},
+      profit_amt = #{profitAmt,jdbcType=VARCHAR},
+      hourly_profit_amt = #{hourlyProfitAmt,jdbcType=VARCHAR},
+      total_profit_amt = #{totalProfitAmt,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      memo = #{memo,jdbcType=VARCHAR},
+      loan_deduct_amt = #{loanDeductAmt,jdbcType=VARCHAR},
+      loan_send_amt = #{loanSendAmt,jdbcType=VARCHAR},
+      total_assets = #{totalAssets,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

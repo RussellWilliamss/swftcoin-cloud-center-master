@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.tronRent.TronRentMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.tronRent.TronRentPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="order_id" jdbcType="VARCHAR" property="orderId" />
+    <result column="from_address" jdbcType="VARCHAR" property="fromAddress" />
+    <result column="pledge_address" jdbcType="VARCHAR" property="pledgeAddress" />
+    <result column="pledge_day" jdbcType="VARCHAR" property="pledgeDay" />
+    <result column="pledge_hour" jdbcType="VARCHAR" property="pledgeHour" />
+    <result column="pledge_minute" jdbcType="VARCHAR" property="pledgeMinute" />
+    <result column="source" jdbcType="VARCHAR" property="source" />
+    <result column="order_type" jdbcType="VARCHAR" property="orderType" />
+    <result column="order_price" jdbcType="VARCHAR" property="orderPrice" />
+    <result column="pledge_num" jdbcType="INTEGER" property="pledgeNum" />
+    <result column="pledge_bandwidth_num" jdbcType="INTEGER" property="pledgeBandwidthNum" />
+    <result column="bandwidth_trx_num" jdbcType="VARCHAR" property="bandwidthTrxNum" />
+    <result column="pledge_trx_num" jdbcType="VARCHAR" property="pledgeTrxNum" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="coin_amt" jdbcType="VARCHAR" property="coinAmt" />
+    <result column="extra_trx_num" jdbcType="VARCHAR" property="extraTrxNum" />
+    <result column="transfer_cost_trx" jdbcType="VARCHAR" property="transferCostTrx" />
+    <result column="transfer_first_hash" jdbcType="VARCHAR" property="transferFirstHash" />
+    <result column="trnasfer_second_hash" jdbcType="VARCHAR" property="trnasferSecondHash" />
+    <result column="fee_amt" jdbcType="VARCHAR" property="feeAmt" />
+    <result column="fee_rate" jdbcType="VARCHAR" property="feeRate" />
+    <result column="platform_addr" jdbcType="VARCHAR" property="platformAddr" />
+    <result column="from_hash" jdbcType="VARCHAR" property="fromHash" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="begin_pledge_time" jdbcType="TIMESTAMP" property="beginPledgeTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="sale_pledge_num" jdbcType="INTEGER" property="salePledgeNum" />
+    <result column="freeze_pledge_num" jdbcType="INTEGER" property="freezePledgeNum" />
+    <result column="refund_num" jdbcType="INTEGER" property="refundNum" />
+    <result column="refund_trx_num" jdbcType="VARCHAR" property="refundTrxNum" />
+    <result column="refund_hash" jdbcType="VARCHAR" property="refundHash" />
+    <result column="refund_rate" jdbcType="VARCHAR" property="refundRate" />
+    <result column="trade_type" jdbcType="VARCHAR" property="tradeType" />
+    <result column="invitation_code" jdbcType="VARCHAR" property="invitationCode" />
+    <result column="ip_address" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="port" jdbcType="VARCHAR" property="port" />
+    <result column="region" jdbcType="VARCHAR" property="region" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="equipment_no" jdbcType="VARCHAR" property="equipmentNo" />
+    <result column="check_hash_status" jdbcType="VARCHAR" property="checkHashStatus" />
+    <result column="pledge_info" jdbcType="VARCHAR" property="pledgeInfo" />
+    <result column="is_dapp" jdbcType="BIT" property="isDapp" />
+    <result column="fluctuation" jdbcType="INTEGER" property="fluctuation" />
+    <result column="bot_source" jdbcType="VARCHAR" property="botSource" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.swftcoin.db.dao.tronRent.TronRentPO">
+    <result column="sign_data" jdbcType="LONGVARCHAR" property="signData" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, order_id, from_address, pledge_address, pledge_day, pledge_hour, pledge_minute, 
+    source, order_type, order_price, pledge_num, pledge_bandwidth_num, bandwidth_trx_num, 
+    pledge_trx_num, coin_code, coin_amt, extra_trx_num, transfer_cost_trx, transfer_first_hash, 
+    trnasfer_second_hash, fee_amt, fee_rate, platform_addr, from_hash, status, begin_pledge_time, 
+    create_time, update_time, sale_pledge_num, freeze_pledge_num, refund_num, refund_trx_num, 
+    refund_hash, refund_rate, trade_type, invitation_code, ip_address, port, region, 
+    remark, equipment_no, check_hash_status, pledge_info, is_dapp, fluctuation, bot_source
+  </sql>
+  <sql id="Blob_Column_List">
+    sign_data
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from tron_rent
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from tron_rent
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.tronRent.TronRentPO">
+    insert into tron_rent (id, order_id, from_address, 
+      pledge_address, pledge_day, pledge_hour, 
+      pledge_minute, source, order_type, 
+      order_price, pledge_num, pledge_bandwidth_num, 
+      bandwidth_trx_num, pledge_trx_num, coin_code, 
+      coin_amt, extra_trx_num, transfer_cost_trx, 
+      transfer_first_hash, trnasfer_second_hash, 
+      fee_amt, fee_rate, platform_addr, 
+      from_hash, status, begin_pledge_time, 
+      create_time, update_time, sale_pledge_num, 
+      freeze_pledge_num, refund_num, refund_trx_num, 
+      refund_hash, refund_rate, trade_type, 
+      invitation_code, ip_address, port, 
+      region, remark, equipment_no, 
+      check_hash_status, pledge_info, is_dapp, 
+      fluctuation, bot_source, sign_data
+      )
+    values (#{id,jdbcType=BIGINT}, #{orderId,jdbcType=VARCHAR}, #{fromAddress,jdbcType=VARCHAR}, 
+      #{pledgeAddress,jdbcType=VARCHAR}, #{pledgeDay,jdbcType=VARCHAR}, #{pledgeHour,jdbcType=VARCHAR}, 
+      #{pledgeMinute,jdbcType=VARCHAR}, #{source,jdbcType=VARCHAR}, #{orderType,jdbcType=VARCHAR}, 
+      #{orderPrice,jdbcType=VARCHAR}, #{pledgeNum,jdbcType=INTEGER}, #{pledgeBandwidthNum,jdbcType=INTEGER}, 
+      #{bandwidthTrxNum,jdbcType=VARCHAR}, #{pledgeTrxNum,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{coinAmt,jdbcType=VARCHAR}, #{extraTrxNum,jdbcType=VARCHAR}, #{transferCostTrx,jdbcType=VARCHAR}, 
+      #{transferFirstHash,jdbcType=VARCHAR}, #{trnasferSecondHash,jdbcType=VARCHAR}, 
+      #{feeAmt,jdbcType=VARCHAR}, #{feeRate,jdbcType=VARCHAR}, #{platformAddr,jdbcType=VARCHAR}, 
+      #{fromHash,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, #{beginPledgeTime,jdbcType=TIMESTAMP}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{salePledgeNum,jdbcType=INTEGER}, 
+      #{freezePledgeNum,jdbcType=INTEGER}, #{refundNum,jdbcType=INTEGER}, #{refundTrxNum,jdbcType=VARCHAR}, 
+      #{refundHash,jdbcType=VARCHAR}, #{refundRate,jdbcType=VARCHAR}, #{tradeType,jdbcType=VARCHAR}, 
+      #{invitationCode,jdbcType=VARCHAR}, #{ipAddress,jdbcType=VARCHAR}, #{port,jdbcType=VARCHAR}, 
+      #{region,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{equipmentNo,jdbcType=VARCHAR}, 
+      #{checkHashStatus,jdbcType=VARCHAR}, #{pledgeInfo,jdbcType=VARCHAR}, #{isDapp,jdbcType=BIT}, 
+      #{fluctuation,jdbcType=INTEGER}, #{botSource,jdbcType=VARCHAR}, #{signData,jdbcType=LONGVARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.tronRent.TronRentPO">
+    insert into tron_rent
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="orderId != null">
+        order_id,
+      </if>
+      <if test="fromAddress != null">
+        from_address,
+      </if>
+      <if test="pledgeAddress != null">
+        pledge_address,
+      </if>
+      <if test="pledgeDay != null">
+        pledge_day,
+      </if>
+      <if test="pledgeHour != null">
+        pledge_hour,
+      </if>
+      <if test="pledgeMinute != null">
+        pledge_minute,
+      </if>
+      <if test="source != null">
+        source,
+      </if>
+      <if test="orderType != null">
+        order_type,
+      </if>
+      <if test="orderPrice != null">
+        order_price,
+      </if>
+      <if test="pledgeNum != null">
+        pledge_num,
+      </if>
+      <if test="pledgeBandwidthNum != null">
+        pledge_bandwidth_num,
+      </if>
+      <if test="bandwidthTrxNum != null">
+        bandwidth_trx_num,
+      </if>
+      <if test="pledgeTrxNum != null">
+        pledge_trx_num,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="coinAmt != null">
+        coin_amt,
+      </if>
+      <if test="extraTrxNum != null">
+        extra_trx_num,
+      </if>
+      <if test="transferCostTrx != null">
+        transfer_cost_trx,
+      </if>
+      <if test="transferFirstHash != null">
+        transfer_first_hash,
+      </if>
+      <if test="trnasferSecondHash != null">
+        trnasfer_second_hash,
+      </if>
+      <if test="feeAmt != null">
+        fee_amt,
+      </if>
+      <if test="feeRate != null">
+        fee_rate,
+      </if>
+      <if test="platformAddr != null">
+        platform_addr,
+      </if>
+      <if test="fromHash != null">
+        from_hash,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="beginPledgeTime != null">
+        begin_pledge_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="salePledgeNum != null">
+        sale_pledge_num,
+      </if>
+      <if test="freezePledgeNum != null">
+        freeze_pledge_num,
+      </if>
+      <if test="refundNum != null">
+        refund_num,
+      </if>
+      <if test="refundTrxNum != null">
+        refund_trx_num,
+      </if>
+      <if test="refundHash != null">
+        refund_hash,
+      </if>
+      <if test="refundRate != null">
+        refund_rate,
+      </if>
+      <if test="tradeType != null">
+        trade_type,
+      </if>
+      <if test="invitationCode != null">
+        invitation_code,
+      </if>
+      <if test="ipAddress != null">
+        ip_address,
+      </if>
+      <if test="port != null">
+        port,
+      </if>
+      <if test="region != null">
+        region,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no,
+      </if>
+      <if test="checkHashStatus != null">
+        check_hash_status,
+      </if>
+      <if test="pledgeInfo != null">
+        pledge_info,
+      </if>
+      <if test="isDapp != null">
+        is_dapp,
+      </if>
+      <if test="fluctuation != null">
+        fluctuation,
+      </if>
+      <if test="botSource != null">
+        bot_source,
+      </if>
+      <if test="signData != null">
+        sign_data,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAddress != null">
+        #{fromAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeAddress != null">
+        #{pledgeAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeDay != null">
+        #{pledgeDay,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeHour != null">
+        #{pledgeHour,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeMinute != null">
+        #{pledgeMinute,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="orderType != null">
+        #{orderType,jdbcType=VARCHAR},
+      </if>
+      <if test="orderPrice != null">
+        #{orderPrice,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeNum != null">
+        #{pledgeNum,jdbcType=INTEGER},
+      </if>
+      <if test="pledgeBandwidthNum != null">
+        #{pledgeBandwidthNum,jdbcType=INTEGER},
+      </if>
+      <if test="bandwidthTrxNum != null">
+        #{bandwidthTrxNum,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeTrxNum != null">
+        #{pledgeTrxNum,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinAmt != null">
+        #{coinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="extraTrxNum != null">
+        #{extraTrxNum,jdbcType=VARCHAR},
+      </if>
+      <if test="transferCostTrx != null">
+        #{transferCostTrx,jdbcType=VARCHAR},
+      </if>
+      <if test="transferFirstHash != null">
+        #{transferFirstHash,jdbcType=VARCHAR},
+      </if>
+      <if test="trnasferSecondHash != null">
+        #{trnasferSecondHash,jdbcType=VARCHAR},
+      </if>
+      <if test="feeAmt != null">
+        #{feeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        #{feeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="platformAddr != null">
+        #{platformAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="fromHash != null">
+        #{fromHash,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="beginPledgeTime != null">
+        #{beginPledgeTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="salePledgeNum != null">
+        #{salePledgeNum,jdbcType=INTEGER},
+      </if>
+      <if test="freezePledgeNum != null">
+        #{freezePledgeNum,jdbcType=INTEGER},
+      </if>
+      <if test="refundNum != null">
+        #{refundNum,jdbcType=INTEGER},
+      </if>
+      <if test="refundTrxNum != null">
+        #{refundTrxNum,jdbcType=VARCHAR},
+      </if>
+      <if test="refundHash != null">
+        #{refundHash,jdbcType=VARCHAR},
+      </if>
+      <if test="refundRate != null">
+        #{refundRate,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeType != null">
+        #{tradeType,jdbcType=VARCHAR},
+      </if>
+      <if test="invitationCode != null">
+        #{invitationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="region != null">
+        #{region,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="checkHashStatus != null">
+        #{checkHashStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeInfo != null">
+        #{pledgeInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="isDapp != null">
+        #{isDapp,jdbcType=BIT},
+      </if>
+      <if test="fluctuation != null">
+        #{fluctuation,jdbcType=INTEGER},
+      </if>
+      <if test="botSource != null">
+        #{botSource,jdbcType=VARCHAR},
+      </if>
+      <if test="signData != null">
+        #{signData,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.tronRent.TronRentPO">
+    update tron_rent
+    <set>
+      <if test="orderId != null">
+        order_id = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAddress != null">
+        from_address = #{fromAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeAddress != null">
+        pledge_address = #{pledgeAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeDay != null">
+        pledge_day = #{pledgeDay,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeHour != null">
+        pledge_hour = #{pledgeHour,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeMinute != null">
+        pledge_minute = #{pledgeMinute,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        source = #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="orderType != null">
+        order_type = #{orderType,jdbcType=VARCHAR},
+      </if>
+      <if test="orderPrice != null">
+        order_price = #{orderPrice,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeNum != null">
+        pledge_num = #{pledgeNum,jdbcType=INTEGER},
+      </if>
+      <if test="pledgeBandwidthNum != null">
+        pledge_bandwidth_num = #{pledgeBandwidthNum,jdbcType=INTEGER},
+      </if>
+      <if test="bandwidthTrxNum != null">
+        bandwidth_trx_num = #{bandwidthTrxNum,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeTrxNum != null">
+        pledge_trx_num = #{pledgeTrxNum,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinAmt != null">
+        coin_amt = #{coinAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="extraTrxNum != null">
+        extra_trx_num = #{extraTrxNum,jdbcType=VARCHAR},
+      </if>
+      <if test="transferCostTrx != null">
+        transfer_cost_trx = #{transferCostTrx,jdbcType=VARCHAR},
+      </if>
+      <if test="transferFirstHash != null">
+        transfer_first_hash = #{transferFirstHash,jdbcType=VARCHAR},
+      </if>
+      <if test="trnasferSecondHash != null">
+        trnasfer_second_hash = #{trnasferSecondHash,jdbcType=VARCHAR},
+      </if>
+      <if test="feeAmt != null">
+        fee_amt = #{feeAmt,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        fee_rate = #{feeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="platformAddr != null">
+        platform_addr = #{platformAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="fromHash != null">
+        from_hash = #{fromHash,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="beginPledgeTime != null">
+        begin_pledge_time = #{beginPledgeTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="salePledgeNum != null">
+        sale_pledge_num = #{salePledgeNum,jdbcType=INTEGER},
+      </if>
+      <if test="freezePledgeNum != null">
+        freeze_pledge_num = #{freezePledgeNum,jdbcType=INTEGER},
+      </if>
+      <if test="refundNum != null">
+        refund_num = #{refundNum,jdbcType=INTEGER},
+      </if>
+      <if test="refundTrxNum != null">
+        refund_trx_num = #{refundTrxNum,jdbcType=VARCHAR},
+      </if>
+      <if test="refundHash != null">
+        refund_hash = #{refundHash,jdbcType=VARCHAR},
+      </if>
+      <if test="refundRate != null">
+        refund_rate = #{refundRate,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeType != null">
+        trade_type = #{tradeType,jdbcType=VARCHAR},
+      </if>
+      <if test="invitationCode != null">
+        invitation_code = #{invitationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        ip_address = #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        port = #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="region != null">
+        region = #{region,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentNo != null">
+        equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="checkHashStatus != null">
+        check_hash_status = #{checkHashStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="pledgeInfo != null">
+        pledge_info = #{pledgeInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="isDapp != null">
+        is_dapp = #{isDapp,jdbcType=BIT},
+      </if>
+      <if test="fluctuation != null">
+        fluctuation = #{fluctuation,jdbcType=INTEGER},
+      </if>
+      <if test="botSource != null">
+        bot_source = #{botSource,jdbcType=VARCHAR},
+      </if>
+      <if test="signData != null">
+        sign_data = #{signData,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.swftcoin.db.dao.tronRent.TronRentPO">
+    update tron_rent
+    set order_id = #{orderId,jdbcType=VARCHAR},
+      from_address = #{fromAddress,jdbcType=VARCHAR},
+      pledge_address = #{pledgeAddress,jdbcType=VARCHAR},
+      pledge_day = #{pledgeDay,jdbcType=VARCHAR},
+      pledge_hour = #{pledgeHour,jdbcType=VARCHAR},
+      pledge_minute = #{pledgeMinute,jdbcType=VARCHAR},
+      source = #{source,jdbcType=VARCHAR},
+      order_type = #{orderType,jdbcType=VARCHAR},
+      order_price = #{orderPrice,jdbcType=VARCHAR},
+      pledge_num = #{pledgeNum,jdbcType=INTEGER},
+      pledge_bandwidth_num = #{pledgeBandwidthNum,jdbcType=INTEGER},
+      bandwidth_trx_num = #{bandwidthTrxNum,jdbcType=VARCHAR},
+      pledge_trx_num = #{pledgeTrxNum,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      coin_amt = #{coinAmt,jdbcType=VARCHAR},
+      extra_trx_num = #{extraTrxNum,jdbcType=VARCHAR},
+      transfer_cost_trx = #{transferCostTrx,jdbcType=VARCHAR},
+      transfer_first_hash = #{transferFirstHash,jdbcType=VARCHAR},
+      trnasfer_second_hash = #{trnasferSecondHash,jdbcType=VARCHAR},
+      fee_amt = #{feeAmt,jdbcType=VARCHAR},
+      fee_rate = #{feeRate,jdbcType=VARCHAR},
+      platform_addr = #{platformAddr,jdbcType=VARCHAR},
+      from_hash = #{fromHash,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      begin_pledge_time = #{beginPledgeTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      sale_pledge_num = #{salePledgeNum,jdbcType=INTEGER},
+      freeze_pledge_num = #{freezePledgeNum,jdbcType=INTEGER},
+      refund_num = #{refundNum,jdbcType=INTEGER},
+      refund_trx_num = #{refundTrxNum,jdbcType=VARCHAR},
+      refund_hash = #{refundHash,jdbcType=VARCHAR},
+      refund_rate = #{refundRate,jdbcType=VARCHAR},
+      trade_type = #{tradeType,jdbcType=VARCHAR},
+      invitation_code = #{invitationCode,jdbcType=VARCHAR},
+      ip_address = #{ipAddress,jdbcType=VARCHAR},
+      port = #{port,jdbcType=VARCHAR},
+      region = #{region,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      check_hash_status = #{checkHashStatus,jdbcType=VARCHAR},
+      pledge_info = #{pledgeInfo,jdbcType=VARCHAR},
+      is_dapp = #{isDapp,jdbcType=BIT},
+      fluctuation = #{fluctuation,jdbcType=INTEGER},
+      bot_source = #{botSource,jdbcType=VARCHAR},
+      sign_data = #{signData,jdbcType=LONGVARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.tronRent.TronRentPO">
+    update tron_rent
+    set order_id = #{orderId,jdbcType=VARCHAR},
+      from_address = #{fromAddress,jdbcType=VARCHAR},
+      pledge_address = #{pledgeAddress,jdbcType=VARCHAR},
+      pledge_day = #{pledgeDay,jdbcType=VARCHAR},
+      pledge_hour = #{pledgeHour,jdbcType=VARCHAR},
+      pledge_minute = #{pledgeMinute,jdbcType=VARCHAR},
+      source = #{source,jdbcType=VARCHAR},
+      order_type = #{orderType,jdbcType=VARCHAR},
+      order_price = #{orderPrice,jdbcType=VARCHAR},
+      pledge_num = #{pledgeNum,jdbcType=INTEGER},
+      pledge_bandwidth_num = #{pledgeBandwidthNum,jdbcType=INTEGER},
+      bandwidth_trx_num = #{bandwidthTrxNum,jdbcType=VARCHAR},
+      pledge_trx_num = #{pledgeTrxNum,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      coin_amt = #{coinAmt,jdbcType=VARCHAR},
+      extra_trx_num = #{extraTrxNum,jdbcType=VARCHAR},
+      transfer_cost_trx = #{transferCostTrx,jdbcType=VARCHAR},
+      transfer_first_hash = #{transferFirstHash,jdbcType=VARCHAR},
+      trnasfer_second_hash = #{trnasferSecondHash,jdbcType=VARCHAR},
+      fee_amt = #{feeAmt,jdbcType=VARCHAR},
+      fee_rate = #{feeRate,jdbcType=VARCHAR},
+      platform_addr = #{platformAddr,jdbcType=VARCHAR},
+      from_hash = #{fromHash,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      begin_pledge_time = #{beginPledgeTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      sale_pledge_num = #{salePledgeNum,jdbcType=INTEGER},
+      freeze_pledge_num = #{freezePledgeNum,jdbcType=INTEGER},
+      refund_num = #{refundNum,jdbcType=INTEGER},
+      refund_trx_num = #{refundTrxNum,jdbcType=VARCHAR},
+      refund_hash = #{refundHash,jdbcType=VARCHAR},
+      refund_rate = #{refundRate,jdbcType=VARCHAR},
+      trade_type = #{tradeType,jdbcType=VARCHAR},
+      invitation_code = #{invitationCode,jdbcType=VARCHAR},
+      ip_address = #{ipAddress,jdbcType=VARCHAR},
+      port = #{port,jdbcType=VARCHAR},
+      region = #{region,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      equipment_no = #{equipmentNo,jdbcType=VARCHAR},
+      check_hash_status = #{checkHashStatus,jdbcType=VARCHAR},
+      pledge_info = #{pledgeInfo,jdbcType=VARCHAR},
+      is_dapp = #{isDapp,jdbcType=BIT},
+      fluctuation = #{fluctuation,jdbcType=INTEGER},
+      bot_source = #{botSource,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+
+</mapper>

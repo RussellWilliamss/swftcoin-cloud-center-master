@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.officialNotice.OfficialNoticeMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.officialNotice.OfficialNoticePO">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="language" jdbcType="VARCHAR" property="language" />
+    <result column="title" jdbcType="VARCHAR" property="title" />
+    <result column="eb_shorttitle" jdbcType="VARCHAR" property="ebShorttitle" />
+    <result column="eb_metatitle" jdbcType="VARCHAR" property="ebMetatitle" />
+    <result column="keywords" jdbcType="VARCHAR" property="keywords" />
+    <result column="description" jdbcType="VARCHAR" property="description" />
+    <result column="thumb" jdbcType="VARCHAR" property="thumb" />
+    <result column="tpl" jdbcType="VARCHAR" property="tpl" />
+    <result column="eb_url" jdbcType="VARCHAR" property="ebUrl" />
+    <result column="filename" jdbcType="VARCHAR" property="filename" />
+    <result column="click" jdbcType="INTEGER" property="click" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="eb_style" jdbcType="VARCHAR" property="ebStyle" />
+    <result column="sort" jdbcType="TINYINT" property="sort" />
+    <result column="body" jdbcType="VARCHAR" property="body" />
+    <result column="is_push" jdbcType="VARCHAR" property="isPush" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.swftcoin.db.dao.officialNotice.OfficialNoticePO">
+    <result column="ext" jdbcType="LONGVARCHAR" property="ext" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, language, title, eb_shorttitle, eb_metatitle, keywords, description, thumb, tpl, 
+    eb_url, filename, click, update_time, create_time, status, eb_style, sort, body, 
+    is_push
+  </sql>
+  <sql id="Blob_Column_List">
+    ext
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from official_notice
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from official_notice
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.officialNotice.OfficialNoticePO">
+    insert into official_notice (id, language, title, 
+      eb_shorttitle, eb_metatitle, keywords, 
+      description, thumb, tpl, 
+      eb_url, filename, click, 
+      update_time, create_time, status, 
+      eb_style, sort, body, 
+      is_push, ext)
+    values (#{id,jdbcType=INTEGER}, #{language,jdbcType=VARCHAR}, #{title},
+      #{ebShorttitle,jdbcType=VARCHAR}, #{ebMetatitle,jdbcType=VARCHAR}, #{keywords,jdbcType=VARCHAR}, 
+      #{description,jdbcType=VARCHAR}, #{thumb,jdbcType=VARCHAR}, #{tpl,jdbcType=VARCHAR}, 
+      #{ebUrl,jdbcType=VARCHAR}, #{filename,jdbcType=VARCHAR}, #{click,jdbcType=INTEGER}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}, #{status,jdbcType=TINYINT}, 
+      #{ebStyle,jdbcType=VARCHAR}, #{sort,jdbcType=TINYINT}, #{body},
+      #{isPush,jdbcType=VARCHAR}, #{ext,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.officialNotice.OfficialNoticePO">
+    insert into official_notice
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="language != null">
+        language,
+      </if>
+      <if test="title != null">
+        title,
+      </if>
+      <if test="ebShorttitle != null">
+        eb_shorttitle,
+      </if>
+      <if test="ebMetatitle != null">
+        eb_metatitle,
+      </if>
+      <if test="keywords != null">
+        keywords,
+      </if>
+      <if test="description != null">
+        description,
+      </if>
+      <if test="thumb != null">
+        thumb,
+      </if>
+      <if test="tpl != null">
+        tpl,
+      </if>
+      <if test="ebUrl != null">
+        eb_url,
+      </if>
+      <if test="filename != null">
+        filename,
+      </if>
+      <if test="click != null">
+        click,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="ebStyle != null">
+        eb_style,
+      </if>
+      <if test="sort != null">
+        sort,
+      </if>
+      <if test="body != null">
+        body,
+      </if>
+      <if test="isPush != null">
+        is_push,
+      </if>
+      <if test="ext != null">
+        ext,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="language != null">
+        #{language,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        #{title},
+      </if>
+      <if test="ebShorttitle != null">
+        #{ebShorttitle,jdbcType=VARCHAR},
+      </if>
+      <if test="ebMetatitle != null">
+        #{ebMetatitle,jdbcType=VARCHAR},
+      </if>
+      <if test="keywords != null">
+        #{keywords,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="thumb != null">
+        #{thumb,jdbcType=VARCHAR},
+      </if>
+      <if test="tpl != null">
+        #{tpl,jdbcType=VARCHAR},
+      </if>
+      <if test="ebUrl != null">
+        #{ebUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="filename != null">
+        #{filename,jdbcType=VARCHAR},
+      </if>
+      <if test="click != null">
+        #{click,jdbcType=INTEGER},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="ebStyle != null">
+        #{ebStyle,jdbcType=VARCHAR},
+      </if>
+      <if test="sort != null">
+        #{sort,jdbcType=TINYINT},
+      </if>
+      <if test="body != null">
+        #{body},
+      </if>
+      <if test="isPush != null">
+        #{isPush,jdbcType=VARCHAR},
+      </if>
+      <if test="ext != null">
+        #{ext,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.officialNotice.OfficialNoticePO">
+    update official_notice
+    <set>
+      <if test="language != null">
+        language = #{language,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        title = #{title},
+      </if>
+      <if test="ebShorttitle != null">
+        eb_shorttitle = #{ebShorttitle,jdbcType=VARCHAR},
+      </if>
+      <if test="ebMetatitle != null">
+        eb_metatitle = #{ebMetatitle,jdbcType=VARCHAR},
+      </if>
+      <if test="keywords != null">
+        keywords = #{keywords,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        description = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="thumb != null">
+        thumb = #{thumb,jdbcType=VARCHAR},
+      </if>
+      <if test="tpl != null">
+        tpl = #{tpl,jdbcType=VARCHAR},
+      </if>
+      <if test="ebUrl != null">
+        eb_url = #{ebUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="filename != null">
+        filename = #{filename,jdbcType=VARCHAR},
+      </if>
+      <if test="click != null">
+        click = #{click,jdbcType=INTEGER},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=TINYINT},
+      </if>
+      <if test="ebStyle != null">
+        eb_style = #{ebStyle,jdbcType=VARCHAR},
+      </if>
+      <if test="sort != null">
+        sort = #{sort,jdbcType=TINYINT},
+      </if>
+      <if test="body != null">
+        body = #{body},
+      </if>
+      <if test="isPush != null">
+        is_push = #{isPush,jdbcType=VARCHAR},
+      </if>
+      <if test="ext != null">
+        ext = #{ext,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.swftcoin.db.dao.officialNotice.OfficialNoticePO">
+    update official_notice
+    set language = #{language,jdbcType=VARCHAR},
+      title = #{title},
+      eb_shorttitle = #{ebShorttitle,jdbcType=VARCHAR},
+      eb_metatitle = #{ebMetatitle,jdbcType=VARCHAR},
+      keywords = #{keywords,jdbcType=VARCHAR},
+      description = #{description,jdbcType=VARCHAR},
+      thumb = #{thumb,jdbcType=VARCHAR},
+      tpl = #{tpl,jdbcType=VARCHAR},
+      eb_url = #{ebUrl,jdbcType=VARCHAR},
+      filename = #{filename,jdbcType=VARCHAR},
+      click = #{click,jdbcType=INTEGER},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      status = #{status,jdbcType=TINYINT},
+      eb_style = #{ebStyle,jdbcType=VARCHAR},
+      sort = #{sort,jdbcType=TINYINT},
+      body = #{body},
+      is_push = #{isPush,jdbcType=VARCHAR},
+      ext = #{ext,jdbcType=LONGVARCHAR}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.officialNotice.OfficialNoticePO">
+    update official_notice
+    set language = #{language,jdbcType=VARCHAR},
+      title = #{title},
+      eb_shorttitle = #{ebShorttitle,jdbcType=VARCHAR},
+      eb_metatitle = #{ebMetatitle,jdbcType=VARCHAR},
+      keywords = #{keywords,jdbcType=VARCHAR},
+      description = #{description,jdbcType=VARCHAR},
+      thumb = #{thumb,jdbcType=VARCHAR},
+      tpl = #{tpl,jdbcType=VARCHAR},
+      eb_url = #{ebUrl,jdbcType=VARCHAR},
+      filename = #{filename,jdbcType=VARCHAR},
+      click = #{click,jdbcType=INTEGER},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      status = #{status,jdbcType=TINYINT},
+      eb_style = #{ebStyle,jdbcType=VARCHAR},
+      sort = #{sort,jdbcType=TINYINT},
+      body = #{body},
+      is_push = #{isPush,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

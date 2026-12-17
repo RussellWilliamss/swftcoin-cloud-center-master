@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.coinListWallet.CoinListWalletMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.coinListWallet.CoinListWalletPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_all_code" jdbcType="VARCHAR" property="coinAllCode" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="coin_image_url" jdbcType="VARCHAR" property="coinImageUrl" />
+    <result column="main_network" jdbcType="VARCHAR" property="mainNetwork" />
+    <result column="contact" jdbcType="VARCHAR" property="contact" />
+    <result column="coin_decimal" jdbcType="INTEGER" property="coinDecimal" />
+    <result column="coin_version" jdbcType="INTEGER" property="coinVersion" />
+    <result column="score" jdbcType="REAL" property="score" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_all_code, coin_code, coin_image_url, main_network, contact, coin_decimal, 
+    coin_version, score, remark, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from coin_list_wallet
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByMainNetword" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from coin_list_wallet
+    where main_network = #{mainNetwork}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from coin_list_wallet
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.coinListWallet.CoinListWalletPO">
+    insert into coin_list_wallet (id, coin_all_code, coin_code, 
+      coin_image_url, main_network, contact, 
+      coin_decimal, coin_version, score, 
+      remark, create_time, update_time
+      )
+    values (#{id,jdbcType=BIGINT}, #{coinAllCode,jdbcType=VARCHAR}, #{coinCode,jdbcType=VARCHAR}, 
+      #{coinImageUrl,jdbcType=VARCHAR}, #{mainNetwork,jdbcType=VARCHAR}, #{contact,jdbcType=VARCHAR}, 
+      #{coinDecimal,jdbcType=INTEGER}, #{coinVersion,jdbcType=INTEGER}, #{score,jdbcType=REAL}, 
+      #{remark,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.coinListWallet.CoinListWalletPO">
+    insert into coin_list_wallet
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinAllCode != null">
+        coin_all_code,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="coinImageUrl != null">
+        coin_image_url,
+      </if>
+      <if test="mainNetwork != null">
+        main_network,
+      </if>
+      <if test="contact != null">
+        contact,
+      </if>
+      <if test="coinDecimal != null">
+        coin_decimal,
+      </if>
+      <if test="coinVersion != null">
+        coin_version,
+      </if>
+      <if test="score != null">
+        score,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinAllCode != null">
+        #{coinAllCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinImageUrl != null">
+        #{coinImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="mainNetwork != null">
+        #{mainNetwork,jdbcType=VARCHAR},
+      </if>
+      <if test="contact != null">
+        #{contact,jdbcType=VARCHAR},
+      </if>
+      <if test="coinDecimal != null">
+        #{coinDecimal,jdbcType=INTEGER},
+      </if>
+      <if test="coinVersion != null">
+        #{coinVersion,jdbcType=INTEGER},
+      </if>
+      <if test="score != null">
+        #{score,jdbcType=REAL},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.coinListWallet.CoinListWalletPO">
+    update coin_list_wallet
+    <set>
+      <if test="coinAllCode != null">
+        coin_all_code = #{coinAllCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="coinImageUrl != null">
+        coin_image_url = #{coinImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="mainNetwork != null">
+        main_network = #{mainNetwork,jdbcType=VARCHAR},
+      </if>
+      <if test="contact != null">
+        contact = #{contact,jdbcType=VARCHAR},
+      </if>
+      <if test="coinDecimal != null">
+        coin_decimal = #{coinDecimal,jdbcType=INTEGER},
+      </if>
+      <if test="coinVersion != null">
+        coin_version = #{coinVersion,jdbcType=INTEGER},
+      </if>
+      <if test="score != null">
+        score = #{score,jdbcType=REAL},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.coinListWallet.CoinListWalletPO">
+    update coin_list_wallet
+    set coin_all_code = #{coinAllCode,jdbcType=VARCHAR},
+      coin_code = #{coinCode,jdbcType=VARCHAR},
+      coin_image_url = #{coinImageUrl,jdbcType=VARCHAR},
+      main_network = #{mainNetwork,jdbcType=VARCHAR},
+      contact = #{contact,jdbcType=VARCHAR},
+      coin_decimal = #{coinDecimal,jdbcType=INTEGER},
+      coin_version = #{coinVersion,jdbcType=INTEGER},
+      score = #{score,jdbcType=REAL},
+      remark = #{remark,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

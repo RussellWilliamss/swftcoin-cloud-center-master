@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.tokenHolder.TokenHolderMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.tokenHolder.TokenHolderPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="token_address" jdbcType="VARCHAR" property="tokenAddress" />
+    <result column="holder_address" jdbcType="VARCHAR" property="holderAddress" />
+    <result column="holder_amount" jdbcType="VARCHAR" property="holderAmount" />
+    <result column="cost_amount" jdbcType="VARCHAR" property="costAmount" />
+    <result column="platform" jdbcType="VARCHAR" property="platform" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, token_address, holder_address, holder_amount, cost_amount,platform, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from token_holder
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from token_holder
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.tokenHolder.TokenHolderPO">
+    insert into token_holder (id, token_address, holder_address, 
+      holder_amount, cost_amount,platform, create_time,
+      update_time)
+    values (#{id,jdbcType=BIGINT}, #{tokenAddress,jdbcType=VARCHAR}, #{holderAddress,jdbcType=VARCHAR}, 
+      #{holderAmount,jdbcType=VARCHAR}, #{costAmount,jdbcType=VARCHAR}, #{platform,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP},
+      #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.tokenHolder.TokenHolderPO">
+    insert into token_holder
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="tokenAddress != null">
+        token_address,
+      </if>
+      <if test="holderAddress != null">
+        holder_address,
+      </if>
+      <if test="holderAmount != null">
+        holder_amount,
+      </if>
+      <if test="costAmount != null">
+        cost_amount,
+      </if>
+      <if test="platform != null">
+        platform,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="tokenAddress != null">
+        #{tokenAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="holderAddress != null">
+        #{holderAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="holderAmount != null">
+        #{holderAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="costAmount != null">
+        #{costAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="platform != null">
+        #{platform,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.tokenHolder.TokenHolderPO">
+    update token_holder
+    <set>
+      <if test="tokenAddress != null">
+        token_address = #{tokenAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="holderAddress != null">
+        holder_address = #{holderAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="holderAmount != null">
+        holder_amount = #{holderAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="costAmount != null">
+        cost_amount = #{costAmount,jdbcType=VARCHAR},
+      </if>
+      <if test="platform != null">
+        platform = #{platform,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.tokenHolder.TokenHolderPO">
+    update token_holder
+    set token_address = #{tokenAddress,jdbcType=VARCHAR},
+      holder_address = #{holderAddress,jdbcType=VARCHAR},
+      holder_amount = #{holderAmount,jdbcType=VARCHAR},
+      cost_amount = #{costAmount,jdbcType=VARCHAR},
+        platform = #{platform,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectByParams" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_holder
+    <where>
+      <if test="tokenAddress != null and tokenAddress != ''">
+        and token_address = #{tokenAddress}
+      </if>
+      <if test="holderAddress != null and holderAddress != ''">
+        and holder_address = #{holderAddress}
+      </if>
+      <if test="platform != null and platform != ''">
+        and platform = #{platform}
+      </if>
+    </where>
+  </select>
+  <sql id="orderBy">
+    <if test="orderBy != '' and orderBy != null ">
+      order by ${orderBy}
+    </if>
+  </sql>
+  <select id="selectByParamsPage" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from token_holder
+    <where>
+      <if test="tokenAddress != null and tokenAddress != ''">
+        and token_address = #{tokenAddress}
+      </if>
+      <if test="holderAddress != null and holderAddress != ''">
+        and holder_address = #{holderAddress}
+      </if>
+      <if test="platform != null and platform != ''">
+        and platform = #{platform}
+      </if>
+    </where>
+    <include refid="orderBy" />
+  </select>
+</mapper>

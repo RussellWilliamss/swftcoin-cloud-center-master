@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.blockScanRecord.BlockScanRecordMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.blockScanRecord.BlockScanRecordPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="coin_code" jdbcType="VARCHAR" property="coinCode" />
+    <result column="from_account" jdbcType="VARCHAR" property="fromAccount" />
+    <result column="to_account" jdbcType="VARCHAR" property="toAccount" />
+    <result column="amount" jdbcType="VARCHAR" property="amount" />
+    <result column="memo" jdbcType="VARCHAR" property="memo" />
+    <result column="tx_id" jdbcType="VARCHAR" property="txId" />
+    <result column="height" jdbcType="VARCHAR" property="height" />
+    <result column="record_status" jdbcType="VARCHAR" property="recordStatus" />
+    <result column="relate_order_id" jdbcType="VARCHAR" property="relateOrderId" />
+    <result column="deposit_time" jdbcType="TIMESTAMP" property="depositTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, coin_code, from_account, to_account, amount, memo, tx_id, height, record_status, relate_order_id, deposit_time,
+    create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from block_scan_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from block_scan_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.blockScanRecord.BlockScanRecordPO">
+    insert into block_scan_record (id, coin_code, from_account, 
+      to_account, amount, memo, 
+      tx_id, height, record_status, relate_order_id, deposit_time,
+      create_time, update_time)
+    values (#{id,jdbcType=BIGINT}, #{coinCode,jdbcType=VARCHAR}, #{fromAccount,jdbcType=VARCHAR}, 
+      #{toAccount,jdbcType=VARCHAR}, #{amount,jdbcType=VARCHAR}, #{memo,jdbcType=VARCHAR}, 
+      #{txId,jdbcType=VARCHAR}, #{height,jdbcType=VARCHAR}, #{recordStatus,jdbcType=VARCHAR}, #{relateOrderId,jdbcType=VARCHAR}, #{depositTime,jdbcType=TIMESTAMP},
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.blockScanRecord.BlockScanRecordPO">
+    insert into block_scan_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="coinCode != null">
+        coin_code,
+      </if>
+      <if test="fromAccount != null">
+        from_account,
+      </if>
+      <if test="toAccount != null">
+        to_account,
+      </if>
+      <if test="amount != null">
+        amount,
+      </if>
+      <if test="memo != null">
+        memo,
+      </if>
+      <if test="txId != null">
+        tx_id,
+      </if>
+      <if test="height != null">
+        height,
+      </if>
+      <if test="recordStatus != null">
+        record_status,
+      </if>
+      <if test="relateOrderId != null">
+        relate_order_id,
+      </if>
+      <if test="depositTime != null">
+        deposit_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="coinCode != null">
+        #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAccount != null">
+        #{fromAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="toAccount != null">
+        #{toAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="height != null">
+        #{height,jdbcType=VARCHAR},
+      </if>
+      <if test="recordStatus != null">
+        #{recordStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="relateOrderId != null">
+        #{relateOrderId,jdbcType=VARCHAR},
+      </if>
+      <if test="depositTime != null">
+        #{depositTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.blockScanRecord.BlockScanRecordPO">
+    update block_scan_record
+    <set>
+      <if test="coinCode != null">
+        coin_code = #{coinCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAccount != null">
+        from_account = #{fromAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="toAccount != null">
+        to_account = #{toAccount,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        amount = #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        memo = #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="txId != null">
+        tx_id = #{txId,jdbcType=VARCHAR},
+      </if>
+      <if test="height != null">
+        height = #{height,jdbcType=VARCHAR},
+      </if>
+      <if test="recordStatus != null">
+        record_status = #{recordStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="relateOrderId != null">
+        relate_order_id = #{relateOrderId,jdbcType=VARCHAR},
+      </if>
+      <if test="depositTime != null">
+        deposit_time = #{depositTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.blockScanRecord.BlockScanRecordPO">
+    update block_scan_record
+    set coin_code = #{coinCode,jdbcType=VARCHAR},
+      from_account = #{fromAccount,jdbcType=VARCHAR},
+      to_account = #{toAccount,jdbcType=VARCHAR},
+      amount = #{amount,jdbcType=VARCHAR},
+      memo = #{memo,jdbcType=VARCHAR},
+      tx_id = #{txId,jdbcType=VARCHAR},
+      height = #{height,jdbcType=VARCHAR},
+      record_status = #{recordStatus,jdbcType=VARCHAR},
+      relate_order_id = #{relateOrderId,jdbcType=VARCHAR},
+      deposit_time = #{depositTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

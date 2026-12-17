@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.swftcoin.db.dao.marketOwnSelect.MarketOwnSelectMapper">
+  <resultMap id="BaseResultMap" type="com.swftcoin.db.dao.marketOwnSelect.MarketOwnSelectPO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_no" jdbcType="VARCHAR" property="userNo" />
+    <result column="mt_coin_id" jdbcType="VARCHAR" property="mtCoinId" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="cmc_coin_id" jdbcType="VARCHAR" property="cmcCoinId" />
+    <result column="market_coin_code" jdbcType="VARCHAR" property="marketCoinCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, user_no, mt_coin_id, create_time, update_time, cmc_coin_id, market_coin_code
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from market_own_select
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from market_own_select
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.swftcoin.db.dao.marketOwnSelect.MarketOwnSelectPO">
+    insert into market_own_select (id, user_no, mt_coin_id, 
+      create_time, update_time, cmc_coin_id, 
+      market_coin_code)
+    values (#{id,jdbcType=BIGINT}, #{userNo,jdbcType=VARCHAR}, #{mtCoinId,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{cmcCoinId,jdbcType=VARCHAR}, 
+      #{marketCoinCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.swftcoin.db.dao.marketOwnSelect.MarketOwnSelectPO">
+    insert into market_own_select
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="userNo != null">
+        user_no,
+      </if>
+      <if test="mtCoinId != null">
+        mt_coin_id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="cmcCoinId != null">
+        cmc_coin_id,
+      </if>
+      <if test="marketCoinCode != null">
+        market_coin_code,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="userNo != null">
+        #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mtCoinId != null">
+        #{mtCoinId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cmcCoinId != null">
+        #{cmcCoinId,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCoinCode != null">
+        #{marketCoinCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.swftcoin.db.dao.marketOwnSelect.MarketOwnSelectPO">
+    update market_own_select
+    <set>
+      <if test="userNo != null">
+        user_no = #{userNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mtCoinId != null">
+        mt_coin_id = #{mtCoinId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cmcCoinId != null">
+        cmc_coin_id = #{cmcCoinId,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCoinCode != null">
+        market_coin_code = #{marketCoinCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.swftcoin.db.dao.marketOwnSelect.MarketOwnSelectPO">
+    update market_own_select
+    set user_no = #{userNo,jdbcType=VARCHAR},
+      mt_coin_id = #{mtCoinId,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      cmc_coin_id = #{cmcCoinId,jdbcType=VARCHAR},
+      market_coin_code = #{marketCoinCode,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>
